@@ -12,7 +12,7 @@ Los `overrides` de `package.json` mantienen corregidas las dependencias de selec
 
 Compila con `bun run build` y ejecuta las pruebas con `bun run e2e`. Se abre una sola vista previa de Astro con la base de datos local y se cierra al terminar. Cada archivo mantiene su propio DOM y sus propios módulos gracias a `bun test --isolate` y happy-dom. Para probar un archivo también puedes usar `bun test e2e/registro.test.ts`.
 
-Las pruebas abren las páginas con el HTML y los scripts compilados. Comprueban las cabeceras, las API, la búsqueda y los filtros del registro, el buscador de la portada, «Mis empresas», los botones de las fichas y el envío cifrado de avisos. No corren en Workers Builds porque allí no hay base de datos local.
+Las pruebas abren las páginas con el HTML y los scripts compilados. Comprueban las cabeceras, las API, la búsqueda y los filtros del registro, el buscador de la portada, «Mis empresas», los botones de las fichas y el envío cifrado de avisos. No corren en Workers Builds porque allí no hay base de datos local. En cada propuesta de cambio y en `main`, `.github/workflows/comprobar.yml` ejecuta `bun lint`, `verificar`, `check`, `build` y estas pruebas con la muestra, sin secretos.
 
 Las migraciones de D1 no se publican en GitHub. Si tienes tu copia de la carpeta `migrations`, `bun run datos` la aplica en local. Guarda una copia de seguridad, porque Git no la conserva. Sin ella, `bun run verificar` y la compilación leen el registro de la base de datos de producción si `config.local.json` o Workers Builds dan acceso a la cuenta de Cloudflare.
 
