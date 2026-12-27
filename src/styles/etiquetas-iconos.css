@@ -10,6 +10,20 @@
   gap: 0;
   vertical-align: -4px;
 }
+/* Añadida desde la última visita, para quien lo ha pedido en la portada. */
+.nueva {
+  display: inline-block;
+  margin-left: 2px;
+  padding: 1px 8px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--red) 11%, transparent);
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.5;
+  letter-spacing: 0;
+  vertical-align: 1px;
+}
 .icono {
   position: relative;
   display: flex;

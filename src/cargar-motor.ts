@@ -23,3 +23,15 @@ export function alVolver() {
   // Con reload, Firefox conserva los filtros marcados
   else if (url() !== inicial) location.replace(url())
 }
+
+/** Marca las nuevas si se ha pedido en la portada y dice si es así. Quien no lo pide no descarga nada más. */
+export function marcarNuevas() {
+  try {
+    if (!localStorage.getItem('novedades')) return false
+  } catch {
+    // Sin almacenamiento no puede haberlo pedido.
+    return false
+  }
+  void import('./novedades').then((m) => m.mostrar()).catch(() => {})
+  return true
+}

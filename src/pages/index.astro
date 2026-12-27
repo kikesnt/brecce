@@ -14,7 +14,6 @@ import Icon from '../components/Icon.astro'
 import Huella from '../components/Huella.astro'
 import NotaRegistro from '../components/NotaRegistro.astro'
 import Medios from '../components/Medios.astro'
-import Novedades from '../components/Novedades.astro'
 import * as datos from '../data/consultas'
 import { slug } from '../data/registro'
 import { idioma } from '../data/idioma'
@@ -59,7 +58,6 @@ const { brechas, empresas, instituciones } = recuento
     </a>
   </section>
   <Graves brechas={graves} />
-  <Novedades />
   <section aria-label={t('Últimas brechas', 'Últimes bretxes')} id="registro">
     <Buscador vista="brechas" {anios} {sectores} {recuento} />
     <div id="resultados" set:html={filasBrechas(ultimas, {}, 0, ca)} />

@@ -1,13 +1,16 @@
 import { beforeAll, expect, test } from 'bun:test'
 import { visitar } from '../src/data/novedades'
-import { $, abrir, delServidor, hasta } from './navegador'
+import { $, abrir, delServidor, escribir, hasta } from './navegador'
 
 type Alta = [alta: number, fila: string]
 const pedir = async (ruta: string) => (await fetch(new URL(ruta, process.env.E2E_URL))).text()
 const altas: Alta[] = []
 const guardada = () => JSON.parse(localStorage.getItem('novedades')!)
-const enlaces = (selector: string) =>
-  [...document.querySelectorAll(selector)].map((a) => a.getAttribute('href'))
+const enlaces = (selector: string, raiz: ParentNode = document) =>
+  [...raiz.querySelectorAll(selector)].map((a) => a.getAttribute('href')!)
+/** Las siete añadidas desde la visita anterior. */
+const nuevas = () => altas.slice(0, 7).map(([, fila]) => /href="(.*?)"/.exec(fila)![1])
+let ultimas: string[]
 
 beforeAll(async () => {
   altas.push(...(JSON.parse(await pedir('/datos/novedades.json')) as Alta[]))
@@ -16,6 +19,7 @@ beforeAll(async () => {
     'novedades',
     JSON.stringify({ desde: 1, hasta: altas[7][0], dia: new Date(0).toDateString() }),
   )
+  ultimas = enlaces('#brechas a.row', await delServidor('/'))
   await abrir('/')
 })
 
@@ -42,19 +46,23 @@ test('el archivo lleva las mismas fichas que el RSS y en el mismo orden, en los 
   }
 })
 
-test('sin haberlo pedido, la portada no enseña novedades y ofrece el botón', async () => {
+test('sin haberlo pedido, la portada no marca ninguna y ofrece el botón', async () => {
   const portada = await delServidor('/')
-  expect($('#novedades', portada).hidden).toBe(true)
+  expect(enlaces('a.row:has(.nueva)', portada)).toEqual([])
   expect($('#recordar button', portada).getAttribute('aria-pressed')).toBe('false')
 })
 
-test('al volver enseña las añadidas desde la última visita, de la más nueva a la más antigua', async () => {
-  await hasta(() => !$('#novedades').hidden)
-  expect($('#novedades h2').textContent).toBe('7 brechas añadidas desde tu última visita')
-  const nuevas = altas.slice(0, 7).map(([, fila]) => /href="(.*?)"/.exec(fila)![1])
-  expect(enlaces('#novedades a.row')).toEqual(nuevas)
-  expect(enlaces('#novedades details a.row')).toEqual(nuevas.slice(3))
-  expect($('#novedades summary').textContent).toBe('Ver otras 4')
+test('al volver marca las añadidas y suma al final las que no están entre las últimas', async () => {
+  await hasta(() => $('.nueva'))
+  const lista = enlaces('#brechas a.row')
+  expect(enlaces('#brechas a.row:has(.nueva)').toSorted()).toEqual(nuevas().toSorted())
+  expect(lista.slice(0, ultimas.length)).toEqual(ultimas)
+  expect(new Set(lista).size).toBe(lista.length)
+  const dias = [...document.querySelectorAll('#brechas time')].map((time) =>
+    time.getAttribute('datetime')!,
+  )
+  expect(dias).toEqual(dias.toSorted().toReversed())
+  expect($('#recordar p').textContent).toBe('7 añadidas desde tu última visita.')
   expect($('#recordar button').getAttribute('aria-pressed')).toBe('true')
   expect(guardada()).toEqual({
     desde: altas[7][0],
@@ -63,12 +71,27 @@ test('al volver enseña las añadidas desde la última visita, de la más nueva 
   })
 })
 
+test('las marca también en los resultados de una búsqueda y al borrarla', async () => {
+  const antes = enlaces('#brechas a.row:has(.nueva)')
+  const nombre = document.querySelector('.nombre:has(.nueva)')!.firstChild!.textContent!.trim()
+  escribir($<HTMLInputElement>('#buscar'), nombre)
+  await hasta(() => location.search)
+  expect(enlaces('#brechas a.row:has(.nueva)')).toEqual(
+    enlaces('#brechas a.row').filter((a) => antes.includes(a)),
+  )
+  expect(enlaces('#brechas a.row:has(.nueva)').length).toBeGreaterThan(0)
+  $('#borrar').click()
+  await hasta(() => !location.search)
+  expect(enlaces('#brechas a.row:has(.nueva)')).toEqual(antes)
+})
+
 test('al desactivarlo borra lo guardado y al pedirlo otra vez empieza desde hoy', async () => {
   const boton = $('#recordar button')
   boton.click()
   await hasta(() => boton.getAttribute('aria-pressed') === 'false')
   expect(localStorage.getItem('novedades')).toBeNull()
-  expect($('#novedades').hidden).toBe(true)
+  expect(enlaces('a.row:has(.nueva)')).toEqual([])
+  expect(enlaces('#brechas a.row')).toEqual(ultimas)
   boton.click()
   await hasta(() => boton.getAttribute('aria-pressed') === 'true')
   expect(guardada()).toEqual({
@@ -76,6 +99,6 @@ test('al desactivarlo borra lo guardado y al pedirlo otra vez empieza desde hoy'
     hasta: altas[0][0],
     dia: new Date().toDateString(),
   })
-  expect($('#novedades').hidden).toBe(true)
-  expect($('#recordar p').textContent).toBe('Cuando vuelvas otro día, las verás encima de la lista.')
+  expect(enlaces('a.row:has(.nueva)')).toEqual([])
+  expect($('#recordar p').textContent).toBe('Cuando vuelvas otro día, las verás marcadas en la lista.')
 })

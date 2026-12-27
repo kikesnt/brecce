@@ -1,4 +1,4 @@
-import { alVolver, prepararMotor } from './cargar-motor'
+import { alVolver, marcarNuevas, prepararMotor } from './cargar-motor'
 
 // Script ligero de la portada: atajos, panel de filtros, envío a la URL canónica y carga diferida de la gráfica.
 // No importa filtros.ts para evitar un micro-chunk compartido (859 B) que forzaba 2 RTT en serie en / y /brechas/.
@@ -200,19 +200,12 @@ document.addEventListener('keydown', (event) => {
   }
 })
 
-// «Enséñame las nuevas cuando vuelva»: quien no lo pide no descarga nada más.
+// «Enséñame las nuevas cuando vuelva».
 {
   const recordar = document.getElementById('recordar')!
   const boton = recordar.querySelector('button')!
-  let pedidas = false
-  try {
-    pedidas = !!localStorage.getItem('novedades')
-  } catch {
-    // Sin almacenamiento no puede haberlas pedido.
-  }
-  boton.setAttribute('aria-pressed', String(pedidas))
+  boton.setAttribute('aria-pressed', String(marcarNuevas()))
   recordar.hidden = false
-  if (pedidas) void import('./novedades').then((m) => m.mostrar()).catch(() => {})
   boton.addEventListener('click', () => {
     import('./novedades')
       .then((m) => m.alternar())

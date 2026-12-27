@@ -1,4 +1,4 @@
-import { alVolver, prepararMotor } from './cargar-motor'
+import { alVolver, marcarNuevas, prepararMotor } from './cargar-motor'
 
 // Shell mínimo de /brechas/ y /empresas/ (~1 KB): el motor de búsqueda y el índice JSON
 // solo se descargan si el visitante enfoca el buscador o interactúa con filtros, pestañas u orden.
@@ -18,6 +18,7 @@ const cargar = () =>
     throw error
   }))
 const precargar = () => void cargar().catch(() => {})
+marcarNuevas()
 
 // Cada despliegue borra los archivos del anterior. Una página abierta antes pide un motor que ya no
 // existe: entonces busca en el servidor, que redirige a la URL canónica y responde con la versión nueva.
