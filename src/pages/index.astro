@@ -65,16 +65,6 @@ const { brechas, empresas, instituciones } = recuento
     <a class="todas" href={enlace('/brechas/')}>
       {t(`Ver las ${brechas} brechas`, `Mostra les ${brechas} bretxes`)} <Icon name="arrow" size={17} />
     </a>
-    <div id="recordar" hidden>
-      <button type="button" aria-pressed="false" aria-describedby="recordar-nota">{t(
-        'Enséñame las nuevas cuando vuelva',
-        'Ensenya’m les noves quan torni',
-      )}</button>
-      <p id="recordar-nota" role="status">{t(
-        'Tu navegador recordará cuáles había hoy. No se envía a Internet.',
-        'El navegador recordarà quines hi havia avui. No s’envia a Internet.',
-      )}</p>
-    </div>
     <p class="sr" aria-live="polite" id="total"></p>
     <NotaRegistro />
   </section>

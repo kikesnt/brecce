@@ -1,4 +1,6 @@
 import type { RegistroCliente } from 'virtual:registro-estatico'
+import ultimaAlta from 'virtual:ultima-alta'
+import { guardarVisita, leerVisita, visitar } from './data/novedades'
 
 const url = () => location.pathname + location.search
 const inicial = url()
@@ -24,14 +26,13 @@ export function alVolver() {
   else if (url() !== inicial) location.replace(url())
 }
 
-/** Marca las nuevas si se ha pedido en la portada y dice si es así. Quien no lo pide no descarga nada más. */
-export function marcarNuevas() {
-  try {
-    if (!localStorage.getItem('novedades')) return false
-  } catch {
-    // Sin almacenamiento no puede haberlo pedido.
-    return false
-  }
-  void import('./novedades').then((m) => m.mostrar()).catch(() => {})
-  return true
+/**
+ * Marca las brechas añadidas desde la última visita. Si no hay ninguna, no descarga nada más.
+ * Solo cuentan las visitas a la portada: quien llega a una lista filtrada puede no ver las nuevas.
+ */
+export function marcarNuevas(portada = false) {
+  const visita = visitar(leerVisita(), ultimaAlta, new Date().toDateString())
+  if (portada) guardarVisita(visita)
+  if (visita.desde < ultimaAlta)
+    void import('./novedades').then((m) => m.mostrar(visita.desde, portada)).catch(() => {})
 }

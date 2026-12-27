@@ -200,23 +200,7 @@ document.addEventListener('keydown', (event) => {
   }
 })
 
-// «Enséñame las nuevas cuando vuelva».
-{
-  const recordar = document.getElementById('recordar')!
-  const boton = recordar.querySelector('button')!
-  boton.setAttribute('aria-pressed', String(marcarNuevas()))
-  recordar.hidden = false
-  boton.addEventListener('click', () => {
-    import('./novedades')
-      .then((m) => m.alternar())
-      .catch(() => {
-        recordar.querySelector('p')!.textContent =
-          document.documentElement.lang === 'ca'
-            ? 'No ho hem pogut activar. Torna a carregar la pàgina i prova-ho de nou.'
-            : 'No hemos podido activarlo. Recarga la página e inténtalo otra vez.'
-      })
-  })
-}
+marcarNuevas(true)
 
 // Carga la interactividad de la gráfica solo cuando el visitante se acerca a «El contexto, en cifras».
 const grafica = document.querySelector('.columnas')

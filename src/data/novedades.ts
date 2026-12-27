@@ -1,4 +1,4 @@
-/** Hasta dónde había visto el registro quien pide las novedades. Solo se guarda en su navegador. */
+/** Hasta dónde había visto el registro quien vuelve a la portada. Solo se guarda en su navegador. */
 const clave = 'novedades'
 
 export interface Visita {
@@ -9,9 +9,12 @@ export interface Visita {
   dia: string
 }
 
-/** Una visita dura un día: recargar la página o abrirla en otra pestaña no quita las novedades. */
-export function visitar(anterior: Visita, hasta: number, dia: string): Visita {
-  const desde = anterior.dia === dia ? anterior.desde : anterior.hasta
+/**
+ * Una visita dura un día: recargar la página o abrirla en otra pestaña no quita las novedades.
+ * En la primera no hay ninguna.
+ */
+export function visitar(anterior: Visita | undefined, hasta: number, dia: string): Visita {
+  const desde = !anterior ? hasta : anterior.dia === dia ? anterior.desde : anterior.hasta
   // Si el registro se vuelve a numerar desde más abajo, empieza a contar desde ahí.
   return { desde: Math.min(desde, hasta), hasta, dia }
 }
@@ -25,13 +28,10 @@ export function leerVisita(): Visita | undefined {
   }
 }
 
-/** Devuelve false si el navegador no permite guardar nada. */
-export function guardarVisita(visita?: Visita) {
+export function guardarVisita(visita: Visita) {
   try {
-    if (visita) localStorage.setItem(clave, JSON.stringify(visita))
-    else localStorage.removeItem(clave)
-    return true
+    localStorage.setItem(clave, JSON.stringify(visita))
   } catch {
-    return false
+    // Sin almacenamiento, cada visita es la primera.
   }
 }

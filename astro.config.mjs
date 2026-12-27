@@ -22,6 +22,19 @@ const versionBuild = Date.now().toString(36)
 let registro
 const registroDelBuild = () => (registro ??= leerRegistro())
 
+// El navegador sabe así si hay fichas nuevas desde la última visita sin descargar nada.
+function ultimaAltaPlugin() {
+  const id = 'virtual:ultima-alta'
+  return {
+    name: 'ultima-alta',
+    resolveId: (origen) => (origen === id ? '\0' + id : undefined),
+    load(origen) {
+      if (origen !== '\0' + id) return
+      return `export default ${Math.max(...registroDelBuild().brechas.map((b) => b.alta))}`
+    },
+  }
+}
+
 // Expone el registro en compilación solo para páginas prerenderizadas (fichas, empresas, sitemap, RSS y
 // el índice estático del buscador): 0 bytes añadidos al Worker en runtime.
 function registroEstaticoPlugin() {
@@ -267,7 +280,7 @@ export default defineConfig({
   ],
   build: { inlineStylesheets: 'never' },
   vite: {
-    plugins: [aepdPortadaPlugin(), registroEstaticoPlugin()],
+    plugins: [aepdPortadaPlugin(), registroEstaticoPlugin(), ultimaAltaPlugin()],
     build: { assetsInlineLimit: 0, modulePreload: { polyfill: false } },
     define: {
       'import.meta.env.BRECHAS_BUILD': JSON.stringify(versionBuild),

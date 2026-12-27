@@ -178,7 +178,7 @@ function fila(dato: Caso | Empresa, inmediata: boolean, ca: boolean) {
   return html
 }
 
-/** Una fila suelta, para las novedades de la portada. */
+/** Una fila suelta, para las que se suman a la portada (`src/novedades.ts`). */
 export const filaBrecha = (brecha: Caso, ca: boolean) => fila(brecha, false, ca)
 
 export function filasBrechas(brechas: Caso[], filtros: Filtros = {}, inmediatas = 6, ca = false) {

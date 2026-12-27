@@ -29,6 +29,7 @@ test('una visita dura un día y la siguiente empieza donde acabó', () => {
   // Al recargar, las novedades siguen ahí y se suman las que se añadan ese día.
   expect(visitar(lunes, 14, 'lunes')).toEqual({ desde: 8, hasta: 14, dia: 'lunes' })
   expect(visitar(lunes, 12, 'martes')).toEqual({ desde: 12, hasta: 12, dia: 'martes' })
+  expect(visitar(undefined, 12, 'lunes')).toEqual({ desde: 12, hasta: 12, dia: 'lunes' })
 })
 
 test('si el registro se numera de nuevo, no se queda sin novedades para siempre', () => {
@@ -46,12 +47,6 @@ test('el archivo lleva las mismas fichas que el RSS y en el mismo orden, en los 
   }
 })
 
-test('sin haberlo pedido, la portada no marca ninguna y ofrece el botón', async () => {
-  const portada = await delServidor('/')
-  expect(enlaces('a.row:has(.nueva)', portada)).toEqual([])
-  expect($('#recordar button', portada).getAttribute('aria-pressed')).toBe('false')
-})
-
 test('al volver marca las añadidas y suma al final las que no están entre las últimas', async () => {
   await hasta(() => $('.nueva'))
   const lista = enlaces('#brechas a.row')
@@ -62,8 +57,6 @@ test('al volver marca las añadidas y suma al final las que no están entre las 
     time.getAttribute('datetime')!,
   )
   expect(dias).toEqual(dias.toSorted().toReversed())
-  expect($('#recordar p').textContent).toBe('7 añadidas desde tu última visita.')
-  expect($('#recordar button').getAttribute('aria-pressed')).toBe('true')
   expect(guardada()).toEqual({
     desde: altas[7][0],
     hasta: altas[0][0],
@@ -83,22 +76,4 @@ test('las marca también en los resultados de una búsqueda y al borrarla', asyn
   $('#borrar').click()
   await hasta(() => !location.search)
   expect(enlaces('#brechas a.row:has(.nueva)')).toEqual(antes)
-})
-
-test('al desactivarlo borra lo guardado y al pedirlo otra vez empieza desde hoy', async () => {
-  const boton = $('#recordar button')
-  boton.click()
-  await hasta(() => boton.getAttribute('aria-pressed') === 'false')
-  expect(localStorage.getItem('novedades')).toBeNull()
-  expect(enlaces('a.row:has(.nueva)')).toEqual([])
-  expect(enlaces('#brechas a.row')).toEqual(ultimas)
-  boton.click()
-  await hasta(() => boton.getAttribute('aria-pressed') === 'true')
-  expect(guardada()).toEqual({
-    desde: altas[0][0],
-    hasta: altas[0][0],
-    dia: new Date().toDateString(),
-  })
-  expect(enlaces('a.row:has(.nueva)')).toEqual([])
-  expect($('#recordar p').textContent).toBe('Cuando vuelvas otro día, las verás marcadas en la lista.')
 })

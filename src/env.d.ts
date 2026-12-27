@@ -33,6 +33,12 @@ declare module 'virtual:aepd-portada' {
   export const portadaAepd: PortadaAepd
 }
 
+declare module 'virtual:ultima-alta' {
+  /** El `alta` de la última ficha añadida al registro. */
+  const ultimaAlta: number
+  export default ultimaAlta
+}
+
 declare module 'virtual:registro-estatico' {
   export type BrechaEstatica = import('./data/registro').Brecha & {
     sector: string
