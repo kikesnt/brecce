@@ -21,14 +21,14 @@ const hoy = () => new Date().toDateString()
 
 function titular(cuantas: number) {
   if (cuantas === 1)
-    return ca ? '1 bretxa nova des de la darrera visita' : '1 brecha nueva desde tu última visita'
+    return ca ? '1 bretxa afegida des de la darrera visita' : '1 brecha añadida desde tu última visita'
   // El archivo no lleva más: puede haber otras.
   const alMenos = cuantas < altasCanal ? '' : ca ? 'Almenys ' : 'Al menos '
   return (
     alMenos +
     (ca
-      ? `${cuantas} bretxes noves des de la darrera visita`
-      : `${cuantas} brechas nuevas desde tu última visita`)
+      ? `${cuantas} bretxes afegides des de la darrera visita`
+      : `${cuantas} brechas añadidas desde tu última visita`)
   )
 }
 

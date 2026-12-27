@@ -50,7 +50,7 @@ test('sin haberlo pedido, la portada no enseña novedades y ofrece el botón', a
 
 test('al volver enseña las añadidas desde la última visita, de la más nueva a la más antigua', async () => {
   await hasta(() => !$('#novedades').hidden)
-  expect($('#novedades h2').textContent).toBe('7 brechas nuevas desde tu última visita')
+  expect($('#novedades h2').textContent).toBe('7 brechas añadidas desde tu última visita')
   const nuevas = altas.slice(0, 7).map(([, fila]) => /href="(.*?)"/.exec(fila)![1])
   expect(enlaces('#novedades a.row')).toEqual(nuevas)
   expect(enlaces('#novedades details a.row')).toEqual(nuevas.slice(3))
