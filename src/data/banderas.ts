@@ -35,6 +35,11 @@ export const banderas: Record<string, Trazo[]> = {
     ['#d57800', 'M4 6l2-.4.8-1.1 1.7.5 2.2-.4L14 2.5l-2.4 2.6.2 1-2.3 1.1L7 8l-2-.4z'],
     ['#4e5b31', 'M5 8.5q4 2 8 0-4 4-8 0z'],
   ],
+  Colombia: [
+    ['#fcd116', 'M0 0h18V7H0z'],
+    ['#003893', 'M0 6h18V10H0z'],
+    ['#ce1126', 'M0 9h18V12H0z'],
+  ],
   Croacia: [
     ...filas('#f00', '#fff', '#119'),
     ['#fff', 'M7 3h4v4L9 9 7 7z'],
