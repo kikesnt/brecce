@@ -6,21 +6,23 @@ import Columnas from './Columnas.astro'
 import Externo from './Externo.astro'
 import Icon from './Icon.astro'
 import { portadaAepd } from 'virtual:aepd-portada'
-import { deMes, nombreMes, decimal, descargas, numero } from '../data/aepd-formato'
+import { deMes, nombreMes, decimal, descargas, numero, tramoAnual, vecesAnterior } from '../data/aepd-formato'
 import { idioma } from '../data/idioma'
 
 const { ca, t, enlace } = idioma(Astro.url)
 const mes = nombreMes(portadaAepd.mes, 'largo', ca)
 const mesSolo = nombreMes(portadaAepd.mes, 'mes', ca)
-const { year, previo, veces, url, formulario, medios, severidad, notificaciones } = portadaAepd
+const { year, previo, url, formulario, medios, severidad, notificaciones } = portadaAepd
+const tramo = tramoAnual(portadaAepd.mes, ca)
+const veces = vecesAnterior(portadaAepd.totalActual, portadaAepd.totalPrevio)
 ---
 
 <section class="cifras contexto" aria-labelledby="contexto">
   <h2 id="contexto">{t('El contexto, en cifras', 'El context en xifres')}</h2>
   <p class="entradilla">
-    {veces > 1 ? (
+    {veces && tramo ? (
       <>
-        {t('De enero a', 'De gener a')} {mesSolo} {t('de', 'del')} {year}{t(
+        {tramo[0].toUpperCase() + tramo.slice(1)}{t(
           ', la Agencia Española de Protección de Datos (AEPD) recibió',
           ', l’Agència Espanyola de Protecció de Dades (AEPD) va rebre',
         )}{' '}

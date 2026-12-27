@@ -23,7 +23,10 @@ test('cada tecnología sale con su logo, de más a menos fallos', () => {
 test('la gráfica tiene una columna por mes, sin huecos', () => {
   const { mensual } = ejeMensual(datos.mensual)
   expect(document.querySelectorAll('.columnas rect').length).toBe(mensual.length)
-  const meses = mensual.map(({ periodo }) => periodo)
+  expect([...document.querySelectorAll('.columnas rect')].map((r) => r.getAttribute('data-m'))).toEqual(
+    mensual.map(({ periodo }) => periodo),
+  )
+  const meses = datos.mensual.map(({ periodo }) => periodo)
   const [anio, mes] = meses.at(-1)!.split('-').map(Number)
   expect(meses.length).toBe((anio - Number(meses[0].slice(0, 4))) * 12 + mes)
 })

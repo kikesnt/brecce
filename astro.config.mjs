@@ -175,7 +175,6 @@ function aepdPortadaPlugin() {
         variacion: recibidas / anterior.valor - 1,
         totalPrevio,
         totalActual,
-        veces: totalActual / totalPrevio,
         malintencionado: ultimo.intencion.Malintencionado,
         personasUltimo: personasMensual.at(-1).valor,
         medios: Object.entries(ultimo.medios)

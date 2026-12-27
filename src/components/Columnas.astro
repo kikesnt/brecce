@@ -29,7 +29,7 @@ const anchoBarra = ancho(0.72)
 const years = mensual.flatMap(({ periodo }, i) =>
   i === 0 || periodo.endsWith('-01') ? [{ year: periodo.slice(0, 4), i }] : [],
 )
-const alFinal = pico > mensual.length * 0.8
+const alFinal = pico > huecos * 0.8
 ---
 
 <div

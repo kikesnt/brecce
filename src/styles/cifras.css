@@ -271,6 +271,13 @@
   }
 }
 
+/* Deja espacio entre los totales de seis cifras en las pantallas más estrechas. */
+@container (max-width: 315px) {
+  .columnas .year + text {
+    letter-spacing: -0.055em;
+  }
+}
+
 /* Sin ancho para todo, la barra baja a su propia línea. */
 @container (max-width: 480px) {
   .barras {

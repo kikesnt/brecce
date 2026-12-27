@@ -24,7 +24,6 @@ declare module 'virtual:aepd-portada' {
     variacion: number
     totalPrevio: number
     totalActual: number
-    veces: number
     malintencionado: number
     personasUltimo: number
     medios: [string, number][]

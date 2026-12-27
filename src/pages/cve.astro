@@ -18,7 +18,8 @@ const serie = { mensual: datos.mensual, anual: [] }
 const year = datos.corte.slice(0, 4)
 const anterior = String(Number(year) - 1)
 const total = totalAnual(serie, year)
-const veces = vecesAnterior(serie, year)
+const totalPrevio = totalAnual(serie, anterior)
+const veces = vecesAnterior(total, totalPrevio)
 const recuentos = datos.tecnologias as Record<string, { fallos: number; explotados: number }>
 const lista = tecnologias
   .map(({ id, nombre }) => ({ id, nombre, ...recuentos[id] }))
@@ -45,7 +46,7 @@ const nombres = new Map(tecnologias.map(({ id, nombre }) => [id, nombre]))
         <strong>{numero(total)}</strong> {t('fallos de seguridad publicados en', 'errors de seguretat publicats el')} {year}
       </p>
       <p>
-        <strong>{veces ? '×' + decimal(veces) : numero(totalAnual(serie, anterior))}</strong>
+        <strong>{veces ? '×' + decimal(veces) : numero(totalPrevio)}</strong>
         {veces ? t('respecto a todo', 'respecte de tot el') : t('en todo', 'durant tot el')} {anterior}
       </p>
       <p class="alerta">

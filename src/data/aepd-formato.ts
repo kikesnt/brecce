@@ -28,10 +28,11 @@ export function ejeMensual<P extends Punto>(serie: P[]) {
   return { mensual, huecos: mensual.length + 12 - mes }
 }
 
-/** Cuántas veces el total del año anterior, si ya lo supera. En enero saldría «×0». */
-export function vecesAnterior(serie: SerieBase, year: string) {
-  const veces = totalAnual(serie, year) / totalAnual(serie, String(Number(year) - 1))
-  return veces > 1 ? veces : undefined
+/** Con un decimal, una subida de menos del 5 % se mostraría como «×1». */
+export function vecesAnterior(actual: number, previo: number) {
+  if (!previo) return undefined
+  const veces = actual / previo
+  return veces >= 1.05 ? veces : undefined
 }
 
 export const ciber = 'Ciberincidente: '

@@ -53,7 +53,8 @@ export function iniciarGraficas() {
     const acotar = (i: number) => Math.max(0, Math.min(columnas.length - 1, i))
     const seguir = (event: PointerEvent) => {
       if (!anchoGrafica) medir()
-      mostrar(acotar(Math.floor(((event.clientX - izquierdaGrafica) / anchoGrafica) * huecos)))
+      const i = Math.floor(((event.clientX - izquierdaGrafica) / anchoGrafica) * huecos)
+      mostrar(i < columnas.length ? acotar(i) : -1)
     }
     grafica.addEventListener('pointerenter', medir, { passive: true })
     grafica.addEventListener('pointermove', seguir, { passive: true })

@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { ejeMensual, tramoAnual, vecesAnterior } from '../src/data/aepd-formato'
+import { iniciarGraficas } from '../src/graficas'
 import { $, delServidor } from './navegador'
 
 /** Un valor por mes desde enero de `desde` hasta `hasta`. */
@@ -35,13 +36,34 @@ test('en las páginas, el último año ocupa doce huecos', async () => {
   }
 })
 
-test('solo compara con el año anterior cuando ya lo supera', () => {
-  const serie = (hasta: string, valor: number) => ({
-    mensual: [...meses(2026, '2026-12'), { periodo: hasta, valor }],
-    anual: [],
-  })
-  expect(vecesAnterior(serie('2027-01', 27), '2027')).toBeUndefined()
-  expect(vecesAnterior(serie('2027-01', 3000), '2027')).toBe(2.5)
+test('el puntero no muestra enero sobre los meses futuros y el teclado termina en enero', () => {
+  const grafica = document.createElement('div')
+  grafica.className = 'columnas'
+  grafica.dataset.huecos = '12'
+  grafica.innerHTML = '<svg><rect data-m="2027-01" data-v="27"></rect></svg><output hidden></output>'
+  grafica.getBoundingClientRect = () => new DOMRect(0, 0, 360, 240)
+  document.body.append(grafica)
+  try {
+    iniciarGraficas()
+    const lectura = $<HTMLOutputElement>('output', grafica)
+    grafica.dispatchEvent(new PointerEvent('pointermove', { clientX: 15 }))
+    expect(lectura.hidden).toBe(false)
+    grafica.dispatchEvent(new PointerEvent('pointermove', { clientX: 45 }))
+    expect(lectura.hidden).toBe(true)
+    grafica.dispatchEvent(new KeyboardEvent('keydown', { key: 'End' }))
+    expect(lectura.hidden).toBe(false)
+    expect(lectura.textContent).toContain('enero de 2027')
+  } finally {
+    grafica.remove()
+  }
+})
+
+test('solo compara si hay una base y el multiplicador redondeado supera uno', () => {
+  expect(vecesAnterior(27, 0)).toBeUndefined()
+  expect(vecesAnterior(27, 1200)).toBeUndefined()
+  expect(vecesAnterior(1201, 1200)).toBeUndefined()
+  expect(vecesAnterior(1260, 1200)).toBe(1.05)
+  expect(vecesAnterior(3000, 1200)).toBe(2.5)
 })
 
 test('en enero no dice «de enero a enero»', () => {
