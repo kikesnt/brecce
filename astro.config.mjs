@@ -211,7 +211,7 @@ export default defineConfig({
             const ruta = '/' + archivo.replace(/(?:^|\/)index\.astro$/, '').replace(/\.astro$/, '')
             injectRoute({ pattern: enCa(ruta), entrypoint: './src/pages/' + archivo })
           }
-          for (const archivo of ['rss.xml', 'datos/registro.json'])
+          for (const archivo of ['rss.xml', 'datos/registro.json', 'datos/novedades.json'])
             injectRoute({ pattern: '/ca/' + archivo, entrypoint: './src/pages/' + archivo + '.ts' })
         },
       },

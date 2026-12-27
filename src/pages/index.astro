@@ -14,6 +14,7 @@ import Icon from '../components/Icon.astro'
 import Huella from '../components/Huella.astro'
 import NotaRegistro from '../components/NotaRegistro.astro'
 import Medios from '../components/Medios.astro'
+import Novedades from '../components/Novedades.astro'
 import * as datos from '../data/consultas'
 import { slug } from '../data/registro'
 import { idioma } from '../data/idioma'
@@ -58,6 +59,7 @@ const { brechas, empresas, instituciones } = recuento
     </a>
   </section>
   <Graves brechas={graves} />
+  <Novedades />
   <section aria-label={t('Últimas brechas', 'Últimes bretxes')} id="registro">
     <Buscador vista="brechas" {anios} {sectores} {recuento} />
     <div id="resultados" set:html={filasBrechas(ultimas, {}, 0, ca)} />
@@ -65,6 +67,16 @@ const { brechas, empresas, instituciones } = recuento
     <a class="todas" href={enlace('/brechas/')}>
       {t(`Ver las ${brechas} brechas`, `Mostra les ${brechas} bretxes`)} <Icon name="arrow" size={17} />
     </a>
+    <div id="recordar" hidden>
+      <button type="button" aria-pressed="false" aria-describedby="recordar-nota">{t(
+        'Enséñame las nuevas cuando vuelva',
+        'Ensenya’m les noves quan torni',
+      )}</button>
+      <p id="recordar-nota" role="status">{t(
+        'Tu navegador recordará cuáles había hoy. No se envía a Internet.',
+        'El navegador recordarà quines hi havia avui. No s’envia a Internet.',
+      )}</p>
+    </div>
     <p class="sr" aria-live="polite" id="total"></p>
     <NotaRegistro />
   </section>

@@ -200,6 +200,31 @@ document.addEventListener('keydown', (event) => {
   }
 })
 
+// «Enséñame las nuevas cuando vuelva»: quien no lo pide no descarga nada más.
+{
+  const recordar = document.getElementById('recordar')!
+  const boton = recordar.querySelector('button')!
+  let pedidas = false
+  try {
+    pedidas = !!localStorage.getItem('novedades')
+  } catch {
+    // Sin almacenamiento no puede haberlas pedido.
+  }
+  boton.setAttribute('aria-pressed', String(pedidas))
+  recordar.hidden = false
+  if (pedidas) void import('./novedades').then((m) => m.mostrar()).catch(() => {})
+  boton.addEventListener('click', () => {
+    import('./novedades')
+      .then((m) => m.alternar())
+      .catch(() => {
+        recordar.querySelector('p')!.textContent =
+          document.documentElement.lang === 'ca'
+            ? 'No ho hem pogut activar. Torna a carregar la pàgina i prova-ho de nou.'
+            : 'No hemos podido activarlo. Recarga la página e inténtalo otra vez.'
+      })
+  })
+}
+
 // Carga la interactividad de la gráfica solo cuando el visitante se acerca a «El contexto, en cifras».
 const grafica = document.querySelector('.columnas')
 if (grafica) {

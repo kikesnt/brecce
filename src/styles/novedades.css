@@ -1,0 +1,65 @@
+/* Portada: brechas añadidas desde la última visita y el botón para pedirlas. */
+.novedades {
+  padding-bottom: 60px;
+}
+.novedades h2 {
+  margin-bottom: 12px;
+  font:
+    520 16px/1.3 RegistroSans,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.novedades-filas:first-of-type {
+  border-top: 1px solid var(--line);
+}
+.novedades summary {
+  min-height: 44px;
+  padding: 14px 8px 0;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.novedades summary:hover {
+  color: var(--red);
+}
+.novedades [open] summary {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+#recordar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 20px;
+}
+#recordar button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: 500 14px/1.3 var(--sans);
+  letter-spacing: -0.015em;
+}
+#recordar button:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+#recordar [aria-pressed='true']::before {
+  content: '✓ ';
+}
+#recordar p {
+  font-size: 13px;
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .novedades {
+    padding-bottom: 44px;
+  }
+  .novedades summary {
+    padding-inline: 0;
+  }
+}

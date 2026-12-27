@@ -66,6 +66,8 @@ La compilación usa una única lectura del registro para las páginas, el índic
 
 Los canales `/rss.xml` y `/ca/rss.xml` incluyen las últimas 50 fichas añadidas, de la más nueva a la más antigua (`src/data/altas.ts`). Revisar una ficha no la cambia de sitio ni de día. Como es estático, una brecha nueva llega a los lectores cuando se despliega.
 
+`/datos/novedades.json` lleva esas mismas 50 fichas, con su fila ya pintada, para «Enséñame las nuevas cuando vuelva». Solo lo descarga quien lo ha pedido en la portada. `src/novedades.ts` compara el orden de alta con el de la visita anterior, guardado en el navegador, y una visita dura un día (`src/data/novedades.ts`). No lo actives por defecto: guardar la última visita sin que nadie lo pida requeriría consentimiento (artículo 22.2 de la LSSI).
+
 Si el RSS o el sitemap no han cambiado, Cloudflare responde 304. Las páginas no lo aprovechan en producción, porque Bot Fight Mode modifica su HTML y Cloudflare les quita la cabecera `ETag`. El Worker distingue ruta, filtros y orden al revalidar cada listado. Las búsquedas y el formulario llevan `private, no-store`. El texto buscado puede seguir en la URL y el historial del navegador.
 
 En Chrome de escritorio, `public/precarga.json` prepara la página siguiente al pulsar un enlace. Excluye las búsquedas, los cambios de vista y orden, los datos, el formulario y «Mis empresas». Estas dos últimas páginas usan `Cross-Origin-Opener-Policy: same-origin` para aislar el borrador y la lista personal de otras webs. En el móvil se omite la precarga porque cada toque para desplazarse pediría una ficha. Speed Brain está desactivado en Cloudflare porque responde 503 a todas las precargas de las páginas de un Worker.

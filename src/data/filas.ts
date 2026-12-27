@@ -178,6 +178,9 @@ function fila(dato: Caso | Empresa, inmediata: boolean, ca: boolean) {
   return html
 }
 
+/** Una fila suelta, para las novedades de la portada. */
+export const filaBrecha = (brecha: Caso, ca: boolean) => fila(brecha, false, ca)
+
 export function filasBrechas(brechas: Caso[], filtros: Filtros = {}, inmediatas = 6, ca = false) {
   const filas = brechas.map((b, i) => fila(b, i < inmediatas, ca)).join('')
   return `<div id="brechas">${leyendaHtml(brechas, ca)}${cabecera(filtros, ca)}${filas}</div>`
