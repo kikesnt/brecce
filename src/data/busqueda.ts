@@ -13,13 +13,22 @@ export function normalizar(s: string) {
 const coletillas =
   /\b(corre[ou]s?|tar[jg]et(?:as?|es)) (?:electronic(?:os?|s)?|de (?:credit|debit)o?)\b/g
 
+// Lo que se escribe con varias palabras y las fichas dicen con una
+const expresiones: [RegExp, string][] = [
+  [/\b(?:numeros? de )?carnet?s? (?:de |d')identi(?:dad|tat)\b/g, 'dni'],
+  [/\b(?:numeros? de )?(?:cuentas?|comptes?) (?:bancari[ao]?s?|corrientes?|corrents?)\b/g, 'iban'],
+  [/\bnumeros? de (?:cuenta|compte)s?\b/g, 'iban'],
+  [/\bnumeros? de (telefon|movil|mobil)/g, '$1'],
+]
+
 /**
  * Las palabras de la búsqueda, normalizadas y sin puntuación a los lados. Las comas y los puntos y coma
  * también separan: «dni,teléfono». Los símbolos sueltos solo cuentan si no hay ninguna palabra.
  */
 export function palabras(q?: string) {
   if (!q) return []
-  const texto = normalizar(q).replace(coletillas, '$1')
+  let texto = normalizar(q).replace(coletillas, '$1')
+  for (const [expresion, palabra] of expresiones) texto = texto.replace(expresion, palabra)
   const limpias = texto
     .split(/[\s,;]+/)
     .map((p) => p.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''))
@@ -31,9 +40,25 @@ export function palabras(q?: string) {
 const equivalentes = [
   ['correo', 'correu', 'email', 'e-mail', 'mail'],
   ['contrasena', 'contrasenya', 'password'],
-  ['telefono', 'telefon'],
+  ['telefono', 'telefon', 'movil', 'mobil'],
   ['tarjeta', 'targeta'],
-  ['direccion', 'adreca'],
+  ['direccion', 'adreca', 'domicilio', 'domicili'],
+  [
+    'iban',
+    'cuenta bancaria',
+    'cuentas bancarias',
+    'numero de cuenta',
+    'numeros de cuenta',
+    'cuenta corriente',
+    'cuentas corrientes',
+    'compte bancari',
+    'comptes bancaris',
+    'numero de compte',
+    'numeros de compte',
+    'compte corrent',
+    'comptes corrents',
+  ],
+  ['hacienda', 'hisenda', 'aeat', 'agencia tributaria'],
   ['ayuntamiento', 'ajuntament'],
   ['universidad', 'universitat'],
 ]
