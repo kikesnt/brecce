@@ -33,6 +33,16 @@ test('encuentra lo mismo con sinónimos, en singular, en plural y en catalán', 
   expect(encuentra('Universitat de València', 'universidad de valencia')).toBe(true)
 })
 
+test('encuentra las instituciones con el nombre en castellano o en catalán', () => {
+  const encuentra = (texto: string, q: string) => contiene(palabras(q))(normalizar(texto))
+  expect(encuentra('Departament de Salut de Catalunya', 'salud')).toBe(true)
+  expect(encuentra('Servei de Salut de les Illes Balears', 'servicio de salud')).toBe(true)
+  expect(encuentra('Institut Català de la Salut', 'instituto salud')).toBe(true)
+  expect(encuentra('Federació d’Entitats Excursionistes de Catalunya', 'federación')).toBe(true)
+  expect(encuentra('Servicio Andaluz de Salud', 'servei salut')).toBe(true)
+  expect(encuentra('Datos saludables', 'salut')).toBe(false)
+})
+
 test('encuentra los datos y Hacienda con las palabras de cada día', () => {
   const encuentra = (texto: string, q: string) => contiene(palabras(q))(normalizar(texto))
   for (const q of ['móvil', 'número de móvil', 'números de teléfono', 'mòbil'])
