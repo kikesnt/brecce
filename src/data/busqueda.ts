@@ -36,6 +36,10 @@ const equivalentes = [
   ['direccion', 'adreca'],
   ['ayuntamiento', 'ajuntament'],
   ['universidad', 'universitat'],
+  ['salud', 'salut'],
+  ['servicio', 'servei'],
+  ['instituto', 'institut'],
+  ['federacion', 'federacio'],
 ]
 
 /** La palabra en singular y en plural, también cuando en catalán cambia la vocal, como targeta y targetes */
