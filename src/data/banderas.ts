@@ -96,6 +96,13 @@ export const banderas: Record<string, Trazo[]> = {
     ['#3a8a4a', 'M6.9 7q2.1 2.6 4.2 0l.4.7q-2.5 2.8-5 0z'],
   ],
   'Países Bajos': filas('#a12', '#fff', '#248'),
+  Panamá: [
+    ['#fff', fondo],
+    ['#da121a', 'M9 0h9v6H9z'],
+    ['#072357', 'M0 6h9v6H0z'],
+    ['#072357', 'M4.5 1L5 2.5L6.6 2.5L5.4 3.5L5.8 5L4.5 4.1L3.2 5L3.6 3.5L2.4 2.5L4 2.5z'],
+    ['#da121a', 'M13.5 7L14 8.5L15.6 8.5L14.4 9.5L14.8 11L13.5 10.1L12.2 11L12.6 9.5L11.4 8.5L13 8.5z'],
+  ],
   Polonia: filas('#fff', '#d13'),
   Portugal: [
     ['#d11', 'M6 0h12v12H6z'],

@@ -80,3 +80,9 @@ test('el pie enlaza a Filtraciones EC junto a la bandera de Ecuador', () => {
   expect(enlace.textContent).toContain('Filtraciones EC')
   expect(enlace.closest('li')?.querySelector('svg.bandera path')).toBeTruthy()
 })
+
+test('el pie enlaza a Esclusas junto a la bandera de Panamá', () => {
+  const enlace = $('footer .hermanos a[href="https://esclusas.org/"]')
+  expect(enlace.textContent).toContain('Esclusas')
+  expect(enlace.closest('li')?.querySelector('svg.bandera path')).toBeTruthy()
+})
