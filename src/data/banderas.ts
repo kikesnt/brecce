@@ -80,6 +80,11 @@ export const banderas: Record<string, Trazo[]> = {
       'M6.7 1.3H18v1.4H6.7zM6.7 4H18v1.3H6.7zM0 6.7h18V8H0zM0 9.3h18v1.4H0zM2.7 0H4v2.7h2.7V4H4v2.7H2.7V4H0V2.7h2.7z',
     ],
   ],
+  Guatemala: [
+    ...columnas('#4997d0', '#fff', '#4997d0'),
+    ['#48734c', 'M7.5 5q0 2 1.5 2.7Q10.5 7 10.5 5L10 5.2q0 1.3-1 1.7-1-.4-1-1.7z'],
+    ['#ba965d', 'M8.6 5.1h.8v1.4h-.8z'],
+  ],
   Hungría: filas('#c23', '#fff', '#475'),
   Irlanda: columnas('#196', '#fff', '#f83'),
   Italia: columnas('#094', '#fff', '#c23'),
