@@ -78,13 +78,15 @@ const formas = (p: string) => [
   p.replace(/a$/, 'es'),
 ]
 
+const frasesCompiladas = equivalentes
+  .flat()
+  .filter((e) => e.includes(' '))
+  .flatMap((e) => [...new Set(formas(e))])
+  .map((e): [string, RegExp] => [e, new RegExp(`\\b${e}\\b`)])
+
 /** Las expresiones equivalentes de varias palabras que aparecen en el texto. Sueltas no significan lo mismo. */
 export const frases = (texto: string) =>
-  equivalentes
-    .flat()
-    .filter((e) => e.includes(' '))
-    .flatMap((e) => [...new Set(formas(e))])
-    .filter((e) => new RegExp(`\\b${e}\\b`).test(texto))
+  frasesCompiladas.filter(([, re]) => re.test(texto)).map(([e]) => e)
 
 function variantes(p: string) {
   if (!/^[a-z-]{4,}$/.test(p)) return undefined
