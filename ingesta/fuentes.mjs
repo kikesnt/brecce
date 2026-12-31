@@ -1,4 +1,4 @@
-// Recolectores de candidatos: Google News RSS + RSS propios + HIBP.
+// Recolectores de candidatos: Bing News RSS + RSS propios + HIBP (Google News opcional).
 // Un candidato es { titulo, url, medio, fecha, origen }.
 
 const DIAS_POR_DEFECTO = 3
@@ -83,6 +83,43 @@ export async function recogerGoogleNews(cfg, { fetchImpl = fetch } = {}) {
   return salida
 }
 
+/** Enlace real de una noticia de Bing News (viene envuelto en apiclick.aspx?url=…). */
+export function urlRealBing(link) {
+  try {
+    const u = new URL(link)
+    return u.searchParams.get('url') || link
+  } catch {
+    return link
+  }
+}
+
+export function urlBingNews(consulta, cfg) {
+  const hl = cfg.hl || 'it'
+  const cc = cfg.gl || 'IT'
+  return (
+    'https://www.bing.com/news/search?q=' +
+    encodeURIComponent(consulta) +
+    `&format=RSS&setlang=${encodeURIComponent(hl)}&cc=${encodeURIComponent(cc)}`
+  )
+}
+
+/** Bing News RSS: devuelve enlaces directos a la noticia (a diferencia de Google News). */
+export async function recogerBingNews(cfg, { fetchImpl = fetch } = {}) {
+  const salida = []
+  for (const consulta of cfg.consultas) {
+    try {
+      const res = await fetchImpl(urlBingNews(consulta, cfg), { signal: AbortSignal.timeout(20000) })
+      if (!res.ok) continue
+      for (const c of parsearFeed(await res.text(), { origen: 'bing-news' })) {
+        salida.push({ ...c, url: urlRealBing(c.url), consulta })
+      }
+    } catch {
+      // una consulta caída no para el resto
+    }
+  }
+  return salida
+}
+
 export async function recogerFeeds(cfg, { fetchImpl = fetch } = {}) {
   const salida = []
   for (const feed of cfg.rss || []) {
@@ -129,12 +166,12 @@ export async function recogerHibp(cfg, { fetchImpl = fetch } = {}) {
 }
 
 export async function recolectar(cfg, opts = {}) {
-  const [gn, feeds, hibp] = await Promise.all([
-    recogerGoogleNews(cfg, opts),
+  const [bing, feeds, hibp] = await Promise.all([
+    recogerBingNews(cfg, opts),
     recogerFeeds(cfg, opts),
     recogerHibp(cfg, opts),
   ])
-  return deduplicarCandidatos([...gn, ...feeds, ...hibp])
+  return deduplicarCandidatos([...bing, ...feeds, ...hibp])
 }
 
 export function deduplicarCandidatos(lista) {
