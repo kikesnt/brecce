@@ -1,0 +1,86 @@
+[
+  {
+    "candidato": {
+      "titulo": "Banca Aurora del Tirreno notifica un accesso non autorizzato ai dati dei clienti",
+      "url": "https://www.bancaauroratirreno.it/comunicato-sicurezza",
+      "medio": "Banca Aurora del Tirreno",
+      "fecha": "Tue, 30 Dec 2026 08:30:00 GMT",
+      "origen": "rss"
+    },
+    "texto": "Comunicato di sicurezza. Banca Aurora del Tirreno comunica che il 27 dicembre 2026 ha rilevato un accesso non autorizzato a un proprio server. Secondo la banca, l'incidente potrebbe aver esposto il codice fiscale, l'IBAN e i recapiti di una parte dei clienti dei servizi di home banking. L'istituto assicura che le password e i dati delle carte non sono stati coinvolti. Abbiamo bloccato l'accesso, rafforzato i controlli e inviato la notifica al Garante per la protezione dei dati personali. Invitiamo i clienti a diffidare di messaggi che chiedono codici o password e a contattarci per qualsiasi dubbio.",
+    "extraccion": {
+      "es_brecha": true,
+      "empresa": "Banca Aurora del Tirreno",
+      "sector": "Banca",
+      "fecha": "2026-12-30",
+      "titulo": "Accesso non autorizzato ai dati dei clienti di home banking",
+      "resumen": "Codice fiscale, IBAN e recapiti",
+      "hechos": "Il 27 dicembre 2026 la banca ha rilevato un accesso non autorizzato a un proprio server. L'incidente potrebbe aver esposto il codice fiscale, l'IBAN e i recapiti di una parte dei clienti di home banking.",
+      "datos": "Codice fiscale, IBAN e recapiti di una parte dei clienti dei servizi di home banking. L'istituto esclude password e dati delle carte.",
+      "respuesta": "Ha bloccato l'accesso, rafforzato i controlli e inviato la notifica al Garante per la protezione dei dati personali.",
+      "consejo": "Diffida dei messaggi che chiedono codici o password e contatta la banca per qualsiasi dubbio.",
+      "expuestos": ["codice fiscale", "IBAN", "contatti"],
+      "tipo_fuente": "comunicado_empresa",
+      "confianza": 0.93,
+      "citas": [
+        "ha rilevato un accesso non autorizzato a un proprio server",
+        "potrebbe aver esposto il codice fiscale, l'IBAN e i recapiti di una parte dei clienti dei servizi di home banking"
+      ]
+    }
+  },
+  {
+    "candidato": {
+      "titulo": "Denunciano la fuga di cartelle cliniche da una clinica di Verona",
+      "url": "https://www.quotidianolocale.example/clinica-santa-croce-fuga-dati",
+      "medio": "Quotidiano Locale",
+      "fecha": "Tue, 30 Dec 2026 10:00:00 GMT",
+      "origen": "google-news"
+    },
+    "texto": "Un gruppo di pazienti della Clinica Santa Croce di Verona ha denunciato questa settimana che le proprie cartelle cliniche circolano su un forum. Secondo la denuncia, i file conterrebbero nomi, codici fiscali, diagnosi ed esiti di laboratorio. La clinica non ha confermato la fuga di dati e ha fatto sapere al quotidiano di stare verificando i propri sistemi. L'Autorità garante ha ricordato che le strutture sanitarie devono notificare gli incidenti che riguardano dati sensibili.",
+    "extraccion": {
+      "es_brecha": true,
+      "empresa": "Clinica Santa Croce di Verona",
+      "sector": "Salud",
+      "fecha": "2026-12-30",
+      "titulo": "Denunciano la fuga di cartelle cliniche su un forum",
+      "resumen": "Cartelle cliniche con codici fiscali e diagnosi",
+      "hechos": "Un gruppo di pazienti ha denunciato che le proprie cartelle cliniche circolano su un forum. I file conterrebbero nomi, codici fiscali, diagnosi ed esiti di laboratorio. La clinica non ha confermato la fuga.",
+      "datos": "Nomi, codici fiscali, diagnosi ed esiti di laboratorio secondo la denuncia dei pazienti. La clinica non ha confermato la fuga di dati.",
+      "respuesta": "La clinica ha fatto sapere di stare verificando i propri sistemi e non ha confermato la fuga di dati.",
+      "consejo": "Chiedi alla clinica se i tuoi dati sono stati coinvolti e diffida dei messaggi che citano la tua diagnosi.",
+      "expuestos": ["salute", "codice fiscale"],
+      "tipo_fuente": "prensa",
+      "confianza": 0.84,
+      "citas": [
+        "ha denunciato questa settimana che le proprie cartelle cliniche circolano su un forum",
+        "La clinica non ha confermato la fuga di dati"
+      ]
+    }
+  },
+  {
+    "candidato": {
+      "titulo": "Un gruppo ransomware rivendica il furto di dati del Gruppo Alimentare Rossi",
+      "url": "https://forum.example/claim-gruppo-alimentare-rossi",
+      "medio": "Forum",
+      "fecha": "Tue, 30 Dec 2026 12:00:00 GMT",
+      "origen": "google-news"
+    },
+    "texto": "Un gruppo ransomware ha pubblicato sul proprio sito di leak di aver rubato 200 GB di dati del Gruppo Alimentare Rossi. Il post include schermate e un elenco di file, ma non contiene alcuna conferma dell'azienda né delle autorità.",
+    "extraccion": {
+      "es_brecha": true,
+      "empresa": "Gruppo Alimentare Rossi",
+      "sector": "Alimentación",
+      "fecha": "2026-12-30",
+      "titulo": "Un gruppo ransomware rivendica il furto di dati del Gruppo Alimentare Rossi",
+      "resumen": "Rivendicazione di ransomware",
+      "hechos": "Un gruppo ransomware afferma sul proprio sito di aver rubato 200 GB di dati del Gruppo Alimentare Rossi.",
+      "datos": "Non confermati.",
+      "respuesta": "Nessuna risposta nota.",
+      "consejo": "Segui solo le comunicazioni ufficiali dell'azienda.",
+      "expuestos": ["contatto"],
+      "tipo_fuente": "atacante",
+      "confianza": 0.4,
+      "citas": ["Un gruppo ransomware ha pubblicato sul proprio sito di leak di aver rubato 200 GB di dati del Gruppo Alimentare Rossi"]
+    }
+  }
+]

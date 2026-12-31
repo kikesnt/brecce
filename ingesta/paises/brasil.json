@@ -1,0 +1,23 @@
+{
+  "nombre": "Brasil",
+  "idioma": "pt-BR",
+  "idiomaDestino": "portugués de Brasil",
+  "hl": "pt-BR",
+  "gl": "BR",
+  "ceid": "BR:pt-419",
+  "consultas": [
+    "vazamento de dados",
+    "ataque cibernético",
+    "dados pessoais vazados",
+    "invasão de dados",
+    "incidente de segurança dados"
+  ],
+  "rss": [],
+  "tlds": [".br", ".com.br", ".gov.br"],
+  "dominiosOficiales": ["gov.br"],
+  "sinConfirmar": "Não confirmado.",
+  "datosSinConfirmar": "Nenhum dado afetado confirmado.",
+  "respuestaDesconocida": "Não há resposta pública conhecida da organização.",
+  "consejoBase": "Troque as senhas reutilizadas e desconfie de mensagens que citem seus dados.",
+  "llmModel": "openai/gpt-4o-mini"
+}

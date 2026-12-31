@@ -1,0 +1,29 @@
+{
+  "nombre": "Italia",
+  "idioma": "it-IT",
+  "idiomaDestino": "italiano",
+  "hl": "it",
+  "gl": "IT",
+  "ceid": "IT:it",
+  "consultas": [
+    "violazione dati personali",
+    "breccia di dati",
+    "data breach",
+    "attacco informatico dati",
+    "fuga di dati personali",
+    "dati personali esposti",
+    "Garante privacy violazione dati"
+  ],
+  "rss": [
+    { "url": "https://www.cybersecitalia.it/feed/", "medio": "Cybersec Italia" },
+    { "url": "https://www.securityinfo.it/feed/", "medio": "SecurityInfo.it" },
+    { "url": "https://www.agendadigitale.eu/feed/", "medio": "Agenda Digitale" }
+  ],
+  "tlds": [".it", ".gov.it"],
+  "dominiosOficiales": ["gov.it", "garanteprivacy.it"],
+  "sinConfirmar": "Non confermato.",
+  "datosSinConfirmar": "Nessun dato coinvolto confermato.",
+  "respuestaDesconocida": "Nessuna risposta pubblica nota dell'organizzazione.",
+  "consejoBase": "Cambia le password riutilizzate e diffida dei messaggi che citano tuoi dati.",
+  "llmModel": "openai/gpt-4o-mini"
+}

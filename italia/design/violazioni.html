@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<title>Violazioni · Brecce</title>
+<style>
+  :root {
+    --paper:#f6f5f0; --card:#ffffff; --ink:#111418; --muted:#5c6470; --faint:#8a919c;
+    --line:rgba(17,20,24,.10); --line-strong:rgba(17,20,24,.22); --soft:#eeece5;
+    --accent:#1d4ed8; --accent-ink:#ffffff; --ink-inverse:#f6f5f0;
+    --dot-molto:#c92a2a; --dot-alto:#d9480f; --dot-medio:#a16207; --dot-basso:#2b8a3e;
+    --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper:#0e1013; --card:#15181d; --ink:#f1f2f4; --muted:#9aa3b0; --faint:#6c7684; --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.22); --soft:#1b1f26; --accent:#7ea6ff; --accent-ink:#0e1013; --ink-inverse:#0e1013; --dot-molto:#ff8a8a; --dot-alto:#ffab7a; --dot-medio:#e8c05a; --dot-basso:#7bd88f; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--font-sans); font-feature-settings:"cv11","ss01"; -webkit-font-smoothing:antialiased; overflow-x:clip; }
+  img, svg { max-width:100%; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { color:var(--accent); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:6px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+
+  .proto { background:var(--ink); color:var(--ink-inverse); font-size:12.5px; text-align:center; padding:6px 14px; }
+  .proto b { font-weight:600; color:var(--accent); }
+  @media (prefers-color-scheme: dark) { .proto { background:#05070a; color:#c9d0da; } }
+
+  header.site { position:sticky; top:0; z-index:30; border-bottom:1px solid var(--line); background:color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter:saturate(1.4) blur(10px); }
+  .bar { display:flex; align-items:center; gap:24px; height:62px; }
+  .brand { display:flex; align-items:center; gap:11px; font-weight:700; font-size:19px; letter-spacing:-0.025em; }
+  .brand .div { width:1px; height:26px; background:var(--line); }
+  .brand small { display:block; font-weight:500; font-size:11.5px; line-height:1.25; color:var(--muted); letter-spacing:0; }
+  nav.main { display:flex; gap:20px; font-size:14px; color:var(--muted); flex:1; }
+  nav.main a:hover { color:var(--ink); }
+  nav.main a[aria-current] { color:var(--ink); font-weight:600; }
+  .h-search { display:flex; align-items:center; gap:8px; height:36px; padding:0 12px; border:1px solid var(--line); border-radius:9px; font-size:13px; color:var(--muted); background:var(--card); }
+  .pro-link { font-size:13.5px; font-weight:600; color:var(--accent); white-space:nowrap; }
+  .menu { display:none; position:relative; }
+  .menu summary { list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 12px; border:1px solid var(--line); border-radius:9px; font-size:13.5px; font-weight:600; }
+  .menu summary::-webkit-details-marker { display:none; }
+  .menu-panel { position:absolute; right:0; top:48px; width:min(78vw,270px); background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:0 20px 44px -14px rgba(0,0,0,.3); padding:6px; display:grid; z-index:40; }
+  .menu-panel a { padding:12px; border-radius:9px; font-size:15px; }
+  .menu-panel a:hover { background:var(--soft); color:var(--ink); }
+  .menu-panel .menu-pro { color:var(--accent); font-weight:600; border-top:1px solid var(--line); border-radius:0 0 9px 9px; margin-top:4px; padding-top:13px; }
+  @media (max-width:900px) { nav.main,.h-search,.pro-link { display:none; } .bar { justify-content:space-between; } .menu { display:block; } }
+  @media (max-width:520px) { .brand small,.brand .div { display:none; } .wrap { padding:0 16px; } }
+
+  .pagehead { padding:34px 0 22px; border-bottom:1px solid var(--line-strong); }
+  .crumbs { font-size:13px; color:var(--muted); margin-bottom:14px; display:flex; gap:6px; flex-wrap:wrap; }
+  .crumbs span[aria-hidden] { color:var(--faint); }
+  .eyebrow { font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  h1 { font:600 clamp(30px, 4vw, 44px)/1.08 var(--font-serif); letter-spacing:-0.02em; margin:8px 0 10px; }
+  .sub { color:var(--muted); margin:0; max-width:64ch; }
+
+  .layout { display:grid; grid-template-columns:236px minmax(0,1fr); gap:44px; padding:28px 0 0; align-items:start; }
+  @media (max-width: 900px) { .layout { grid-template-columns:1fr; gap:20px; } }
+
+  /* Filters */
+  .fbox { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:6px 16px 10px; position:sticky; top:84px; }
+  @media (max-width: 900px) { .fbox { position:static; } }
+  .fbox > summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding:12px 0; }
+  .fbox > summary::-webkit-details-marker { display:none; }
+  .fbox > summary::after { content:"–"; font-size:16px; color:var(--faint); }
+  .fbox:not([open]) > summary::after { content:"+"; }
+  .fbox:not([open]) > summary { padding-bottom:12px; }
+  .fg { padding:12px 0 10px; border-top:1px solid var(--line); }
+  .fg h3 { font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); margin:0 0 8px; }
+  .opt { display:flex; align-items:center; gap:9px; font-size:14px; padding:5px 0; color:var(--ink); cursor:pointer; }
+  .opt .box { width:15px; height:15px; border:1.5px solid var(--line-strong); border-radius:4px; flex:none; display:grid; place-items:center; }
+  .opt[aria-pressed="true"] .box { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .opt .d { width:7px; height:7px; border-radius:50%; }
+  .opt .count { margin-left:auto; font-size:12px; color:var(--faint); font-variant-numeric:tabular-nums; }
+  .reset { display:inline-block; margin:10px 0 2px; font-size:13px; font-weight:600; color:var(--accent); }
+  @media (max-width: 900px) { .fg .opts { display:flex; flex-wrap:wrap; gap:6px 14px; } .opt { padding:4px 0; } }
+
+  /* Results toolbar */
+  .toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin-bottom:14px; }
+  .toolbar .count { font-size:13.5px; color:var(--muted); }
+  .toolbar .count b { color:var(--ink); }
+  .toolbar .grow { flex:1; }
+  .sort { display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); }
+  .sort select { font:inherit; font-size:13.5px; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:8px; padding:7px 10px; }
+  .active { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .active span { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; padding:5px 9px; border-radius:7px; background:var(--soft); }
+  .active span a { color:var(--muted); }
+  .active span a:hover { color:var(--ink); }
+
+  /* Rows */
+  .rows { display:grid; gap:10px; }
+  .row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 20px; padding:17px 18px; background:var(--card); border:1px solid var(--line); border-radius:13px; transition:border-color .15s ease, box-shadow .15s ease; position:relative; }
+  .row:hover { border-color:var(--line-strong); box-shadow:0 1px 2px rgba(17,20,24,.05), 0 10px 24px -12px rgba(17,20,24,.16); }
+  .row .who { display:flex; align-items:center; gap:10px; font-size:13.5px; color:var(--muted); margin-bottom:7px; flex-wrap:wrap; }
+  .mono { width:26px; height:26px; border-radius:7px; display:grid; place-items:center; font-size:11px; font-weight:700; background:var(--soft); color:var(--ink); flex:none; }
+  .who b { color:var(--ink); font-weight:600; font-size:14px; }
+  .row h2 { font-size:17px; line-height:1.32; letter-spacing:-0.01em; font-weight:600; margin:0 0 9px; }
+  .row h2 a::after { content:""; position:absolute; inset:0; border-radius:inherit; }
+  .row .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .row .chips span { font-size:11.5px; line-height:1; padding:5px 7px; border:1px solid var(--line); border-radius:6px; }
+  .side { display:flex; flex-direction:column; align-items:flex-end; gap:7px; font-size:12px; text-align:right; white-space:nowrap; }
+  .risk { display:inline-flex; align-items:center; gap:6px; font-weight:600; color:var(--ink); font-size:12.5px; }
+  .risk .d { width:7px; height:7px; border-radius:50%; }
+  .state { display:inline-flex; align-items:center; gap:5px; color:var(--muted); font-size:12px; }
+  @media (max-width: 620px) { .row { grid-template-columns:1fr; } .side { flex-direction:row; flex-wrap:wrap; align-items:center; text-align:left; white-space:normal; padding-top:6px; border-top:1px solid var(--line); } }
+
+  .pager { display:flex; align-items:center; justify-content:center; gap:6px; padding:26px 0 0; font-size:13.5px; }
+  .pager a { min-width:34px; height:34px; display:grid; place-items:center; padding:0 8px; border:1px solid var(--line); border-radius:8px; color:var(--muted); background:var(--card); }
+  .pager a[aria-current] { background:var(--ink); color:var(--paper); border-color:var(--ink); font-weight:600; }
+  .pager a:hover { border-color:var(--line-strong); color:var(--ink); }
+  .pager a[aria-current]:hover { color:var(--paper); }
+
+  footer.site { margin-top:80px; border-top:1px solid var(--line); padding:28px 0 44px; }
+  .legal { font-size:12.5px; color:var(--faint); display:flex; justify-content:space-between; gap:8px 24px; flex-wrap:wrap; }
+  @media (max-width: 560px) { .legal { flex-direction:column; gap:6px; } }
+</style>
+</head>
+<body>
+<div class="proto"><b>Prototipo di design</b> · elenco di esempio, non sono casi reali</div>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="Brecce, home">
+      <svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#10131a"/><path d="M44.1 27.9A15 15 0 1 1 32.6 18.2" fill="none" stroke="#f7f6f2" stroke-width="6" stroke-linecap="round"/><circle cx="44.6" cy="15.8" r="4.3" fill="#6f9bff"/></svg>
+      <span>brecce</span><span class="div" aria-hidden="true"></span>
+      <small>Registro civico<br>delle violazioni di dati</small>
+    </a>
+    <nav class="main" aria-label="Principale">
+      <a href="violazioni.html" aria-current="page">Violazioni</a><a href="#">Aziende</a><a href="#">Enti</a><a href="index.html#guide">Guide</a><a href="#">Statistiche</a><a href="#">Criteri</a>
+    </nav>
+    <a class="h-search" href="violazioni.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Cerca</a>
+    <a class="pro-link" href="#">Per aziende →</a>
+    <details class="menu">
+      <summary aria-label="Apri il menu di navigazione"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</summary>
+      <nav class="menu-panel" aria-label="Navigazione mobile">
+        <a href="violazioni.html">Violazioni</a><a href="#">Aziende</a><a href="#">Enti</a><a href="index.html#guide">Guide</a><a href="#">Statistiche</a><a href="#">Criteri</a><a href="violazioni.html">Cerca nel registro</a><a class="menu-pro" href="#">Per aziende →</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="pagehead">
+    <div class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Violazioni</span></div>
+    <span class="eyebrow">Registro</span>
+    <h1>Violazioni</h1>
+    <p class="sub">Tutte le schede pubblicate, dalla più recente. Filtra per rischio, anno, settore o tipo di dato.</p>
+  </div>
+
+  <div class="layout">
+    <details class="fbox" open>
+      <summary>Filtri</summary>
+      <div class="fg">
+        <h3>Rischio</h3>
+        <div class="opts">
+          <span class="opt" aria-pressed="true"><span class="box"></span><i class="d" style="background:var(--dot-molto)"></i>Molto alto<span class="count">2</span></span>
+          <span class="opt" aria-pressed="false"><span class="box"></span><i class="d" style="background:var(--dot-alto)"></i>Alto<span class="count">1</span></span>
+          <span class="opt" aria-pressed="false"><span class="box"></span><i class="d" style="background:var(--dot-medio)"></i>Medio<span class="count">2</span></span>
+          <span class="opt" aria-pressed="false"><span class="box"></span><i class="d" style="background:var(--dot-basso)"></i>Basso<span class="count">0</span></span>
+        </div>
+      </div>
+      <div class="fg">
+        <h3>Anno</h3>
+        <div class="opts">
+          <span class="opt" aria-pressed="true"><span class="box"></span>2026<span class="count">5</span></span>
+          <span class="opt" aria-pressed="false"><span class="box"></span>2025<span class="count">0</span></span>
+          <span class="opt" aria-pressed="false"><span class="box"></span>2024<span class="count">0</span></span>
+        </div>
+      </div>
+      <div class="fg">
+        <h3>Settore</h3>
+        <div class="opts">
+          <span class="opt" aria-pressed="false"><span class="box"></span>Banca<span class="count">1</span></span>
+          <span class="opt" aria-pressed="false"><span class="box"></span>Sanità<span class="count">2</span></span>
+          <span class="opt" aria-pressed="false"><span class="box"></span>Pubblica amministrazione<span class="count">1</span></span>
+          <span class="opt" aria-pressed="false"><span class="box"></span>Alimentare<span class="count">1</span></span>
+        </div>
+      </div>
+      <div class="fg">
+        <h3>Tipo di dato</h3>
+        <div class="opts">
+          <span class="opt" aria-pressed="false"><span class="box"></span>Dati sanitari<span class="count">2</span></span>
+          <span class="opt" aria-pressed="false"><span class="box"></span>Codice fiscale<span class="count">3</span></span>
+          <span class="opt" aria-pressed="false"><span class="box"></span>Carta di credito<span class="count">0</span></span>
+          <span class="opt" aria-pressed="false"><span class="box"></span>IBAN<span class="count">1</span></span>
+          <span class="opt" aria-pressed="false"><span class="box"></span>Password<span class="count">0</span></span>
+          <span class="opt" aria-pressed="false"><span class="box"></span>Email e telefono<span class="count">2</span></span>
+        </div>
+      </div>
+      <div class="fg">
+        <h3>Stato</h3>
+        <div class="opts">
+          <span class="opt" aria-pressed="false"><span class="box"></span>Confermato<span class="count">2</span></span>
+          <span class="opt" aria-pressed="false"><span class="box"></span>Da confermare<span class="count">3</span></span>
+        </div>
+      </div>
+      <a class="reset" href="#">Azzera i filtri</a>
+    </details>
+
+    <section aria-label="Risultati">
+      <div class="toolbar">
+        <span class="count"><b>5</b> violazioni · aggiornate il 31 dicembre 2026</span>
+        <span class="grow"></span>
+        <label class="sort">Ordina per
+          <select aria-label="Ordina i risultati">
+            <option>Più recenti</option>
+            <option>Rischio più alto</option>
+            <option>Nome A–Z</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="rows">
+        <article class="row">
+          <div>
+            <div class="who"><span class="mono">CS</span><b>Clinica Santa Croce di Verona</b><span>· 30 dic 2026</span></div>
+            <h2><a href="violazione.html">Denunciano la fuga di cartelle cliniche su un forum</a></h2>
+            <div class="chips"><span>Dati sanitari</span><span>Codice fiscale</span></div>
+          </div>
+          <div class="side">
+            <span class="risk"><i class="d" style="background:var(--dot-molto)"></i>Molto alto</span>
+            <span class="state"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Da confermare</span>
+          </div>
+        </article>
+
+        <article class="row">
+          <div>
+            <div class="who"><span class="mono">BA</span><b>Banca Aurora del Tirreno</b><span>· 30 dic 2026</span></div>
+            <h2><a href="violazione.html">Accesso non autorizzato ai dati dei clienti di home banking</a></h2>
+            <div class="chips"><span>Codice fiscale</span><span>IBAN</span><span>Recapiti</span></div>
+          </div>
+          <div class="side">
+            <span class="risk"><i class="d" style="background:var(--dot-alto)"></i>Alto</span>
+            <span class="state"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Confermato dall'azienda</span>
+          </div>
+        </article>
+
+        <article class="row">
+          <div>
+            <div class="who"><span class="mono">CM</span><b>Comune di Monteverde</b><span>· 28 dic 2026</span></div>
+            <h2><a href="violazione.html">Un file con i dati dei residenti accessibile senza password</a></h2>
+            <div class="chips"><span>Nome</span><span>Indirizzo</span><span>Email</span></div>
+          </div>
+          <div class="side">
+            <span class="risk"><i class="d" style="background:var(--dot-medio)"></i>Medio</span>
+            <span class="state"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Da confermare</span>
+          </div>
+        </article>
+
+        <article class="row">
+          <div>
+            <div class="who"><span class="mono">GR</span><b>Gruppo Alimentare Rossi</b><span>· 27 dic 2026</span></div>
+            <h2><a href="violazione.html">Attacco ransomware: la produzione si ferma per due giorni</a></h2>
+            <div class="chips"><span>Dati non confermati</span></div>
+          </div>
+          <div class="side">
+            <span class="risk"><i class="d" style="background:var(--dot-medio)"></i>Medio</span>
+            <span class="state"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Confermato dall'azienda</span>
+          </div>
+        </article>
+
+        <article class="row">
+          <div>
+            <div class="who"><span class="mono">SM</span><b>Studio Medico Valdisieve</b><span>· 23 dic 2026</span></div>
+            <h2><a href="violazione.html">Referti visibili tramite un link non protetto</a></h2>
+            <div class="chips"><span>Dati sanitari</span><span>Codice fiscale</span></div>
+          </div>
+          <div class="side">
+            <span class="risk"><i class="d" style="background:var(--dot-molto)"></i>Molto alto</span>
+            <span class="state"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Da confermare</span>
+          </div>
+        </article>
+      </div>
+
+      <nav class="pager" aria-label="Pagine">
+        <a href="#" aria-current="page">1</a><a href="#">2</a><a href="#">3</a><a href="#">→</a>
+      </nav>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap legal">
+    <span>Progetto indipendente · Non è un registro ufficiale e non è collegato al Garante per la protezione dei dati personali.</span>
+    <span>Ispirato a brechas.es (licenza MIT) · Prototipo di design</span>
+  </div>
+</footer>
+</body>
+</html>

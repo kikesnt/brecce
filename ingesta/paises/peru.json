@@ -1,0 +1,23 @@
+{
+  "nombre": "Perú",
+  "idioma": "es-PE",
+  "idiomaDestino": "español",
+  "hl": "es-419",
+  "gl": "PE",
+  "ceid": "PE:es-419",
+  "consultas": [
+    "brecha de datos",
+    "filtración de datos personales",
+    "ciberataque",
+    "datos personales filtrados",
+    "hackeo de datos"
+  ],
+  "rss": [],
+  "tlds": [".pe", ".com.pe", ".gob.pe"],
+  "dominiosOficiales": ["gob.pe", "datospersonales.gob.pe", "minjus.gob.pe"],
+  "sinConfirmar": "Sin confirmar.",
+  "datosSinConfirmar": "No hay datos afectados confirmados.",
+  "respuestaDesconocida": "No hay una respuesta pública conocida de la entidad.",
+  "consejoBase": "Cambia las contraseñas reutilizadas y desconfía de mensajes que citen datos tuyos.",
+  "llmModel": "openai/gpt-4o-mini"
+}

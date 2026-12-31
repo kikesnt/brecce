@@ -1,0 +1,22 @@
+{
+  "nombre": "Alemania",
+  "idioma": "de-DE",
+  "idiomaDestino": "alemán",
+  "hl": "de",
+  "gl": "DE",
+  "ceid": "DE:de",
+  "consultas": [
+    "Datenleck",
+    "Datenpanne",
+    "Cyberangriff Daten",
+    "Hackerangriff Daten"
+  ],
+  "rss": [],
+  "tlds": [".de"],
+  "dominiosOficiales": ["bund.de", "bfdi.bund.de"],
+  "sinConfirmar": "Unbestätigt.",
+  "datosSinConfirmar": "Keine betroffenen Daten bestätigt.",
+  "respuestaDesconocida": "Keine öffentliche Stellungnahme der Organisation bekannt.",
+  "consejoBase": "Ändern Sie wiederverwendete Passwörter und misstrauen Sie Nachrichten, die Ihre Daten nennen.",
+  "llmModel": "openai/gpt-4o-mini"
+}

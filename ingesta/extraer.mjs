@@ -1,0 +1,91 @@
+// Extracción con LLM (API compatible con OpenAI) y verificación de citas.
+
+export function promptSistema(cfg = {}) {
+  const idioma = cfg.idiomaDestino || 'el mismo idioma del texto'
+  return `Eres un periodista de datos que rellena fichas de un registro público de brechas de datos personales.
+Recibes el texto de una noticia o comunicado y devuelves SOLO un JSON válido, sin markdown.
+Escribe todos los textos de la ficha (titulo, resumen, hechos, datos, respuesta, consejo) en ${idioma}, aunque la noticia esté en otro idioma. Los nombres propios, importes, expedientes y referencias legales se dejan tal cual.
+Si el texto NO describe una brecha, filtración o exposición de datos personales de una organización concreta, devuelve {"es_brecha": false}.
+
+Esquema exacto:
+{
+  "es_brecha": true,
+  "empresa": "nombre de la organización afectada (empresa, ayuntamiento, universidad, etc.)",
+  "sector": uno de ["Administración","Alimentación","Banca","Comercio","Deporte","Educación","Energía","Juego","Ocio","Pagos","Política","Salud","Seguros","Servicios","Tecnología","Telecomunicaciones","Transporte","Turismo"],
+  "fecha": "AAAA-MM-DD de la comunicación o publicación (la fecha de la noticia si no hay otra)",
+  "titulo": "titular de una línea, sin el nombre del medio",
+  "resumen": "qué datos se expusieron, máximo 60 caracteres",
+  "hechos": "2-4 frases con lo que pasó, sin inventar nada",
+  "datos": "qué datos pudieron quedar expuestos, con matices (confirmados vs posibles); si el alcance no está confirmado empieza por 'Sin confirmar'",
+  "respuesta": "qué ha dicho o hecho la organización",
+  "consejo": "qué debería hacer una persona afectada",
+  "expuestos": subconjunto de ["salud","dni","tarjeta","iban","contrasena","contacto"] (contacto = teléfono, correo o dirección),
+  "tipo_fuente": uno de ["comunicado_empresa","autoridad","lista_oficial","prensa","atacante","otro"],
+  "confianza": número entre 0 y 1,
+  "citas": ["2 o 3 fragmentos literales, copiados exactamente del texto, que respalden los hechos"]
+}
+
+Reglas:
+- No inventes fechas, cifras ni nombres: si no aparecen, déjalos fuera del relato.
+- "empresa" es la organización afectada, no el medio que publica ni el atacante.
+- tipo_fuente es "comunicado_empresa" solo si el texto reproduce o enlaza el comunicado de la propia organización afectada; "autoridad" si es una autoridad pública; "prensa" si es una noticia; "atacante" si solo son afirmaciones del atacante.
+- Las citas deben estar en el idioma original del texto, copiadas literalmente.`
+}
+
+export function normalizarTexto(s) {
+  return String(s)
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
+}
+
+/** Cuántas citas aparecen literalmente en el texto (comparación laxa en espacios y comillas). */
+export function verificarCitas(citas, texto) {
+  const fuente = normalizarTexto(texto)
+  const validas = []
+  for (const cita of citas || []) {
+    const c = normalizarTexto(cita)
+    if (c.length >= 12 && fuente.includes(c)) validas.push(cita)
+  }
+  return validas
+}
+
+export function parsearJsonSalida(contenido) {
+  const limpio = String(contenido)
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/```\s*$/, '')
+    .trim()
+  return JSON.parse(limpio)
+}
+
+export async function extraerConLLM({ titulo, url, texto, cfg, fetchImpl = fetch }) {
+  const cuerpo = {
+    model: cfg.llm.model,
+    temperature: 0,
+    response_format: { type: 'json_object' },
+    messages: [
+      { role: 'system', content: promptSistema(cfg) },
+      {
+        role: 'user',
+        content: `Título: ${titulo}\nURL: ${url}\n\nTexto:\n${texto.slice(0, 24000)}`,
+      },
+    ],
+  }
+  const res = await fetchImpl(`${cfg.llm.baseUrl}/chat/completions`, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      authorization: `Bearer ${cfg.llm.apiKey}`,
+      'HTTP-Referer': 'https://example.org',
+      'X-Title': 'brechas-auto',
+    },
+    body: JSON.stringify(cuerpo),
+    signal: AbortSignal.timeout(60000),
+  })
+  if (!res.ok) throw new Error(`LLM HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`)
+  const data = await res.json()
+  const contenido = data?.choices?.[0]?.message?.content
+  if (!contenido) throw new Error('El LLM no devolvió contenido')
+  return parsearJsonSalida(contenido)
+}

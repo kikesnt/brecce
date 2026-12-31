@@ -1,0 +1,112 @@
+[
+  {
+    "candidato": {
+      "titulo": "Financiera Vertiente del Perú notifica un acceso no autorizado a datos de clientes",
+      "url": "https://www.financieravertiente.pe/comunicado-seguridad",
+      "medio": "Financiera Vertiente del Perú",
+      "fecha": "Tue, 30 Dec 2026 09:00:00 GMT",
+      "origen": "rss"
+    },
+    "texto": "Comunicado de seguridad. Financiera Vertiente del Perú informa de que el pasado 27 de diciembre de 2026 detectó un acceso no autorizado a uno de sus servidores. Según la entidad, el incidente pudo exponer el nombre, el número de documento nacional de identidad y el teléfono de parte de sus clientes de banca por internet. La entidad asegura que las contraseñas y los datos de tarjetas no se vieron afectados. Hemos bloqueado el acceso, reforzado los controles y comunicado el incidente a la autoridad competente. Recomendamos a los clientes desconfiar de mensajes que pidan claves o códigos y contactar con nosotros ante cualquier duda.",
+    "extraccion": {
+      "es_brecha": true,
+      "empresa": "Financiera Vertiente del Perú",
+      "sector": "Banca",
+      "fecha": "2026-12-30",
+      "titulo": "Acceso no autorizado a datos de clientes de banca por internet",
+      "resumen": "Nombre, DNI y teléfono",
+      "hechos": "La financiera detectó el 27 de diciembre un acceso no autorizado a uno de sus servidores. El incidente pudo exponer el nombre, el DNI y el teléfono de parte de sus clientes de banca por internet.",
+      "datos": "Nombre, número de DNI y teléfono de parte de los clientes de banca por internet. La entidad excluye contraseñas y tarjetas.",
+      "respuesta": "Bloqueó el acceso, reforzó los controles y comunicó el incidente a la autoridad competente.",
+      "consejo": "Desconfía de mensajes que pidan claves o códigos y contacta con la entidad ante cualquier duda.",
+      "expuestos": ["dni", "contacto"],
+      "tipo_fuente": "comunicado_empresa",
+      "confianza": 0.94,
+      "citas": [
+        "detectó un acceso no autorizado a uno de sus servidores",
+        "pudo exponer el nombre, el número de documento nacional de identidad y el teléfono de parte de sus clientes"
+      ]
+    }
+  },
+  {
+    "candidato": {
+      "titulo": "Denuncian filtración de historias clínicas en una clínica de Arequipa",
+      "url": "https://www.diariolocal.example/clinica-san-rafael-filtracion",
+      "medio": "Diario Local",
+      "fecha": "Tue, 30 Dec 2026 11:00:00 GMT",
+      "origen": "google-news"
+    },
+    "texto": "Un grupo de pacientes de la Clínica San Rafael de Arequipa denunció esta semana que sus historias clínicas circulan por un foro. Según la denuncia, los archivos incluirían nombres, números de DNI, diagnósticos y resultados de laboratorio. La clínica no ha confirmado la filtración y aseguró a este diario que está revisando sus sistemas. La autoridad de protección de datos personales recordó que las entidades sanitarias deben notificar los incidentes que afecten a datos sensibles.",
+    "extraccion": {
+      "es_brecha": true,
+      "empresa": "Clínica San Rafael de Arequipa",
+      "sector": "Salud",
+      "fecha": "2026-12-30",
+      "titulo": "Denuncian la filtración de historias clínicas en un foro",
+      "resumen": "Historias clínicas con DNI y diagnósticos",
+      "hechos": "Un grupo de pacientes denunció que sus historias clínicas circulan por un foro. Los archivos incluirían nombres, DNI, diagnósticos y resultados de laboratorio. La clínica no ha confirmado la filtración.",
+      "datos": "Sin confirmar. Los archivos incluirían nombres, DNI, diagnósticos y resultados de laboratorio según la denuncia de los pacientes.",
+      "respuesta": "La clínica aseguró que está revisando sus sistemas y no confirmó la filtración.",
+      "consejo": "Consulta con la clínica si tus datos se vieron afectados y vigila mensajes que citen tu diagnóstico.",
+      "expuestos": ["salud", "dni"],
+      "tipo_fuente": "prensa",
+      "confianza": 0.82,
+      "citas": [
+        "denunció esta semana que sus historias clínicas circulan por un foro",
+        "La clínica no ha confirmado la filtración"
+      ]
+    }
+  },
+  {
+    "candidato": {
+      "titulo": "Un grupo de ransomware afirma haber robado datos del Grupo Lumen",
+      "url": "https://foro.example/claim-grupo-lumen",
+      "medio": "Foro",
+      "fecha": "Tue, 30 Dec 2026 12:00:00 GMT",
+      "origen": "google-news"
+    },
+    "texto": "Un grupo de ransomware publicó en su web de filtraciones que habría robado 200 GB de datos del Grupo Lumen. La publicación incluye capturas de pantalla y una lista de archivos, pero no aporta ninguna confirmación de la empresa ni de las autoridades.",
+    "extraccion": {
+      "es_brecha": true,
+      "empresa": "Grupo Lumen",
+      "sector": "Servicios",
+      "fecha": "2026-12-30",
+      "titulo": "Un grupo de ransomware afirma haber robado datos del Grupo Lumen",
+      "resumen": "Reivindicación de ransomware",
+      "hechos": "Un grupo de ransomware afirma en su web que robó 200 GB de datos del Grupo Lumen.",
+      "datos": "Sin confirmar.",
+      "respuesta": "No hay respuesta conocida.",
+      "consejo": "Mantente atento a comunicaciones oficiales.",
+      "expuestos": ["contacto"],
+      "tipo_fuente": "atacante",
+      "confianza": 0.4,
+      "citas": ["un grupo de ransomware publicó en su web de filtraciones que habría robado 200 GB de datos del Grupo Lumen"]
+    }
+  },
+  {
+    "candidato": {
+      "titulo": "Caja Sol del Norte reconoce un incidente en su banca móvil",
+      "url": "https://www.prensa.example/caja-sol-norte-incidente",
+      "medio": "Prensa",
+      "fecha": "Tue, 30 Dec 2026 13:00:00 GMT",
+      "origen": "google-news"
+    },
+    "texto": "Caja Sol del Norte reconoció un incidente de seguridad que afectó a su aplicación de banca móvil durante la madrugada del lunes. La entidad no detalló qué datos se vieron afectados y remitió a un comunicado que publicará en los próximos días.",
+    "extraccion": {
+      "es_brecha": true,
+      "empresa": "Caja Sol del Norte",
+      "sector": "Banca",
+      "fecha": "2026-12-30",
+      "titulo": "Caja Sol del Norte reconoce un incidente en su banca móvil",
+      "resumen": "Incidente en la banca móvil",
+      "hechos": "La entidad reconoció un incidente de seguridad en su aplicación de banca móvil.",
+      "datos": "Sin confirmar. La entidad no detalló qué datos se vieron afectados.",
+      "respuesta": "Remitió a un comunicado que publicará en los próximos días.",
+      "consejo": "Revisa el comunicado oficial de la entidad.",
+      "expuestos": [],
+      "tipo_fuente": "prensa",
+      "confianza": 0.8,
+      "citas": ["esta cita no aparece en el texto porque fue inventada por el modelo"]
+    }
+  }
+]
