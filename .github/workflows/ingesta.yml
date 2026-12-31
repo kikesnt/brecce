@@ -35,6 +35,7 @@ jobs:
           git config user.name "brecce-bot"
           git config user.email "actions@users.noreply.github.com"
           git add migrations ingesta/estado.json
+          if [ -d public/logos ]; then git add public/logos; fi
           if git diff --staged --quiet; then
             echo "Sin cambios"
           else

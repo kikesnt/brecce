@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ejecutar } from './ingesta.mjs'
+import { guardarLogo } from './logo.mjs'
 import { verificarCitas } from './extraer.mjs'
 import { parsearFeed, deduplicarCandidatos, urlGoogleNews } from './fuentes.mjs'
 import { slugId } from './sql.mjs'
@@ -149,4 +150,21 @@ test('solo país: descarta lo de fuera o sin indicar, y no afecta a otros paíse
   assert.deepEqual(decidirPublicacion(ext, opciones).motivos, ['fuera_del_pais'])
   assert.equal(decidirPublicacion({ ...ext, en_pais: true }, opciones).accion, 'publicar')
   assert.equal(decidirPublicacion(ext, { ...opciones, soloPais: false }).accion, 'publicar')
+})
+
+test('logo: solo guarda el PNG de una web pública cuyo título coincide', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'brechas-logo-'))
+  const png = Buffer.alloc(24)
+  png.write('PNG', 1, 'latin1')
+  png.writeUInt32BE(64, 16)
+  const fetchImpl = async (url) =>
+    url.endsWith('.png')
+      ? new Response(png)
+      : new Response('<title>Acme Italia</title><link rel="icon" href="/i.png">')
+  const probar = (id, nombre, web) => guardarLogo({ id, nombre, web }, { dir, fetchImpl })
+  assert.equal(await probar('otra', 'Banca Otra', 'acme.it'), false)
+  assert.equal(await probar('ip', 'Acme', '127.0.0.1'), false)
+  assert.equal(await probar('acme', 'Acme', 'acme.it'), true)
+  assert.equal(await probar('acme', 'Acme', 'acme.it'), false)
+  assert.deepEqual(readdirSync(dir), ['acme.png'])
 })

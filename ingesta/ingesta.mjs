@@ -16,6 +16,7 @@ import { extraerConLLM, verificarCitas } from './extraer.mjs'
 import { decidirPublicacion, fechaValida } from './reglas.mjs'
 import { construirFicha, escribirMigracion } from './sql.mjs'
 import { guardarEstado, leerEstado } from './estado.mjs'
+import { guardarLogo } from './logo.mjs'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
 
@@ -108,6 +109,7 @@ export async function ejecutar({ pais = process.env.PAIS || 'peru', simulado = f
       cfg,
     })
     empresasUsadas.set(ficha.empresa.id, ficha.empresa.nombre)
+    if (!simulado) await guardarLogo({ ...ficha.empresa, web: ext.web }, { dir: rutaRepo('public', 'logos') })
     estado.fichas[k] = { empresa: ficha.empresa.id, fecha: ficha.fecha, confirmado: ficha.confirmado, url: c.url }
     resumen.fichas.push(ficha)
     resumen.publicados++
