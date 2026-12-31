@@ -476,6 +476,84 @@
       "estado": "publicar",
       "motivos": [],
       "fecha": "2026-12-31"
+    },
+    "https://www.policymakermag.it/italia/attacchi-informatici-in-italia-oltre-2-800-violazioni-in-due-mesi-cosa-dice-il-garante-privacy/": {
+      "estado": "descartar",
+      "motivos": [
+        "autoridad_no_es_la_empresa"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.agendadigitale.eu/sicurezza/data-breach-nel-gdpr-cose-e-cosa-sapere-per-segnalazione-e-prevenzione/": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.msn.com/it-it/notizie/other/brunello-cucinelli-sotto-attacco-hacker-rubati-dati-aziendali-forse-anche-di-clienti-e-dipendenti/ar-AA2kGQOX": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.msn.com/it-it/notizie/other/rfef-attacco-informatico-al-sistema-fenix-informiamo-l-agenzia-spagnola-per-proteggere-i-dati/ar-AA2kFVvj": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.giornaledibrescia.it/cronaca/a2a-sito-app-attacco-informatico-dati-personali-sottratti-n555hwrl": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.fanpage.it/economia/nexi-sotto-attacco-hacker-sottratti-dati-di-carte-e-transazioni-rubati-anche-codici-cvv/": {
+      "estado": "error_descarga",
+      "detalle": "HTTP 403",
+      "fecha": "2026-12-31"
+    },
+    "https://www.today.it/attualita/hacker-nexi-21-dicembre-2026.html": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://tg24.sky.it/tecnologia/2026/12/31/attacchi-informatici-banche-italia": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.ilmessaggero.it/frosinone/frosinone_asl_graduatorie_chat_dati_riservati-9979585.html": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://incrypted.com/it/il-team-di-walletconnect-ha-segnalato-una-fuga-di-dati-personali-degli-utenti/": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.fanpage.it/innovazione/tecnologia/attacco-hacker-a-samsung-violati-i-dati-della-divisione-che-sviluppa-i-chip/": {
+      "estado": "error_descarga",
+      "detalle": "HTTP 403",
+      "fecha": "2026-12-31"
+    },
+    "https://www.macitynet.it/famosa-app-coinvolta-in-una-fuga-dati-e-stata-scaricata-da-tutti/": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2026-12-31"
     }
   },
   "fichas": {
@@ -737,6 +815,13 @@
       "confirmado": true,
       "url": "https://www.cybersecurity360.it/legal/graduatorie-online-i-perche-della-sanzione-privacy-a-regione-emilia-romagna/",
       "hechos": "L’Agenzia ha pubblicato una determinazione con i nomi degli iscritti al collocamento ammessi a una selezione, reperibile con i motori di ricerca. Il Garante l’ha multata per 30.000 euro."
+    },
+    "aslfrosinone|2026-12-31": {
+      "empresa": "aslfrosinone",
+      "fecha": "2026-12-31",
+      "confirmado": false,
+      "url": "https://www.ilmessaggero.it/frosinone/frosinone_asl_graduatorie_chat_dati_riservati-9979585.html",
+      "hechos": "Le graduatorie finali del Bando unico di mobilità interna sono state diffuse su WhatsApp senza autorizzazione. La FP Cgil ha sollevato preoccupazioni riguardo alla riservatezza dei dati dei dipendenti. L'Asl ha segnalato il caso alle autorità competenti."
     }
   },
   "empresas": {
@@ -775,7 +860,8 @@
     "ausldimodena": "AUSL di Modena",
     "gruppospaggiariparma": "Gruppo Spaggiari Parma",
     "teamsystem": "TeamSystem",
-    "agenziaregionaleperillavorodellemiliarom": "Agenzia Regionale per il Lavoro dell’Emilia-Romagna"
+    "agenziaregionaleperillavorodellemiliarom": "Agenzia Regionale per il Lavoro dell’Emilia-Romagna",
+    "aslfrosinone": "Asl Frosinone"
   },
   "revision": {}
 }
