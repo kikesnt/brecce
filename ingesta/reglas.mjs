@@ -123,7 +123,7 @@ export function decidirPublicacion(ext, { citasValidas = [], hoy }) {
   if (empresa.length < 2) return { accion: 'descartar', motivos: ['sin_empresa'] }
   // El Garante (o su equivalente) informa o sanciona; no es la organización afectada.
   const empresaNorm = sinAcentos(empresa).replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim()
-  if (/^(il |el )?(garante( privacy| della privacy| per la protezione dei dati personali)?|gpdp|autorita garanteprivacy)$/.test(empresaNorm)) {
+  if (/garante/.test(empresaNorm) || empresaNorm === 'gpdp') {
     return { accion: 'descartar', motivos: ['autoridad_no_es_la_empresa'] }
   }
   if (!fechaValida(ext.fecha, hoy)) return { accion: 'revision', motivos: ['fecha_invalida'] }
