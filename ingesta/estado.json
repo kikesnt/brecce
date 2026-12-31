@@ -554,6 +554,80 @@
         "fuera_del_pais"
       ],
       "fecha": "2026-12-31"
+    },
+    "https://www.tecnoandroid.it/news/itch-io-data-breach-sugli-account-pre-2015-e-codice-sorgente-2040334/": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.msn.com/it-it/notizie/other/data-breach-in-italia-oltre-2-800-violazioni-in-due-mesi-l-allarme-del-garante/ar-AA2kEVWA": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.repubblica.it/tecnologia/dossier/tutorial/2026/12/24/news/i_tuoi_dati_possono_essere_esposti_anche_senza_un_attacco_hacker_come_proteggerli-425807566/": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.techzilla.it/iberia-e-ikea-dati-clienti-esposti-ondata-spagna": {
+      "estado": "error_descarga",
+      "detalle": "HTTP 403",
+      "fecha": "2026-12-31"
+    },
+    "https://www.matricedigitale.it/2026/12/28/vodafone-rogers-data-breach-dati-bancari/": {
+      "estado": "error_descarga",
+      "detalle": "HTTP 403",
+      "fecha": "2026-12-31"
+    },
+    "https://www.techpost.it/notizie/mobile/vodafone-colpita-da-cyberattacco-nel-regno-unito-esposti-dati-personali-e-bancari/": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.dietrolanotizia.eu/2026/12/codici-lombardia-dati-personali-attenzione-alle-truffe-due-le-verifiche-fondamentali-da-eseguire/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://cryptonomist.ch/2026/12/24/data-breach-walletconnect/": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.msn.com/it-it/notizie/other/attacco-hacker-a-samsung-esposti-1625-dati-sensibili/ar-AA2ksMyB": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.tecnoandroid.it/news/yazio-dati-di-265-milioni-di-utenti-esposti-il-punto-debole-2038079/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.msn.com/it-it/money/storie-principali/italia-garante-privacy-oltre-2500-segnalazioni-violazioni-dati-personali-da-novembre/ar-AA2kCzz4": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.agenzianova.com/a/0/8183283/2026-12-30/privacy-garante-impennata-di-data-breach-in-ultimi-due-mesi-in-italia": {
+      "estado": "error_descarga",
+      "detalle": "HTTP 403",
+      "fecha": "2026-12-31"
     }
   },
   "fichas": {
@@ -822,6 +896,20 @@
       "confirmado": false,
       "url": "https://www.ilmessaggero.it/frosinone/frosinone_asl_graduatorie_chat_dati_riservati-9979585.html",
       "hechos": "Le graduatorie finali del Bando unico di mobilità interna sono state diffuse su WhatsApp senza autorizzazione. La FP Cgil ha sollevato preoccupazioni riguardo alla riservatezza dei dati dei dipendenti. L'Asl ha segnalato il caso alle autorità competenti."
+    },
+    "codicilombardia|2026-12-22": {
+      "empresa": "codicilombardia",
+      "fecha": "2026-12-22",
+      "confirmado": false,
+      "url": "https://www.dietrolanotizia.eu/2026/12/codici-lombardia-dati-personali-attenzione-alle-truffe-due-le-verifiche-fondamentali-da-eseguire/",
+      "hechos": "CODICI Lombardia avverte i cittadini sui rischi di truffe legate all'esposizione dei dati personali. È fondamentale verificare l'autenticità delle comunicazioni ricevute dalle aziende riguardo ai dati esposti."
+    },
+    "yazio|2026-12-29": {
+      "empresa": "yazio",
+      "fecha": "2026-12-29",
+      "confirmado": false,
+      "url": "https://www.tecnoandroid.it/news/yazio-dati-di-265-milioni-di-utenti-esposti-il-punto-debole-2038079/",
+      "hechos": "Una violazione dei dati ha colpito Yazio, la nota app per contare le calorie. Sono state esposte le informazioni personali di oltre 26 milioni di utenti a causa di un ambiente interno di analisi dei dati dell'azienda."
     }
   },
   "empresas": {
@@ -861,7 +949,9 @@
     "gruppospaggiariparma": "Gruppo Spaggiari Parma",
     "teamsystem": "TeamSystem",
     "agenziaregionaleperillavorodellemiliarom": "Agenzia Regionale per il Lavoro dell’Emilia-Romagna",
-    "aslfrosinone": "Asl Frosinone"
+    "aslfrosinone": "Asl Frosinone",
+    "codicilombardia": "CODICI Lombardia",
+    "yazio": "Yazio"
   },
   "revision": {}
 }
