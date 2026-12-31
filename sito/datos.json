@@ -1,0 +1,192 @@
+{
+  "aggiornato": "2026-12-31",
+  "fichas": [
+    {
+      "id": "comunedifidenza-2026-12-28",
+      "empresa": "Comune di Fidenza",
+      "sector": "Pubblica amministrazione",
+      "fecha": "2026-12-28",
+      "riesgo": "Alto",
+      "confirmado": true,
+      "titulo": "Violazione dei dati personali di chi ha presentato domanda per un alloggio ERP",
+      "resumen": "Dati di 1.882 persone esposti",
+      "hechos": "Fra il 9 e l'11 dicembre 2026 un attacco informatico ha colpito il software di gestione delle domande ERP di ACER Parma. Il Comune di Fidenza è stato informato della violazione il 17 dicembre 2026.",
+      "datos": "Dati di identificazione, situazione abitativa e familiare, dati anagrafici e codice fiscale, recapiti, dati economici e patrimoniali.",
+      "respuesta": "Il Comune ha notificato la violazione al Garante per la protezione dei dati personali e ha richiesto ulteriori verifiche tecniche ad ACER Parma.",
+      "consejo": "Diffida dei contatti inattesi e controlla i movimenti bancari. In caso di sospetto uso illecito dei dati, presenta denuncia.",
+      "expuestos": [
+        "Codice fiscale",
+        "Recapiti",
+        "Dati economici"
+      ],
+      "revision": "2026-12-31",
+      "revisar": null,
+      "fuentes": [
+        {
+          "medio": "Comune di Fidenza",
+          "titolo": "Violazione dei dati personali di chi ha presentato domanda per un alloggio ERP: cosa è successo e cosa fare",
+          "url": "https://www.comune.fidenza.pr.it/notizia/violazione-dei-dati-personali-di-chi-ha-presentato-domanda-per-un-alloggio-erp-cosa-e-successo-e-cosa-fare/"
+        }
+      ]
+    },
+    {
+      "id": "linktree-2026-12-31",
+      "empresa": "Linktree",
+      "sector": "Tecnologia",
+      "fecha": "2026-12-31",
+      "riesgo": "Medio",
+      "confirmado": true,
+      "resumen": "Accesso non autorizzato ai dati dei clienti",
+      "hechos": "Linktree ha comunicato una violazione dei propri server. Una terza parte non autorizzata ha avuto accesso alle informazioni memorizzate nel loro account Intercom.",
+      "datos": "Informazioni memorizzate nell'account Intercom potrebbero essere state esposte.",
+      "respuesta": "Linktree sta collaborando con Intercom per comprendere l'accaduto e ha messo in sicurezza le chiavi di integrazione.",
+      "consejo": "Monitora le tue informazioni e cambia le credenziali se necessario.",
+      "expuestos": [
+        "Recapiti"
+      ],
+      "revision": "2026-12-31",
+      "revisar": null,
+      "fuentes": [
+        {
+          "medio": "Secolo Trentino",
+          "titolo": "Linktree, violazione dei dati personali",
+          "url": "https://secolo-trentino.com/2026/12/31/linktree-violazione-a-riguardo-dei-dati-personali/"
+        }
+      ],
+      "titulo": "Accesso non autorizzato ai dati dei clienti di Linktree"
+    },
+    {
+      "id": "casio-2026-12-30",
+      "empresa": "Casio",
+      "sector": "Tecnologia",
+      "fecha": "2026-12-30",
+      "riesgo": "Medio",
+      "confirmado": false,
+      "titulo": "Casio, data breach tramite Yotpo: esposti 1,35 milioni di record",
+      "resumen": "Esposizione di 1,35 milioni di record clienti",
+      "hechos": "Casio ha confermato una violazione dei dati tramite Yotpo, un fornitore esterno. Sono stati esposti 1.350.867 record di clienti. L'attacco non ha compromesso i sistemi di Casio.",
+      "datos": "I dati esposti includono nomi completi, indirizzi e numeri di telefono.",
+      "respuesta": "Casio contatterà gli interessati tramite email e sta valutando l'impatto dell'attacco.",
+      "consejo": "Presta attenzione a email e SMS sospetti e non condividere dati personali.",
+      "expuestos": [
+        "Recapiti"
+      ],
+      "revision": "2026-12-31",
+      "revisar": "2027-01-07",
+      "fuentes": [
+        {
+          "medio": "TecnoAndroid",
+          "titolo": "Casio, data breach tramite Yotpo: esposti 1,35 milioni di record",
+          "url": "https://www.tecnoandroid.it/news/casio-data-breach-tramite-yotpo-esposti-135-milioni-di-record-2039963/"
+        }
+      ]
+    },
+    {
+      "id": "bancaditalia-2026-12-30",
+      "empresa": "Banca d'Italia",
+      "sector": "Banca",
+      "fecha": "2026-12-30",
+      "riesgo": "Medio",
+      "confirmado": false,
+      "titulo": "Attacco informatico alla Banca d'Italia: dati dei dipendenti potenzialmente esposti",
+      "resumen": "Informazioni su stipendi e proprietà esposte",
+      "hechos": "Il 6 dicembre 2026 TeamSystem ha subito un attacco informatico. L'attacco avrebbe esposto informazioni sensibili riguardanti i dipendenti della Banca d'Italia.",
+      "datos": "Potrebbero essere stati esposti dati su stipendi, pensioni e proprietà immobiliari.",
+      "respuesta": "I sindacati chiedono accertamenti per verificare l'entità della violazione.",
+      "consejo": "Controlla eventuali comunicazioni dalla Banca d'Italia e monitora attività sospette.",
+      "expuestos": [
+        "Recapiti",
+        "Dati economici"
+      ],
+      "revision": "2026-12-31",
+      "revisar": "2027-01-07",
+      "fuentes": [
+        {
+          "medio": "Virgilio Notizie",
+          "titolo": "Dati violati in Italia, oltre 2800 attacchi negli ultimi due mesi",
+          "url": "https://www.virgilio.it/notizie/dati-violati-in-italia-oltre-2800-attacchi-negli-ultimi-due-mesi-battuto-il-2025-i-rischi-per-chi-e-colpito-1807298"
+        }
+      ]
+    },
+    {
+      "id": "windtre-2026-05-14",
+      "empresa": "Wind Tre",
+      "sector": "Telecomunicazioni",
+      "fecha": "2026-05-14",
+      "riesgo": "Alto",
+      "confirmado": true,
+      "titulo": "Wind Tre: esposti i dati di 365.048 clienti, sanzione da 1,7 milioni",
+      "resumen": "Dati di 365.048 clienti, per 41.359 anche di pagamento",
+      "hechos": "Due accessi abusivi ai sistemi aziendali, ottenuti tramite social engineering ai danni di due punti vendita, hanno esposto i dati di 365.048 clienti. Per 41.359 persone sono stati coinvolti anche i dati di pagamento.",
+      "datos": "Dati anagrafici e di contatto di 365.048 clienti. Per 41.359 persone anche IBAN, bollettino postale e carta di credito con numero parzialmente oscurato e data di scadenza.",
+      "respuesta": "Wind Tre ha adottato misure correttive. Il Garante ha irrogato una sanzione di 1.715.600 euro per gravi carenze nella sicurezza dei sistemi.",
+      "consejo": "Controlla i movimenti bancari e diffida di telefonate o email che chiedono codici o accessi all'area clienti.",
+      "expuestos": [
+        "IBAN",
+        "Recapiti"
+      ],
+      "revision": "2026-12-31",
+      "revisar": null,
+      "fuentes": [
+        {
+          "medio": "Garante per la protezione dei dati personali",
+          "titolo": "Provvedimento del 14 maggio 2026, doc. web 10263796",
+          "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10263796"
+        }
+      ]
+    },
+    {
+      "id": "intesasanpaolo-2026-03-30",
+      "empresa": "Intesa Sanpaolo",
+      "sector": "Banca",
+      "fecha": "2026-03-30",
+      "riesgo": "Alto",
+      "confirmado": true,
+      "titulo": "Intesa Sanpaolo: sanzione da 31,8 milioni per il data breach di 3.573 clienti",
+      "resumen": "Accessi indebiti ai dati bancari di 3.573 clienti",
+      "hechos": "Il Garante ha sanzionato Intesa Sanpaolo con 31,8 milioni di euro per gravi carenze nella sicurezza dei dati personali. Un dipendente ha effettuato oltre 6.600 consultazioni delle informazioni bancarie di 3.573 clienti fra il 2022 e il 2024, senza che i controlli interni lo rilevassero.",
+      "datos": "Informazioni bancarie di 3.573 clienti, consultate senza giustificato motivo.",
+      "respuesta": "Il Garante ha irrogato una sanzione di 31,8 milioni di euro per inadeguatezza delle misure tecniche e organizzative.",
+      "consejo": "Controlla periodicamente i movimenti e segnala alla banca eventuali operazioni o accessi che non riconosci.",
+      "expuestos": [
+        "Dati bancari"
+      ],
+      "revision": "2026-12-31",
+      "revisar": null,
+      "fuentes": [
+        {
+          "medio": "Il Sole 24 Ore",
+          "titolo": "Garante privacy sanziona Intesa Sanpaolo su «data breach» per 31,8 milioni",
+          "url": "https://www.ilsole24ore.com/art/garante-privacy-sanziona-intesa-sanpaolo-data-breach-318-milioni-AIPAWeFC"
+        }
+      ]
+    },
+    {
+      "id": "ambrosetti-2026-04-17",
+      "empresa": "The European House – Ambrosetti",
+      "sector": "Consulenza",
+      "fecha": "2026-04-17",
+      "riesgo": "Alto",
+      "confirmado": true,
+      "titulo": "Ambrosetti: data breach su 61.670 persone, password conservate male",
+      "resumen": "Sanzione di 85.000 euro per password in chiaro",
+      "hechos": "Il Garante ha sanzionato The European House – Ambrosetti con 85.000 euro per una violazione dei dati che ha riguardato 61.670 persone, fra dipendenti di società clienti e personale interno. Le password erano conservate in chiaro o con tecniche di cifratura obsolete.",
+      "datos": "Credenziali di accesso e dati personali di 61.670 persone.",
+      "respuesta": "Il Garante ha irrogato una sanzione di 85.000 euro e rilevato la comunicazione tardiva agli interessati.",
+      "consejo": "Cambia le password riutilizzate e attiva l'autenticazione a due fattori dove possibile.",
+      "expuestos": [
+        "Password",
+        "Recapiti"
+      ],
+      "revision": "2026-12-31",
+      "revisar": null,
+      "fuentes": [
+        {
+          "medio": "Garante per la protezione dei dati personali",
+          "titolo": "Provvedimento del 17 aprile 2026, doc. web 10252460",
+          "url": "https://garanteprivacy.it/home/docweb/-/docweb-display/docweb/10252460"
+        }
+      ]
+    }
+  ]
+}
