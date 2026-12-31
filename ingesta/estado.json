@@ -351,6 +351,76 @@
         "fuera_del_pais"
       ],
       "fecha": "2026-12-31"
+    },
+    "https://www.tecnoandroid.it/news/attacco-hacker-alla-camera-violate-tre-email-parlamentari-2003637/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.tecnoandroid.it/news/garante-privacy-multa-da-2-000-euro-per-le-email-in-cc-visibili-2001268/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.bitmat.it/sicurezza/smartbox-sotto-attacco-informatico-coinvolti-nomi-e-indirizzi-email-dei-clienti/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.cybersecitalia.it/brennero-cyberattacco-alla-galleria-di-base-server-violati-e-dati-riservati-sottratti/71489/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.punto-informatico.it/poste-italiane-conferma-violazione-piattaforma-postecert/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.redhotcyber.com/post/attacco-informatico-al-ministero-della-cultura-dati-personali-e-hash-delle-password-rubati/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.cybersecurity360.it/nuove-minacce/la-truffa-dellacconto-per-confermare-il-ristorante-data-breach-di-superb/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.cybersecurity360.it/nuove-minacce/mooney-conferma-lattacco-informatico-e-il-furto-di-dati-cosa-sappiamo/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.webnews.it/mondo-convenienza-attacco-hacker-sugli-ordini-dei-clienti-cosa-e-successo-e-quali-dati-sono-finiti-nel-mirino/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.tecnoandroid.it/news/unieuro-attacco-hacker-al-programma-fedelta-cosa-e-stato-rubato-2038946/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.tecnoandroid.it/news/zurich-attacco-informatico-rubati-nomi-e-numeri-delle-polizze-2040142/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.tecnoandroid.it/news/nexths-data-breach-dati-dei-clienti-esposti-carte-al-sicuro-2040117/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.tecnoandroid.it/news/ikea-furto-di-dati-sulle-recensioni-cosa-rischiano-i-clienti-2040702/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.punto-informatico.it/a2a-conferma-furto-dati-bancari/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
     }
   },
   "fichas": {
@@ -437,6 +507,104 @@
       "fecha": "2026-12-27",
       "confirmado": false,
       "url": "https://quifinanza.it/attualita/attacco-hacker-nexi/1029363/"
+    },
+    "cameradeideputati|2026-10-27": {
+      "empresa": "cameradeideputati",
+      "fecha": "2026-10-27",
+      "confirmado": true,
+      "url": "https://www.tecnoandroid.it/news/attacco-hacker-alla-camera-violate-tre-email-parlamentari-2003637/",
+      "hechos": "Nella notte del 27 ottobre 2026 un attacco ha violato tre caselle di posta della Camera, tra cui quella parlamentare della presidente del Consiglio."
+    },
+    "federazionenazionaledegliordinideibiologi|2026-10-31": {
+      "empresa": "federazionenazionaledegliordinideibiolog",
+      "fecha": "2026-10-31",
+      "confirmado": true,
+      "url": "https://www.tecnoandroid.it/news/garante-privacy-multa-da-2-000-euro-per-le-email-in-cc-visibili-2001268/",
+      "hechos": "Nel luglio 2025 due comunicazioni via PEC mostravano a tutti i destinatari gli indirizzi degli altri iscritti. Il Garante ha multato la Federazione (provvedimento n. 763 del 7 ottobre 2026)."
+    },
+    "smartbox|2026-11-09": {
+      "empresa": "smartbox",
+      "fecha": "2026-11-09",
+      "confirmado": true,
+      "url": "https://www.bitmat.it/sicurezza/smartbox-sotto-attacco-informatico-coinvolti-nomi-e-indirizzi-email-dei-clienti/",
+      "hechos": "Il 3 novembre 2026 Smartbox ha rilevato un accesso non autorizzato a una delle sue piattaforme e lo ha comunicato ai clienti."
+    },
+    "bbtse|2026-11-09": {
+      "empresa": "bbtse",
+      "fecha": "2026-11-09",
+      "confirmado": true,
+      "url": "https://www.cybersecitalia.it/brennero-cyberattacco-alla-galleria-di-base-server-violati-e-dati-riservati-sottratti/71489/",
+      "hechos": "La società che costruisce la galleria di base del Brennero ha reso noto un attacco ai propri server, con sottrazione di dati non accessibili al pubblico."
+    },
+    "posteitaliane|2026-11-20": {
+      "empresa": "posteitaliane",
+      "fecha": "2026-11-20",
+      "confirmado": true,
+      "url": "https://www.punto-informatico.it/poste-italiane-conferma-violazione-piattaforma-postecert/",
+      "hechos": "Il 18 novembre 2026 un utente ha messo in vendita dati presi da PosteCert. Poste Italiane ha confermato l’accesso non autorizzato."
+    },
+    "ministerodellacultura|2026-11-27": {
+      "empresa": "ministerodellacultura",
+      "fecha": "2026-11-27",
+      "confirmado": true,
+      "url": "https://www.redhotcyber.com/post/attacco-informatico-al-ministero-della-cultura-dati-personali-e-hash-delle-password-rubati/",
+      "hechos": "Il 24 novembre 2026 il Ministero ha scoperto un accesso non autorizzato al sistema di gestione documentale e lo ha reso noto il 27."
+    },
+    "superb|2026-12-04": {
+      "empresa": "superb",
+      "fecha": "2026-12-04",
+      "confirmado": true,
+      "url": "https://www.cybersecurity360.it/nuove-minacce/la-truffa-dellacconto-per-confermare-il-ristorante-data-breach-di-superb/",
+      "hechos": "Superb, piattaforma danese di prenotazioni usata anche da ristoranti italiani, ha confermato una falla che ha permesso di accedere ai recapiti di circa 30.000 ospiti in Europa. Seguono richieste di false caparre via WhatsApp."
+    },
+    "mooney|2026-12-05": {
+      "empresa": "mooney",
+      "fecha": "2026-12-05",
+      "confirmado": true,
+      "url": "https://www.cybersecurity360.it/nuove-minacce/mooney-conferma-lattacco-informatico-e-il-furto-di-dati-cosa-sappiamo/",
+      "hechos": "Mooney S.p.A. e Mooney Servizi hanno confermato il 5 dicembre 2026 un attacco informatico con esfiltrazione di dati. Un gruppo criminale sostiene di aver sottratto circa 66 GB."
+    },
+    "mondoconvenienza|2026-12-15": {
+      "empresa": "mondoconvenienza",
+      "fecha": "2026-12-15",
+      "confirmado": true,
+      "url": "https://www.webnews.it/mondo-convenienza-attacco-hacker-sugli-ordini-dei-clienti-cosa-e-successo-e-quali-dati-sono-finiti-nel-mirino/",
+      "hechos": "Il 29 novembre 2026 persone non autorizzate sono entrate nei sistemi collegati agli ordini. La violazione è stata scoperta il 5 dicembre e comunicata ai clienti il 15."
+    },
+    "unieuro|2026-12-23": {
+      "empresa": "unieuro",
+      "fecha": "2026-12-23",
+      "confirmado": true,
+      "url": "https://www.tecnoandroid.it/news/unieuro-attacco-hacker-al-programma-fedelta-cosa-e-stato-rubato-2038946/",
+      "hechos": "Tra il 15 e il 17 dicembre 2026 richieste automatizzate a un servizio che collega l’e-commerce al programma fedeltà hanno permesso di raccogliere dati degli iscritti."
+    },
+    "zurich|2026-12-24": {
+      "empresa": "zurich",
+      "fecha": "2026-12-24",
+      "confirmado": true,
+      "url": "https://www.tecnoandroid.it/news/zurich-attacco-informatico-rubati-nomi-e-numeri-delle-polizze-2040142/",
+      "hechos": "Un fornitore di servizi informatici di Zurich ha comunicato di aver subito il 23 novembre 2026 un attacco con esfiltrazione di dati trattati per conto della compagnia."
+    },
+    "nexths|2026-12-24": {
+      "empresa": "nexths",
+      "fecha": "2026-12-24",
+      "confirmado": true,
+      "url": "https://www.tecnoandroid.it/news/nexths-data-breach-dati-dei-clienti-esposti-carte-al-sicuro-2040117/",
+      "hechos": "NextHS ha comunicato un attacco informatico avvenuto tra il 13 e il 21 dicembre 2026 che ha interessato alcuni server, compreso quello del sito."
+    },
+    "ikea|2026-12-26": {
+      "empresa": "ikea",
+      "fecha": "2026-12-26",
+      "confirmado": true,
+      "url": "https://www.tecnoandroid.it/news/ikea-furto-di-dati-sulle-recensioni-cosa-rischiano-i-clienti-2040702/",
+      "hechos": "Yotpo, il fornitore che gestisce le recensioni per IKEA, ha subito accessi non autorizzati con download di dati. IKEA sta avvisando anche i clienti italiani."
+    },
+    "a2a|2026-12-31": {
+      "empresa": "a2a",
+      "fecha": "2026-12-31",
+      "confirmado": true,
+      "url": "https://www.punto-informatico.it/a2a-conferma-furto-dati-bancari/",
+      "hechos": "Nella notte tra il 23 e il 24 dicembre 2026 degli attaccanti hanno avuto accesso a un database di A2A e copiato le richieste di rimborso presentate da eredi o delegati di clienti deceduti. L’azienda lo ha comunicato agli interessati."
     }
   },
   "empresas": {
@@ -450,7 +618,21 @@
     "brunellocucinelli": "Brunello Cucinelli",
     "nexi": "Nexi",
     "fondazionetorinomusei": "Fondazione Torino Musei",
-    "brunellocucinellispa": "Brunello Cucinelli S.p.A."
+    "brunellocucinellispa": "Brunello Cucinelli S.p.A.",
+    "cameradeideputati": "Camera dei deputati",
+    "federazionenazionaledegliordinideibiolog": "Federazione Nazionale degli Ordini dei Biologi",
+    "smartbox": "Smartbox",
+    "bbtse": "BBT SE",
+    "posteitaliane": "Poste Italiane",
+    "ministerodellacultura": "Ministero della Cultura",
+    "superb": "Superb",
+    "mooney": "Mooney",
+    "mondoconvenienza": "Mondo Convenienza",
+    "unieuro": "Unieuro",
+    "zurich": "Zurich",
+    "nexths": "NextHS",
+    "ikea": "IKEA",
+    "a2a": "A2A"
   },
   "revision": {}
 }

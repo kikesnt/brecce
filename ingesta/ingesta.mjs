@@ -42,7 +42,7 @@ async function cargarSimulado(pais) {
   return JSON.parse(readFileSync(join(dir, 'casos.json'), 'utf8'))
 }
 
-export async function ejecutar({ pais = process.env.PAIS || 'peru', simulado = false, max = 8, salida, estado: rutaEstado, hoy, comparar } = {}) {
+export async function ejecutar({ pais = process.env.PAIS || 'peru', simulado = false, max = 8, salida, estado: rutaEstado, hoy, comparar, casos: dados } = {}) {
   const cfg = cargarConfig(pais)
   const args = { salida: salida || rutaRepo('migrations'), estado: rutaEstado || join(aqui, 'estado.json'), hoy }
   const estado = leerEstado(args.estado)
@@ -50,12 +50,14 @@ export async function ejecutar({ pais = process.env.PAIS || 'peru', simulado = f
   comparar ??= simulado ? async () => 'si' : mismoIncidente
   const empresasUsadas = new Map(Object.entries(estado.empresas))
 
-  const casos = simulado
+  // La carga histórica llega con el texto y la extracción ya hechos.
+  const casos = dados
+    ?? (simulado
     ? await cargarSimulado(pais)
     : (await recolectar(cfg))
         .filter((c) => !estado.urls[c.url])
         .slice(0, max)
-        .map((c) => ({ candidato: c }))
+        .map((c) => ({ candidato: c })))
 
   const resumen = { pais, revisados: 0, publicados: 0, revision: 0, descartados: 0, fichas: [], migracion: null }
 
@@ -63,7 +65,7 @@ export async function ejecutar({ pais = process.env.PAIS || 'peru', simulado = f
     const c = caso.candidato
     resumen.revisados++
     let texto, ext
-    if (simulado) {
+    if (simulado || dados) {
       texto = caso.texto
       ext = caso.extraccion
     } else {
