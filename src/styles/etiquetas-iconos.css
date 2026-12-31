@@ -98,19 +98,19 @@
     animation: aparecer 0.15s var(--ease-out) 0.3s backwards;
   }
   .icono.pendiente:hover::after {
-    content: 'Alcance por confirmar: aún no se ha aclarado si hubo datos personales afectados o cuáles';
+    content: 'Ambito da confermare: non è ancora chiaro se siano stati coinvolti dati personali, o quali';
   }
   .icono.ibex-propia:hover::after {
-    content: 'Forma parte del IBEX 35';
+    content: 'Fa parte dell’IBEX 35';
   }
   .icono.publica-empresa:hover::after {
-    content: 'Empresa pública: más de la mitad de su capital es público';
+    content: 'Azienda pubblica: più della metà del capitale è pubblico';
   }
   .icono.publica-organismo:hover::after {
-    content: 'Organismo público: forma parte de una administración pública o depende de ella';
+    content: 'Ente pubblico: fa parte di una pubblica amministrazione o ne dipende';
   }
   .icono.factura:hover::after {
-    content: 'Factura más de 1.000 millones de euros al año';
+    content: 'Fattura più di 1.000 milioni di euro all’anno';
   }
   :lang(ca).icono.pendiente:hover::after {
     content: 'Abast per confirmar. Encara no s’ha aclarit si hi va haver dades personals afectades ni quines';
