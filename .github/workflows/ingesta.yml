@@ -1,0 +1,43 @@
+name: Ingesta
+
+on:
+  schedule:
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ingesta
+  cancel-in-progress: false
+
+jobs:
+  ingesta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pruebas del pipeline
+        run: node --test ingesta/ingesta.test.mjs
+      - name: Ingesta
+        env:
+          PAIS: italia
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          HIBP_API_KEY: ${{ secrets.HIBP_API_KEY }}
+        run: node ingesta/ingesta.mjs --max 8 --salida migrations --estado ingesta/estado.json
+      - name: Commit
+        run: |
+          git config user.name "brecce-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add migrations ingesta/estado.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "datos: ingesta automática $(date -u +%F)"
+            git push
+          fi
