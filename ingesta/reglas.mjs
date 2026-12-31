@@ -121,6 +121,11 @@ export function decidirPublicacion(ext, { citasValidas = [], hoy }) {
   if (tipo === 'atacante') return { accion: 'descartar', motivos: ['solo_fuente_atacante'] }
   const empresa = String(ext.empresa || '').trim()
   if (empresa.length < 2) return { accion: 'descartar', motivos: ['sin_empresa'] }
+  // El Garante (o su equivalente) informa o sanciona; no es la organización afectada.
+  const empresaNorm = sinAcentos(empresa).replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim()
+  if (/^(il |el )?(garante( privacy| della privacy| per la protezione dei dati personali)?|gpdp|autorita garanteprivacy)$/.test(empresaNorm)) {
+    return { accion: 'descartar', motivos: ['autoridad_no_es_la_empresa'] }
+  }
   if (!fechaValida(ext.fecha, hoy)) return { accion: 'revision', motivos: ['fecha_invalida'] }
   if (!citasValidas.length) return { accion: 'revision', motivos: ['sin_citas_verificadas'] }
   const confianza = Number(ext.confianza ?? 0)
