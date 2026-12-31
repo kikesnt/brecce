@@ -1,0 +1,45 @@
+# Publica brecce.org tras cada ingesta y cada cambio en main. Si la compilación falla, la web sigue como estaba.
+name: Publicar
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    # Los commits del bot no disparan "push": hace falta engancharse a la ingesta.
+    workflows: [Ingesta]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+jobs:
+  publicar:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BRECHAS_ACCOUNT_ID: ${{ secrets.BRECHAS_ACCOUNT_ID }}
+      BRECHAS_DB_ID: ${{ secrets.BRECHAS_DB_ID }}
+      BRECHAS_KV_ID: ${{ secrets.BRECHAS_KV_ID }}
+      BRECHAS_ZONE_ID: ${{ secrets.BRECHAS_ZONE_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # En workflow_run, la punta de main ya lleva el commit de la ingesta.
+          ref: main
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - run: bun install --frozen-lockfile
+      - run: node --test ingesta/ingesta.test.mjs
+      - run: bunx cf build
+      - name: Datos a D1 y KV, y despliegue
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          bun run datos --remoto
+          bun run deploy:ci
