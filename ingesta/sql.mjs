@@ -55,7 +55,8 @@ function limpiarFuente(c) {
 
 /** Convierte extracción + candidato en la ficha normalizada que se inserta. */
 export function construirFicha(ext, candidato, { citasValidas = [], hoy, confirmado, empresasUsadas = new Map(), cfg = {} }) {
-  const nombre = String(ext.empresa).trim()
+  // «Acme S.p.A.» y «Acme» son la misma empresa.
+  const nombre = String(ext.empresa).trim().replace(/[\s,]+(s\.?\s?p\.?\s?a|s\.?r\.?l|s\.a|inc|ltd|gmbh)\.?$/i, '')
   const expuestos = normalizarExpuestos(ext.expuestos)
   const prefijo = cfg.sinConfirmar || 'Sin confirmar.'
   let datos = String(ext.datos || '').trim()

@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url'
 import { cargarConfig, rutaRepo } from './config.mjs'
 import { recolectar, normalizarTitulo } from './fuentes.mjs'
 import { descargarTexto } from './articulo.mjs'
-import { extraerConLLM, verificarCitas } from './extraer.mjs'
+import { extraerConLLM, mismoIncidente, verificarCitas } from './extraer.mjs'
 import { decidirPublicacion, fechaValida } from './reglas.mjs'
 import { construirFicha, escribirMigracion } from './sql.mjs'
 import { guardarEstado, leerEstado } from './estado.mjs'
@@ -42,10 +42,12 @@ async function cargarSimulado(pais) {
   return JSON.parse(readFileSync(join(dir, 'casos.json'), 'utf8'))
 }
 
-export async function ejecutar({ pais = process.env.PAIS || 'peru', simulado = false, max = 8, salida, estado: rutaEstado, hoy } = {}) {
+export async function ejecutar({ pais = process.env.PAIS || 'peru', simulado = false, max = 8, salida, estado: rutaEstado, hoy, comparar } = {}) {
   const cfg = cargarConfig(pais)
   const args = { salida: salida || rutaRepo('migrations'), estado: rutaEstado || join(aqui, 'estado.json'), hoy }
   const estado = leerEstado(args.estado)
+  // En simulado no hay IA: una fecha cercana cuenta como el mismo ataque.
+  comparar ??= simulado ? async () => 'si' : mismoIncidente
   const empresasUsadas = new Map(Object.entries(estado.empresas))
 
   const casos = simulado
@@ -95,12 +97,6 @@ export async function ejecutar({ pais = process.env.PAIS || 'peru', simulado = f
       resumen[decision.accion === 'revision' ? 'revision' : 'descartados']++
       continue
     }
-    const k = claveFicha(ext.empresa, ext.fecha)
-    if (estado.fichas[k]) {
-      estado.urls[c.url].estado = 'duplicado'
-      resumen.descartados++
-      continue
-    }
     const ficha = construirFicha(ext, c, {
       citasValidas,
       hoy: args.hoy,
@@ -108,9 +104,24 @@ export async function ejecutar({ pais = process.env.PAIS || 'peru', simulado = f
       empresasUsadas,
       cfg,
     })
+    // Varios medios cuentan el mismo ataque con fechas distintas: se comparan antes de publicar.
+    const previas = Object.values(estado.fichas).filter(
+      (f) => f.empresa === ficha.empresa.id && Math.abs(Date.parse(f.fecha) - Date.parse(ficha.fecha)) <= 45 * 864e5,
+    )
+    if (previas.length) {
+      // La misma empresa y fecha no admiten dos fichas.
+      const mismo = previas.some((f) => f.fecha === ficha.fecha)
+        ? 'si'
+        : await comparar({ previas, texto, cfg }).catch(() => 'duda')
+      if (mismo !== 'no') {
+        estado.urls[c.url] = { estado: mismo === 'si' ? 'duplicado' : 'revision', motivos: ['ataque_ya_publicado'], fecha: args.hoy }
+        resumen[mismo === 'si' ? 'descartados' : 'revision']++
+        continue
+      }
+    }
     empresasUsadas.set(ficha.empresa.id, ficha.empresa.nombre)
     if (!simulado) await guardarLogo({ ...ficha.empresa, web: ext.web }, { dir: rutaRepo('public', 'logos') })
-    estado.fichas[k] = { empresa: ficha.empresa.id, fecha: ficha.fecha, confirmado: ficha.confirmado, url: c.url }
+    estado.fichas[claveFicha(ficha.empresa.nombre, ficha.fecha)] = { empresa: ficha.empresa.id, fecha: ficha.fecha, confirmado: ficha.confirmado, url: c.url, hechos: ficha.hechos }
     resumen.fichas.push(ficha)
     resumen.publicados++
   }

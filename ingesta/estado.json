@@ -370,19 +370,22 @@
       "empresa": "comunedifidenza",
       "fecha": "2026-12-28",
       "confirmado": true,
-      "url": "https://www.comune.fidenza.pr.it/notizia/violazione-dei-dati-personali-di-chi-ha-presentato-domanda-per-un-alloggio-erp-cosa-e-successo-e-cosa-fare/"
+      "url": "https://www.comune.fidenza.pr.it/notizia/violazione-dei-dati-personali-di-chi-ha-presentato-domanda-per-un-alloggio-erp-cosa-e-successo-e-cosa-fare/",
+      "hechos": "Fra il 9 e l'11 dicembre 2026 un attacco informatico ha colpito il software di gestione delle domande ERP di ACER Parma. Il Comune di Fidenza è stato informato della violazione il 17 dicembre 2026."
     },
     "casio|2026-12-30": {
       "empresa": "casio",
       "fecha": "2026-12-30",
       "confirmado": false,
-      "url": "https://www.tecnoandroid.it/news/casio-data-breach-tramite-yotpo-esposti-135-milioni-di-record-2039963/"
+      "url": "https://www.tecnoandroid.it/news/casio-data-breach-tramite-yotpo-esposti-135-milioni-di-record-2039963/",
+      "hechos": "Casio ha confermato una violazione dei dati tramite Yotpo, un fornitore esterno. Sono stati esposti 1.350.867 record di clienti. L'attacco non ha compromesso i sistemi di Casio."
     },
     "bancaditalia|2026-12-30": {
       "empresa": "bancaditalia",
       "fecha": "2026-12-30",
       "confirmado": false,
-      "url": "https://www.virgilio.it/notizie/dati-violati-in-italia-oltre-2800-attacchi-negli-ultimi-due-mesi-battuto-il-2025-i-rischi-per-chi-e-colpito-1807298"
+      "url": "https://www.virgilio.it/notizie/dati-violati-in-italia-oltre-2800-attacchi-negli-ultimi-due-mesi-battuto-il-2025-i-rischi-per-chi-e-colpito-1807298",
+      "hechos": "Il 6 dicembre 2026 TeamSystem ha subito un attacco informatico. L'attacco avrebbe esposto informazioni sensibili riguardanti i dipendenti della Banca d'Italia."
     },
     "autoritagaranteperlaprotezionedeidatipersonali|2026-12-30": {
       "empresa": "autoritagaranteperlaprotezionedeidatiper",
@@ -400,19 +403,22 @@
       "empresa": "brunellocucinelli",
       "fecha": "2026-12-31",
       "confirmado": false,
-      "url": "https://www.rainews.it/tgr/umbria/articoli/2026/12/attacco-informatico-al-gruppo-cucinelli--c47a754f-3124-4fc7-bbfa-bda43a6bf513.html"
+      "url": "https://www.rainews.it/tgr/umbria/articoli/2026/12/attacco-informatico-al-gruppo-cucinelli--c47a754f-3124-4fc7-bbfa-bda43a6bf513.html",
+      "hechos": "Brunello Cucinelli ha subito un nuovo attacco informatico. È stata ricevuta una richiesta di pagamento da parte di soggetti ignoti, accompagnata dalla minaccia di divulgare dati aziendali. Questo attacco potrebbe essere collegato a un precedente incidente di sicurezza avvenuto il 16 dicembre."
     },
     "nexi|2026-12-21": {
       "empresa": "nexi",
       "fecha": "2026-12-21",
       "confirmado": false,
-      "url": "https://www.libero.it/tecnologia/attacco-hacker-nexi-dati-carte-cvv-come-proteggersi-130778"
+      "url": "https://www.libero.it/tecnologia/attacco-hacker-nexi-dati-carte-cvv-come-proteggersi-130778",
+      "hechos": "Un attacco informatico ha compromesso i dati delle carte di pagamento di circa 42.000 transazioni. Nexi ha rilevato un accesso non autorizzato il 10 dicembre 2026 e ha informato i clienti coinvolti il 21 dicembre."
     },
     "fondazionetorinomusei|2026-12-30": {
       "empresa": "fondazionetorinomusei",
       "fecha": "2026-12-30",
       "confirmado": false,
-      "url": "https://www.ansa.it/piemonte/notizie/2026/12/30/attacco-hacker-alla-fondazione-torino-musei-verifiche-sui-dati_dfb5a835-21ab-4a45-aede-f9ea2454f814.html"
+      "url": "https://www.ansa.it/piemonte/notizie/2026/12/30/attacco-hacker-alla-fondazione-torino-musei-verifiche-sui-dati_dfb5a835-21ab-4a45-aede-f9ea2454f814.html",
+      "hechos": "Un attacco informatico di tipo ransomware ha colpito la Fondazione Torino Musei. L'incidente ha comportato un accesso non autorizzato ad alcuni sistemi informatici. La Fondazione ha segnalato l'attacco all'Agenzia per la cybersicurezza nazionale e ha presentato una denuncia alla polizia postale."
     },
     "brunellocucinellispa|2026-12-30": {
       "empresa": "brunellocucinellispa",

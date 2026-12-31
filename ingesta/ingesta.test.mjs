@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
-import { mkdtempSync, readFileSync, readdirSync } from 'node:fs'
+import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -9,7 +9,7 @@ import { ejecutar } from './ingesta.mjs'
 import { guardarLogo } from './logo.mjs'
 import { verificarCitas } from './extraer.mjs'
 import { parsearFeed, deduplicarCandidatos, urlGoogleNews } from './fuentes.mjs'
-import { slugId } from './sql.mjs'
+import { slugId, construirFicha } from './sql.mjs'
 import { riesgoDe, normalizarExpuestos, decidirPublicacion, sumarDias } from './reglas.mjs'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
@@ -167,4 +167,22 @@ test('logo: solo guarda el PNG de una web pública cuyo título coincide', async
   assert.equal(await probar('acme', 'Acme', 'acme.it'), true)
   assert.equal(await probar('acme', 'Acme', 'acme.it'), false)
   assert.deepEqual(readdirSync(dir), ['acme.png'])
+})
+
+test('repetidos: no republica la misma empresa en otra fecha cercana y quita la forma jurídica', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'brechas-rep-'))
+  const estado = join(dir, 'estado.json')
+  const opciones = { pais: 'italia', simulado: true, salida: join(dir, 'migrations'), estado, hoy: '2026-12-31' }
+  await ejecutar(opciones)
+  const guardado = JSON.parse(readFileSync(estado, 'utf8'))
+  for (const f of Object.values(guardado.fichas)) f.fecha = '2026-12-01'
+  writeFileSync(estado, JSON.stringify({ ...guardado, urls: {} }))
+  assert.equal((await ejecutar(opciones)).publicados, 0)
+  writeFileSync(estado, JSON.stringify({ ...guardado, urls: {} }))
+  const duda = await ejecutar({ ...opciones, comparar: async () => 'duda' })
+  assert.equal(duda.publicados, 0)
+  writeFileSync(estado, JSON.stringify({ ...guardado, urls: {} }))
+  assert.equal((await ejecutar({ ...opciones, comparar: async () => 'no' })).publicados, 2)
+  const ficha = construirFicha({ empresa: 'Acme S.p.A.', fecha: '2026-12-30' }, { url: 'https://a.it' }, { hoy: '2026-12-31' })
+  assert.equal(ficha.empresa.id, 'acme')
 })

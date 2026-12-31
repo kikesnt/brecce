@@ -61,19 +61,7 @@ export function parsearJsonSalida(contenido) {
   return JSON.parse(limpio)
 }
 
-export async function extraerConLLM({ titulo, url, texto, cfg, fetchImpl = fetch }) {
-  const cuerpo = {
-    model: cfg.llm.model,
-    temperature: 0,
-    response_format: { type: 'json_object' },
-    messages: [
-      { role: 'system', content: promptSistema(cfg) },
-      {
-        role: 'user',
-        content: `Título: ${titulo}\nURL: ${url}\n\nTexto:\n${texto.slice(0, 24000)}`,
-      },
-    ],
-  }
+async function preguntar(messages, cfg, fetchImpl = fetch) {
   const res = await fetchImpl(`${cfg.llm.baseUrl}/chat/completions`, {
     method: 'POST',
     headers: {
@@ -82,7 +70,7 @@ export async function extraerConLLM({ titulo, url, texto, cfg, fetchImpl = fetch
       'HTTP-Referer': 'https://example.org',
       'X-Title': 'brechas-auto',
     },
-    body: JSON.stringify(cuerpo),
+    body: JSON.stringify({ model: cfg.llm.model, temperature: 0, response_format: { type: 'json_object' }, messages }),
     signal: AbortSignal.timeout(60000),
   })
   if (!res.ok) throw new Error(`LLM HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`)
@@ -90,4 +78,35 @@ export async function extraerConLLM({ titulo, url, texto, cfg, fetchImpl = fetch
   const contenido = data?.choices?.[0]?.message?.content
   if (!contenido) throw new Error('El LLM no devolvió contenido')
   return parsearJsonSalida(contenido)
+}
+
+export function extraerConLLM({ titulo, url, texto, cfg, fetchImpl }) {
+  return preguntar(
+    [
+      { role: 'system', content: promptSistema(cfg) },
+      { role: 'user', content: `Título: ${titulo}\nURL: ${url}\n\nTexto:\n${texto.slice(0, 24000)}` },
+    ],
+    cfg,
+    fetchImpl,
+  )
+}
+
+/** ¿La noticia cuenta un ataque ya publicado de la misma organización? 'si', 'no' o 'duda'. */
+export async function mismoIncidente({ previas, texto, cfg, fetchImpl }) {
+  const respuesta = await preguntar(
+    [
+      {
+        role: 'system',
+        content:
+          'Comparas una noticia con fichas ya publicadas de la misma organización. Responde SOLO JSON: {"mismo": "si" | "no" | "duda"}. "si": la noticia cuenta uno de esos ataques (otro medio, nuevos detalles, cifras o reacciones). "no": el texto muestra claramente que es un ataque distinto, ocurrido en otro momento. "duda": no se puede saber.',
+      },
+      {
+        role: 'user',
+        content: `Fichas publicadas:\n${previas.map((f) => `- ${f.fecha}: ${f.hechos || 'sin descripción'}`).join('\n')}\n\nNoticia:\n${texto.slice(0, 12000)}`,
+      },
+    ],
+    cfg,
+    fetchImpl,
+  )
+  return ['si', 'no'].includes(respuesta?.mismo) ? respuesta.mismo : 'duda'
 }
