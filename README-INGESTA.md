@@ -2,12 +2,7 @@
 
 Pipeline para alimentar un fork de [brechas.es](https://github.com/midudev/brechas.es) sin trabajar las fichas a mano: busca en fuentes públicas, extrae la ficha con un LLM (OpenRouter), decide si se publica o va a revisión, y escribe la migración SQL que el repo ya sabe aplicar.
 
-**País elegido: Italia.** `PAIS=italia` (por defecto se usa `peru` si no se indica). El plan de lanzamiento, textos legales y página de precios están en `italia/`:
-
-- `italia/LEEME-ITALIA.md` — qué está hecho y qué falta en el fork (localización del sitio, dominio, migrations, lanzamiento).
-- `italia/avviso-legale.md`, `italia/criteri-privacy.md` — borradores en italiano.
-- `italia/pro-prezzi.html` — maqueta de la página de pago (Vigilanza / API / Report).
-- `italia/issue-midudev.md` — texto para pedir aparecer en «En otros países».
+**País elegido: Italia.** `PAIS=italia` (por defecto se usa `peru` si no se indica).
 
 ## Qué hay aquí
 
