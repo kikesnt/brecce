@@ -55,9 +55,102 @@
         "texto_corto"
       ],
       "fecha": "2026-12-31"
+    },
+    "https://www.notizie.it/boom-di-violazioni-di-dati-personali-in-italia-a-fine-2026/": {
+      "estado": "descartar",
+      "motivos": [
+        "sin_empresa"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://secolo-trentino.com/2026/12/31/linktree-violazione-a-riguardo-dei-dati-personali/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.ilmessaggero.it/economia/schede/attacchi_cyber_come_proteggere_dispositivi_conti_dati_personali-a_chi_rivolgersi_e_come_comportarsi_quando_si_subisce_una_violazione_dei_dati-8-9978846.html": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.milanofinanza.it/news/privacy-oltre-2-500-data-breach-in-due-mesi-allarme-del-garante-superato-il-totale-del-2025-202612301826246901": {
+      "estado": "error_descarga",
+      "detalle": "HTTP 403",
+      "fecha": "2026-12-31"
+    },
+    "https://it.blastingnews.com/tecnologia/2026/12/garante-privacy-impennata-record-di-violazioni-dei-dati-personali-004226711.html": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.ansa.it/canale_tecnologia/notizie/cybersecurity/2026/12/30/impennata-di-violazioni-dei-dati-personali-negli-ultimi-due-mesi-in-italia_33c3ded4-9924-417f-99ba-295ce4b88908.html": {
+      "estado": "error_descarga",
+      "detalle": "HTTP 404",
+      "fecha": "2026-12-31"
+    },
+    "https://www.gazzettadiparma.it/italia-mondo/2026/12/30/news/impennata-delle-violazioni-dei-dati-personali-990268/": {
+      "estado": "descartar",
+      "motivos": [
+        "sin_empresa"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.smartworld.it/tecnologia/italia-boom-violazioni-dati-personali-fine-2026.html": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.orizzontescuola.it/garante-privacy-impennata-preoccupante-di-data-breach-oltre-2-800-casi-da-novembre-che-cosa-deve-fare-chi-subisce-una-violazione/": {
+      "estado": "error_descarga",
+      "detalle": "HTTP 403",
+      "fecha": "2026-12-31"
+    },
+    "https://www.laleggepertutti.it/797549_risarcimento-danni-per-violazione-della-privacy-quando-spetta": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.comune.fidenza.pr.it/notizia/violazione-dei-dati-personali-di-chi-ha-presentato-domanda-per-un-alloggio-erp-cosa-e-successo-e-cosa-fare/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.agenzianova.com/nazionale/0/8183283/2026-12-30/privacy-garante-impennata-di-data-breach-in-ultimi-due-mesi-in-italia": {
+      "estado": "error_descarga",
+      "detalle": "HTTP 403",
+      "fecha": "2026-12-31"
     }
   },
-  "fichas": {},
-  "empresas": {},
+  "fichas": {
+    "linktree|2026-12-31": {
+      "empresa": "linktree",
+      "fecha": "2026-12-31",
+      "confirmado": true,
+      "url": "https://secolo-trentino.com/2026/12/31/linktree-violazione-a-riguardo-dei-dati-personali/"
+    },
+    "garanteprivacy|2026-12-30": {
+      "empresa": "garanteprivacy",
+      "fecha": "2026-12-30",
+      "confirmado": false,
+      "url": "https://it.blastingnews.com/tecnologia/2026/12/garante-privacy-impennata-record-di-violazioni-dei-dati-personali-004226711.html"
+    },
+    "comunedifidenza|2026-12-28": {
+      "empresa": "comunedifidenza",
+      "fecha": "2026-12-28",
+      "confirmado": true,
+      "url": "https://www.comune.fidenza.pr.it/notizia/violazione-dei-dati-personali-di-chi-ha-presentato-domanda-per-un-alloggio-erp-cosa-e-successo-e-cosa-fare/"
+    }
+  },
+  "empresas": {
+    "linktree": "Linktree",
+    "garanteprivacy": "Garante Privacy",
+    "comunedifidenza": "Comune di Fidenza"
+  },
   "revision": {}
 }
