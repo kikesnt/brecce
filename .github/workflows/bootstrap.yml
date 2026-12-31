@@ -1,4 +1,4 @@
-name: Bootstrap (mover zip al repo)
+name: Bootstrap
 
 on:
   workflow_dispatch:
@@ -11,12 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip pipeline
+      - name: Unzip pipeline and commit
         run: |
           unzip -o brecce-bootstrap.zip -d . -x ".github/*"
           rm -f brecce-bootstrap.zip
-      - name: Commit
-        run: |
           git config user.name "brecce-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A
