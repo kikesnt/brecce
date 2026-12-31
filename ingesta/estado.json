@@ -125,6 +125,80 @@
       "estado": "error_descarga",
       "detalle": "HTTP 403",
       "fecha": "2026-12-31"
+    },
+    "https://www.ilcorrieredelgiorno.it/e-definitiva-la-sanzione-di-25-milioni-di-euro-a-meta-per-le-violazioni-della-privacy-alla-vigilia-elettorale/": {
+      "estado": "descartar",
+      "motivos": [
+        "sin_empresa"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.radioradicale.it/scheda/187240/la-contro-breccia-di-porta-pia-in-tv-i-dati-della-presenza-di-ecclesiastici-e?qt-blocco_interventi=0": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.webnews.it/mcdonalds-sotto-attacco-rubati-dati-dei-clienti/": {
+      "estado": "revision",
+      "motivos": [
+        "fecha_invalida"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.ilmattino.it/tecnologia/internet/google_gmail_account_hacker_password-586434.html": {
+      "estado": "revision",
+      "motivos": [
+        "fecha_invalida"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.matricedigitale.it/2026/12/30/data-breach-italia-garante-privacy-palazzo-chigi-acn/": {
+      "estado": "error_descarga",
+      "detalle": "HTTP 403",
+      "fecha": "2026-12-31"
+    },
+    "https://www.tecnoandroid.it/news/casio-data-breach-tramite-yotpo-esposti-135-milioni-di-record-2039963/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.ilsole24ore.com/art/garante-privacy-impennata-data-breach-oltre-2800-casi-due-mesi-AJ36Wz0C": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.msn.com/it-it/notizie/other/data-breach-cosa-fare-se-i-tuoi-dati-sono-stati-rubati/ar-AA2kuMUQ": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.virgilio.it/notizie/dati-violati-in-italia-oltre-2800-attacchi-negli-ultimi-due-mesi-battuto-il-2025-i-rischi-per-chi-e-colpito-1807298": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.sbircialanotizia.it/articoli/2026/12/30/garante-privacy-data-breach-record-dicembre-2026-qswm7/": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.avvenire.it/attualita/sicurezza-informatica-tra-allerta-e-impennata-di-violazioni_117795": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.matricedigitale.it/2026/12/28/esclusiva-data-breach-italia-sorgenia-dicembre-2026/": {
+      "estado": "error_descarga",
+      "detalle": "HTTP 403",
+      "fecha": "2026-12-31"
     }
   },
   "fichas": {
@@ -145,12 +219,33 @@
       "fecha": "2026-12-28",
       "confirmado": true,
       "url": "https://www.comune.fidenza.pr.it/notizia/violazione-dei-dati-personali-di-chi-ha-presentato-domanda-per-un-alloggio-erp-cosa-e-successo-e-cosa-fare/"
+    },
+    "casio|2026-12-30": {
+      "empresa": "casio",
+      "fecha": "2026-12-30",
+      "confirmado": false,
+      "url": "https://www.tecnoandroid.it/news/casio-data-breach-tramite-yotpo-esposti-135-milioni-di-record-2039963/"
+    },
+    "bancaditalia|2026-12-30": {
+      "empresa": "bancaditalia",
+      "fecha": "2026-12-30",
+      "confirmado": false,
+      "url": "https://www.virgilio.it/notizie/dati-violati-in-italia-oltre-2800-attacchi-negli-ultimi-due-mesi-battuto-il-2025-i-rischi-per-chi-e-colpito-1807298"
+    },
+    "autoritagaranteperlaprotezionedeidatipersonali|2026-12-30": {
+      "empresa": "autoritagaranteperlaprotezionedeidatiper",
+      "fecha": "2026-12-30",
+      "confirmado": false,
+      "url": "https://www.avvenire.it/attualita/sicurezza-informatica-tra-allerta-e-impennata-di-violazioni_117795"
     }
   },
   "empresas": {
     "linktree": "Linktree",
     "garanteprivacy": "Garante Privacy",
-    "comunedifidenza": "Comune di Fidenza"
+    "comunedifidenza": "Comune di Fidenza",
+    "casio": "Casio",
+    "bancaditalia": "Banca d'Italia",
+    "autoritagaranteperlaprotezionedeidatiper": "Autorità Garante per la protezione dei dati personali"
   },
   "revision": {}
 }
