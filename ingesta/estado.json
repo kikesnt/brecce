@@ -199,6 +199,84 @@
       "estado": "error_descarga",
       "detalle": "HTTP 403",
       "fecha": "2026-12-31"
+    },
+    "https://www.italian.tech/2026/12/31/news/data-breach-italia-aumento-violazioni-dati-425837863/": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.ilsoftware.it/data-breach-in-italia-oltre-2-800-violazioni-in-due-mesi-lallarme-del-garante/": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.radioradicale.it/scheda/187240/la-contro-breccia-di-porta-pia-in-tv-i-dati-della-presenza-di-ecclesiastici-e?qt-blocco_interventi=1": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.msn.com/it-it/notizie/other/data-breach-in-italia-oltre-2800-violazioni-in-due-mesi-lallarme-del-garante/ar-AA2kEVWA": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.tecnoandroid.it/news/quest-diagnostics-data-breach-su-245-milioni-di-persone-2036877/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.ilpost.it/2026/12/22/mail-furto-dati-sicurezza-informatica-passkey/": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.msn.com/en-us/news/other/surge-in-personal-data-breaches-in-italy-over-the-last-two-months/ar-AA2kD8IO": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.rainews.it/tgr/umbria/articoli/2026/12/attacco-informatico-al-gruppo-cucinelli--c47a754f-3124-4fc7-bbfa-bda43a6bf513.html": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.notizie.it/attacco-informatico-contro-brunello-cucinelli-cosa-stato-colpito/": {
+      "estado": "descartar",
+      "motivos": [
+        "sin_empresa"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.libero.it/tecnologia/attacco-hacker-nexi-dati-carte-cvv-come-proteggersi-130778": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.notizie.it/nexi-attacco-informatico-rubati-dati-di-carte-e-codici-cvv/": {
+      "estado": "revision",
+      "motivos": [
+        "sin_citas_verificadas"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.msn.com/it-it/notizie/other/rfef-attacco-informatico-al-sistema-fenix-informiamo-lagenzia-spagnola-per-proteggere-i-dati/ar-AA2kFVvj": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
     }
   },
   "fichas": {
@@ -237,6 +315,24 @@
       "fecha": "2026-12-30",
       "confirmado": false,
       "url": "https://www.avvenire.it/attualita/sicurezza-informatica-tra-allerta-e-impennata-di-violazioni_117795"
+    },
+    "questdiagnostics|2026-12-27": {
+      "empresa": "questdiagnostics",
+      "fecha": "2026-12-27",
+      "confirmado": false,
+      "url": "https://www.tecnoandroid.it/news/quest-diagnostics-data-breach-su-245-milioni-di-persone-2036877/"
+    },
+    "brunellocucinelli|2026-12-31": {
+      "empresa": "brunellocucinelli",
+      "fecha": "2026-12-31",
+      "confirmado": false,
+      "url": "https://www.rainews.it/tgr/umbria/articoli/2026/12/attacco-informatico-al-gruppo-cucinelli--c47a754f-3124-4fc7-bbfa-bda43a6bf513.html"
+    },
+    "nexi|2026-12-21": {
+      "empresa": "nexi",
+      "fecha": "2026-12-21",
+      "confirmado": false,
+      "url": "https://www.libero.it/tecnologia/attacco-hacker-nexi-dati-carte-cvv-come-proteggersi-130778"
     }
   },
   "empresas": {
@@ -245,7 +341,10 @@
     "comunedifidenza": "Comune di Fidenza",
     "casio": "Casio",
     "bancaditalia": "Banca d'Italia",
-    "autoritagaranteperlaprotezionedeidatiper": "Autorità Garante per la protezione dei dati personali"
+    "autoritagaranteperlaprotezionedeidatiper": "Autorità Garante per la protezione dei dati personali",
+    "questdiagnostics": "Quest Diagnostics",
+    "brunellocucinelli": "Brunello Cucinelli",
+    "nexi": "Nexi"
   },
   "revision": {}
 }
