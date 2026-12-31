@@ -277,6 +277,80 @@
         "texto_corto"
       ],
       "fecha": "2026-12-31"
+    },
+    "https://www.msn.com/it-it/notizie/other/a2a-conferma-il-furto-di-dati-anche-quelli-bancari/ar-AA2kGO5J": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.ansa.it/sito/notizie/tecnologia/internet_social/2014/09/11/google-nessuna-breccia-nella-sicurezza_883a3d7c-8007-47a7-bae0-bab65f3c3b96.html": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.msn.com/it-it/notizie/other/brunello-cucinelli-sotto-attacco-hacker-rubati-dati-aziendali-forse-anche-di-clienti-e-dipendenti/ar-AA2kGoYx": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.ansa.it/piemonte/notizie/2026/12/30/attacco-hacker-alla-fondazione-torino-musei-verifiche-sui-dati_dfb5a835-21ab-4a45-aede-f9ea2454f814.html": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://news-umbria.tuttoggi.info/articolo/2209/attacco-informatico-a-cucinelli-chiesto-riscatto": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.msn.com/it-it/notizie/other/brunello-cucinelli-subisce-un-nuovo-attacco-informatico/ar-AA2kH8oC": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.datamanager.it/2026/12/attacco-informatico-nexi-dati-carte-cvv/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://quifinanza.it/attualita/attacco-hacker-nexi/1029363/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.ilsole24ore.com/art/brunello-cucinelli-nuovo-attacco-informatico-sottratti-dati-aziendali-AJt0lc1C": {
+      "estado": "duplicado",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.ansa.it/canale_motori/notizie/mondo_motori/2026/12/31/mazda-possibile-fuga-di-dati-personali-da-un-server-interno_9fae7de6-1459-439d-9c6f-fb8b8da7f185.html": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://cryptonomist.ch/2026/12/28/data-breach-samsung/": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://www.tecnoandroid.it/news/sephora-attacco-a-un-fornitore-dati-di-clienti-francesi-esposti-2043361/": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2026-12-31"
     }
   },
   "fichas": {
@@ -333,6 +407,30 @@
       "fecha": "2026-12-21",
       "confirmado": false,
       "url": "https://www.libero.it/tecnologia/attacco-hacker-nexi-dati-carte-cvv-come-proteggersi-130778"
+    },
+    "fondazionetorinomusei|2026-12-30": {
+      "empresa": "fondazionetorinomusei",
+      "fecha": "2026-12-30",
+      "confirmado": false,
+      "url": "https://www.ansa.it/piemonte/notizie/2026/12/30/attacco-hacker-alla-fondazione-torino-musei-verifiche-sui-dati_dfb5a835-21ab-4a45-aede-f9ea2454f814.html"
+    },
+    "brunellocucinellispa|2026-12-30": {
+      "empresa": "brunellocucinellispa",
+      "fecha": "2026-12-30",
+      "confirmado": true,
+      "url": "https://news-umbria.tuttoggi.info/articolo/2209/attacco-informatico-a-cucinelli-chiesto-riscatto"
+    },
+    "nexi|2026-12-28": {
+      "empresa": "nexi",
+      "fecha": "2026-12-28",
+      "confirmado": false,
+      "url": "https://www.datamanager.it/2026/12/attacco-informatico-nexi-dati-carte-cvv/"
+    },
+    "nexi|2026-12-27": {
+      "empresa": "nexi",
+      "fecha": "2026-12-27",
+      "confirmado": false,
+      "url": "https://quifinanza.it/attualita/attacco-hacker-nexi/1029363/"
     }
   },
   "empresas": {
@@ -344,7 +442,9 @@
     "autoritagaranteperlaprotezionedeidatiper": "Autorità Garante per la protezione dei dati personali",
     "questdiagnostics": "Quest Diagnostics",
     "brunellocucinelli": "Brunello Cucinelli",
-    "nexi": "Nexi"
+    "nexi": "Nexi",
+    "fondazionetorinomusei": "Fondazione Torino Musei",
+    "brunellocucinellispa": "Brunello Cucinelli S.p.A."
   },
   "revision": {}
 }
