@@ -32,7 +32,6 @@ export const GET: APIRoute = ({ site }) => {
   const ultima = reciente(brechas)
   const paths: [string, string?][] = [
     ['/', ultima],
-    ['/2026/', reciente(porAnio.get('2026') ?? [])],
     ...['/avisar/', '/aviso-legal/', '/criterios/', '/manifiesto/', '/mis-empresas/', '/pro/', '/plazos/', '/sanciones/', '/proveedores/'].map((path): [string] => [path]),
     ...['/guias/', ...datos.map((dato) => datosConGuia[dato].ruta)].map((path): [string, string] => [
       path,
