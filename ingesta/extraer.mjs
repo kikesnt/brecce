@@ -2,10 +2,11 @@
 
 export function promptSistema(cfg = {}) {
   const idioma = cfg.idiomaDestino || 'el mismo idioma del texto'
+  const prefijo = cfg.sinConfirmar || 'Sin confirmar.'
   return `Eres un periodista de datos que rellena fichas de un registro público de brechas de datos personales.
 Recibes el texto de una noticia o comunicado y devuelves SOLO un JSON válido, sin markdown.
-Escribe todos los textos de la ficha (titulo, resumen, hechos, datos, respuesta, consejo) en ${idioma}, aunque la noticia esté en otro idioma. Los nombres propios, importes, expedientes y referencias legales se dejan tal cual.
-Si el texto NO describe una brecha, filtración o exposición de datos personales de una organización concreta, devuelve {"es_brecha": false}.
+Escribe todos los textos de la ficha (titulo, resumen, hechos, datos, respuesta, consejo) en ${idioma}, aunque la noticia esté en otro idioma, sin mezclar palabras de otras lenguas. Los nombres propios, importes, expedientes y referencias legales se dejan tal cual.
+Si el texto NO describe una brecha, filtración o exposición de datos personales de una organización concreta, devuelve {"es_brecha": false}. En particular, NO es una brecha que una autoridad (por ejemplo el Garante) publique estadísticas, balances o cifras agregadas de notificaciones: eso no es una brecha sufrida por esa autoridad.
 
 Esquema exacto:
 {
@@ -16,7 +17,7 @@ Esquema exacto:
   "titulo": "titular de una línea, sin el nombre del medio",
   "resumen": "qué datos se expusieron, máximo 60 caracteres",
   "hechos": "2-4 frases con lo que pasó, sin inventar nada",
-  "datos": "qué datos pudieron quedar expuestos, con matices (confirmados vs posibles); si el alcance no está confirmado empieza por 'Sin confirmar'",
+  "datos": "qué datos pudieron quedar expuestos, con matices (confirmados vs posibles); si el alcance no está confirmado empieza exactamente por «${prefijo}» (en ${idioma})",
   "respuesta": "qué ha dicho o hecho la organización",
   "consejo": "qué debería hacer una persona afectada",
   "expuestos": subconjunto de ["salud","dni","tarjeta","iban","contrasena","contacto"] (contacto = teléfono, correo o dirección),
@@ -27,7 +28,7 @@ Esquema exacto:
 
 Reglas:
 - No inventes fechas, cifras ni nombres: si no aparecen, déjalos fuera del relato.
-- "empresa" es la organización afectada, no el medio que publica ni el atacante.
+- "empresa" es la organización que sufre la brecha: nunca el medio que publica, ni el atacante, ni el Garante o la autoridad que informa o sanciona.
 - tipo_fuente es "comunicado_empresa" solo si el texto reproduce o enlaza el comunicado de la propia organización afectada; "autoridad" si es una autoridad pública; "prensa" si es una noticia; "atacante" si solo son afirmaciones del atacante.
 - Las citas deben estar en el idioma original del texto, copiadas literalmente.`
 }
