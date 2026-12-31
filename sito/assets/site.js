@@ -8,6 +8,11 @@
   const countEl = document.getElementById('conteggio')
   const RISK = { 'Molto alto': 4, Alto: 3, Medio: 2, Basso: 1 }
   const CLASS = { 'Molto alto': 'molto', Alto: 'alto', Medio: 'medio', Basso: 'basso' }
+  const BARS = { 'Basso': 1, 'Medio': 2, 'Alto': 3, 'Molto alto': 4 }
+  const bars = (risk) => {
+    const n = BARS[risk] || 2, hs = [4, 7, 10, 13]
+    return `<svg class="rb" width="16" height="14" viewBox="0 0 16 14" aria-hidden="true">${hs.map((h, i) => `<rect x="${i * 4}" y="${14 - h}" width="3" height="${h}" rx=".8" fill="currentColor" opacity="${i < n ? 1 : 0.22}"/>`).join('')}</svg>`
+  }
   const esc = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
   const norm = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   const params = new URLSearchParams(location.search)
@@ -65,7 +70,7 @@
         <div class="chips">${f.expuestos.map((d) => `<span>${esc(d)}</span>`).join('')}</div>
       </div>
       <div class="side">
-        <span class="risk r-${CLASS[f.riesgo] || 'medio'}"><i class="d d-${CLASS[f.riesgo] || 'medio'}"></i>${esc(f.riesgo)}</span>
+        <span class="risk r-${CLASS[f.riesgo] || 'medio'}">${bars(f.riesgo)}${esc(f.riesgo)}</span>
         <span class="state ${f.confirmado ? 'ok' : 'wait'}">${f.confirmado ? '✓ Confermato dall\'azienda' : 'Da confermare'}</span>
       </div>
     </article>`

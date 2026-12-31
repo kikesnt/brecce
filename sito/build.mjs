@@ -32,6 +32,14 @@ const riskClass = (r) => ({ 'Molto alto': 'molto', Alto: 'alto', Medio: 'medio',
 const initials = (name) => name.replace(/[^\p{L}\p{N} ]/gu, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('')
 const RISK_ORDER = { 'Molto alto': 4, Alto: 3, Medio: 2, Basso: 1 }
 
+const BARS = { Basso: 1, Medio: 2, Alto: 3, 'Molto alto': 4 }
+const bars = (risk) => {
+  const c = riskClass(risk), n = BARS[risk] || 2
+  const hs = [4, 7, 10, 13]
+  return `<svg class="rb" width="16" height="14" viewBox="0 0 16 14" aria-hidden="true">${hs.map((h, i) => `<rect x="${i * 4}" y="${14 - h}" width="3" height="${h}" rx=".8" fill="currentColor" opacity="${i < n ? 1 : 0.22}"/>`).join('')}</svg>`
+}
+
+
 const icon = (size = 32) => `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#10131a"/><path d="M44.1 27.9A15 15 0 1 1 32.6 18.2" fill="none" stroke="#f7f6f2" stroke-width="6" stroke-linecap="round"/><circle cx="44.6" cy="15.8" r="4.3" fill="#6f9bff"/></svg>`
 
 function head({ title, desc, path = '/', jsonld }) {
@@ -53,6 +61,7 @@ function head({ title, desc, path = '/', jsonld }) {
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<script>try{var t=localStorage.getItem('brecce-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Brecce">
@@ -85,6 +94,10 @@ function header(active = '') {
     </a>
     <nav class="main" aria-label="Principale">${links}</nav>
     <a class="pro-link" href="/pro/">Per aziende →</a>
+    <button class="theme-btn" type="button" aria-label="Cambia tema" title="Tema chiaro o scuro">
+      <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
     <details class="menu">
       <summary aria-label="Apri il menu di navigazione"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</summary>
       <nav class="menu-panel" aria-label="Navigazione mobile">
@@ -131,6 +144,7 @@ const page = ({ title, desc, path, active, body, jsonld, scripts = '' }) =>
 ${header(active)}
 ${body}
 ${footer()}
+<script src="/assets/theme.js" defer></script>
 ${scripts}
 </body>
 </html>
@@ -143,7 +157,7 @@ function card(f, featured = false) {
   <h3><a href="/violazione/${f.id}/">${esc(f.titulo)}</a></h3>
   <p>${esc(f.resumen)}</p>
   <div class="data">${f.expuestos.map((d) => `<span>${esc(d)}</span>`).join('')}</div>
-  <div class="meta"><span class="risk r-${riskClass(f.riesgo)}"><i class="d d-${riskClass(f.riesgo)}"></i>${esc(f.riesgo)}</span><span class="state ${f.confirmado ? 'ok' : 'wait'}">${f.confirmado ? '✓ Confermato' : 'Da confermare'}</span><span class="src">${f.fuentes.length} ${f.fuentes.length === 1 ? 'fonte' : 'fonti'}</span></div>
+  <div class="meta"><span class="risk r-${riskClass(f.riesgo)}">${bars(f.riesgo)}${esc(f.riesgo)}</span><span class="state ${f.confirmado ? 'ok' : 'wait'}">${f.confirmado ? '✓ Confermato' : 'Da confermare'}</span><span class="src">${f.fuentes.length} ${f.fuentes.length === 1 ? 'fonte' : 'fonti'}</span></div>
 </article>`
 }
 
@@ -192,6 +206,14 @@ const homeBody = `<main class="wrap">
   <section class="block" id="guide">
     <div class="sec-head"><div class="t"><span class="eyebrow">Guide</span><h2>Cosa fare se…</h2></div><a class="more" href="/guide/">Tutte le guide →</a></div>
     <div class="guides">${guide.map((g, i) => `<a class="guide" href="/guide/${g.key}/"><span class="n">0${i + 1}</span><span><b>${esc(g.titolo)}</b><small>${esc(g.sottotitolo)}</small></span><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`).join('')}</div>
+  </section>
+
+  <section class="block" aria-label="Rapporto annuale">
+    <a class="report-band" href="/2026/">
+      <span class="rb-cover">${improntaSVG(86)}</span>
+      <span class="rb-text"><span class="eyebrow">Rapporto annuale</span><b>L'impronta del 2026</b><small>Schede, organizzazioni e fonti del primo anno del registro. Ogni linea è una scheda.</small></span>
+      <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
   </section>
 
   <section aria-label="Per aziende">
@@ -258,7 +280,7 @@ function fichaPage(f) {
   <nav class="crumbs" aria-label="Percorso"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/violazioni/">Violazioni</a><span aria-hidden="true">/</span><span>${esc(f.empresa)}</span></nav>
   <header class="head">
     <div class="tagrow">
-      <span class="risk r-${riskClass(f.riesgo)}"><i class="d d-${riskClass(f.riesgo)}"></i>Rischio ${esc(f.riesgo.toLowerCase())}</span>
+      <span class="risk r-${riskClass(f.riesgo)}">${bars(f.riesgo)}Rischio ${esc(f.riesgo.toLowerCase())}</span>
       <span class="state ${conf ? 'ok' : 'wait'}">${conf ? '✓ Confermato dall\'organizzazione' : 'Da confermare'}</span>
       <span>·</span><span>${f.fuentes.length} ${f.fuentes.length === 1 ? 'fonte' : 'fonti'}</span>
     </div>
@@ -283,7 +305,7 @@ function fichaPage(f) {
     <aside class="side" aria-label="In breve">
       <div class="panel"><h3>In breve</h3>
         <dl style="margin:0">
-          <div class="kv"><dt>Rischio</dt><dd class="risk r-${riskClass(f.riesgo)}"><i class="d d-${riskClass(f.riesgo)}"></i>${esc(f.riesgo)}</dd></div>
+          <div class="kv"><dt>Rischio</dt><dd class="risk r-${riskClass(f.riesgo)}">${bars(f.riesgo)}${esc(f.riesgo)}</dd></div>
           <div class="kv"><dt>Stato</dt><dd>${conf ? 'Confermato' : 'Da confermare'}</dd></div>
           <div class="kv"><dt>Segnalata il</dt><dd>${fmtDate(f.fecha)}</dd></div>
           ${f.revisar ? `<div class="kv"><dt>Revisione</dt><dd>${fmtDate(f.revisar)}</dd></div>` : ''}
@@ -431,6 +453,54 @@ const proBody = `<main class="wrap"><nav class="crumbs" aria-label="Percorso"><a
 
 const notFoundBody = `<main class="wrap"><article class="doc"><span class="eyebrow">Errore 404</span><h1>Questa pagina non esiste.</h1><p>Forse il link è cambiato o la scheda è stata spostata.</p><p><a class="inline" href="/">Torna al registro</a> oppure <a class="inline" href="/violazioni/">cerca tra le violazioni</a>.</p></article></main>`
 
+
+// ---------- rapporto annuale: L'impronta ----------
+function improntaSVG(w = 280) {
+  const cols = ['#00A65E', '#F4F5F0', '#D7263D']
+  const rings = [[104,122,-8,140,300],[90,106,-5,140,300],[74,90,-2,140,300],[58,74,2,140,300],[44,58,5,140,300],[31,42,4,140,300],[19,26,0,150,280],[9,12,0,160,260]]
+  const cx = 130, cy = 136
+  const pt = (rx, ry, rot, a) => { const r = a * Math.PI / 180; const x = rx * Math.cos(r), y = ry * Math.sin(r); const cr = rot * Math.PI / 180; return [cx + x * Math.cos(cr) - y * Math.sin(cr), cy + x * Math.sin(cr) + y * Math.cos(cr)] }
+  const paths = rings.map(([rx, ry, rot, a0, sw], i) => {
+    const a1 = a0 + sw
+    const [x0, y0] = pt(rx, ry, rot, a0), [x1, y1] = pt(rx, ry, rot, a1)
+    return `<path d="M ${x0.toFixed(1)} ${y0.toFixed(1)} A ${rx} ${ry} ${rot} ${sw > 180 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="${cols[i % 3]}" stroke-width="5.5" stroke-linecap="round"/>`
+  }).join('')
+  return `<svg viewBox="0 0 260 272" width="${w}" height="${Math.round(w * 272 / 260)}" role="img" aria-label="Impronta tricolore">${paths}</svg>`
+}
+
+const anno = '2026'
+const delAnno = fichas.filter((f) => f.fecha.startsWith(anno))
+const confAnno = delAnno.filter((f) => f.confirmado).length
+const fontiAnno = delAnno.reduce((n, f) => n + f.fuentes.length, 0)
+const orgAnno = new Set(delAnno.map((f) => f.empresa)).size
+const settoriAnno = new Set(delAnno.map((f) => f.sector)).size
+const reportBody = `<main class="wrap">
+  <nav class="crumbs" aria-label="Percorso"><a href="/">Home</a><span aria-hidden="true">/</span><span>L'impronta del ${anno}</span></nav>
+  <section class="impronta">
+    <div class="impronta-cover">
+      ${improntaSVG(300)}
+      <p>Ogni linea è una scheda publicata. Verde, bianco e rosso come il Paese.</p>
+    </div>
+    <div class="impronta-text">
+      <span class="eyebrow">Rapporto annuale</span>
+      <h1>L'impronta del ${anno}</h1>
+      <p class="lead">Quello che il registro ha documentato in Italia nel ${anno}: schede, organizzazioni, fonti e settori. Un colpo d'occhio, non un bilancio ufficiale.</p>
+      <div class="impronta-stats">
+        <div><b>${delAnno.length}</b><span>schede nel ${anno}</span></div>
+        <div><b>${confAnno}</b><span>confermate dall'organizzazione o da una fonte ufficiale</span></div>
+        <div><b>${orgAnno}</b><span>organizzazioni coinvolte</span></div>
+        <div><b>${fontiAnno}</b><span>fonti linkate</span></div>
+        <div><b>${settoriAnno}</b><span>settori</span></div>
+      </div>
+      <p><a class="btn" href="/violazioni/?anno=${anno}" style="max-width:260px">Vedi tutte le violazioni del ${anno}</a></p>
+    </div>
+  </section>
+  <section class="block">
+    <div class="sec-head"><div class="t"><span class="eyebrow">Registro</span><h2>Le schede del ${anno}</h2></div></div>
+    <div class="cards big">${delAnno.slice(0, 6).map((f) => card(f, false)).join('')}</div>
+  </section>
+</main>`
+
 // ---------- escribir ----------
 rmSync(dist, { recursive: true, force: true })
 mkdirSync(dist, { recursive: true })
@@ -450,6 +520,7 @@ for (const g of guide) {
 write('criteri/index.html', page({ title: 'Criteri, verifica e privacy · Brecce', desc: 'Come verifichiamo le violazioni, come stimiamo il rischio e come trattiamo i dati.', path: '/criteri/', active: 'criteri', body: criteriBody }))
 write('avviso-legale/index.html', page({ title: 'Avviso legale · Brecce', desc: 'Titolare, natura del progetto e limitazione di responsabilità.', path: '/avviso-legale/', active: '', body: avvisoBody }))
 write('manifesto/index.html', page({ title: 'Manifesto · Brecce', desc: 'Perché esiste Brecce: un registro pubblico, gratuito e indipendente delle violazioni di dati in Italia.', path: '/manifesto/', active: 'manifesto', body: manifestoBody }))
+write(`${anno}/index.html`, page({ title: `L'impronta del ${anno} · Brecce`, desc: `Il rapporto annuale di Brecce: ${delAnno.length} schede, ${orgAnno} organizzazioni e ${fontiAnno} fonti sul ${anno} in Italia.`, path: `/${anno}/`, active: '', body: reportBody }))
 write('pro/index.html', page({ title: 'Per aziende e professionisti · Brecce', desc: 'Piani di vigilanza, API e report per aziende, DPO e assicurazioni. Il registro pubblico resta gratuito.', path: '/pro/', active: '', body: proBody }))
 write('404.html', page({ title: 'Pagina non trovata · Brecce', desc: 'La pagina cercata non esiste.', path: '/404.html', active: '', body: notFoundBody }))
 
@@ -457,6 +528,7 @@ write('404.html', page({ title: 'Pagina non trovata · Brecce', desc: 'La pagina
 mkdirSync(join(dist, 'assets'), { recursive: true })
 cpSync(join(aqui, 'assets/site.css'), join(dist, 'assets/site.css'))
 cpSync(join(aqui, 'assets/site.js'), join(dist, 'assets/site.js'))
+cpSync(join(aqui, 'assets/theme.js'), join(dist, 'assets/theme.js'))
 if (LOGOS.size) cpSync(join(aqui, 'assets/logos'), join(dist, 'logos'), { recursive: true })
 const iconsSrc = join(aqui, '..', 'italia', 'coming-soon')
 for (const f of ['favicon.ico', 'favicon.svg', 'favicon-16.png', 'favicon-32.png', 'favicon-48.png', 'favicon-96.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest']) {
@@ -466,7 +538,7 @@ write('data/registro.json', JSON.stringify(rowData, null, 1))
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)
 
 const urls = [
-  '/', '/violazioni/', ...fichas.map((f) => `/violazione/${f.id}/`), '/guide/', ...guide.map((g) => `/guide/${g.key}/`), '/criteri/', '/avviso-legale/', '/manifesto/', '/pro/',
+  '/', '/violazioni/', ...fichas.map((f) => `/violazione/${f.id}/`), '/guide/', ...guide.map((g) => `/guide/${g.key}/`), '/criteri/', '/avviso-legale/', '/manifesto/', '/pro/', `/${anno}/`,
 ]
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${AGIORNATO}</lastmod></url>`).join('\n')}\n</urlset>\n`)
 
