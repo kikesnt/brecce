@@ -15,6 +15,7 @@ const INTERESA = /data ?breach|violazion|violat|hacker|hackerat|attacco informat
 
 const arg = (n, d) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : d)
 const desde = arg('--desde', '2026-10-01')
+const hasta = arg('--hasta', '')
 const carpeta = arg('--carpeta', '/tmp/historico')
 
 async function buscar() {
@@ -22,7 +23,7 @@ async function buscar() {
   await Promise.all(SITIOS.map(async (sitio) => {
     for (const termino of TERMINOS) {
       for (let pagina = 1; pagina <= 20; pagina++) {
-        const url = `https://www.${sitio}/wp-json/wp/v2/posts?search=${encodeURIComponent(termino)}&after=${desde}T00:00:00&per_page=100&page=${pagina}&_fields=date,link,title`
+        const url = `https://www.${sitio}/wp-json/wp/v2/posts?search=${encodeURIComponent(termino)}&after=${desde}T00:00:00${hasta ? `&before=${hasta}T23:59:59` : ''}&per_page=100&page=${pagina}&_fields=date,link,title`
         try {
           const res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(30000) })
           const lista = await res.json()

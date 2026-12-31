@@ -421,6 +421,61 @@
       "estado": "publicar",
       "motivos": [],
       "fecha": "2026-12-31"
+    },
+    "https://www.cybersecitalia.it/bari-data-breach-contro-lazienda-del-trasporto-pubblico-locale-utenti-avvisati-dopo-dieci-mesi/58547/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.tecnoandroid.it/news/ita-airways-hackerata-violati-i-dati-del-programma-volare-1848194/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.key4biz.it/spid-il-garante-sanziona-lepida-per-violazione-del-gdpr/576931/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.tecnoandroid.it/news/dati-rubati-di-vip-e-calciatori-arrestati-due-poliziotti-1887776/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.punto-informatico.it/juventus-football-club-conferma-violazione-dati/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.cybersecitalia.it/eataly-colpita-da-un-attacco-informatico-a-rischio-dati-anagrafici-e-acquisti-dei-clienti/65431/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.key4biz.it/trenitalia-attacco-hacker-sui-dati-dei-passeggeri-non-coinvolti-credenziali-o-pagamenti/577648/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.cybersecurity360.it/legal/sanzione-allausl-di-modena-per-misure-di-sicurezza-inadeguate-la-lezione-per-tutti/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.tecnoandroid.it/news/classeviva-attacco-hacker-a-spaggiari-cambiate-le-password-1962068/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.punto-informatico.it/teamsystem-conferma-furto-dati-personali-iban/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
+    },
+    "https://www.cybersecurity360.it/legal/graduatorie-online-i-perche-della-sanzione-privacy-a-regione-emilia-romagna/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2026-12-31"
     }
   },
   "fichas": {
@@ -605,6 +660,83 @@
       "confirmado": true,
       "url": "https://www.punto-informatico.it/a2a-conferma-furto-dati-bancari/",
       "hechos": "Nella notte tra il 23 e il 24 dicembre 2026 degli attaccanti hanno avuto accesso a un database di A2A e copiato le richieste di rimborso presentate da eredi o delegati di clienti deceduti. L’azienda lo ha comunicato agli interessati."
+    },
+    "amtabbari|2026-01-26": {
+      "empresa": "amtabbari",
+      "fecha": "2026-01-26",
+      "confirmado": true,
+      "url": "https://www.cybersecitalia.it/bari-data-breach-contro-lazienda-del-trasporto-pubblico-locale-utenti-avvisati-dopo-dieci-mesi/58547/",
+      "hechos": "Tra il 29 e il 30 marzo 2025 un attacco ha colpito i sistemi dell’app Muvt e quelli del fornitore myCicero. Gli utenti sono stati avvisati da AMTAB circa dieci mesi dopo."
+    },
+    "itaairways|2026-03-28": {
+      "empresa": "itaairways",
+      "fecha": "2026-03-28",
+      "confirmado": true,
+      "url": "https://www.tecnoandroid.it/news/ita-airways-hackerata-violati-i-dati-del-programma-volare-1848194/",
+      "hechos": "ITA Airways ha comunicato che soggetti non autorizzati hanno avuto accesso ai dati degli iscritti al programma fedeltà Volare."
+    },
+    "lepida|2026-04-29": {
+      "empresa": "lepida",
+      "fecha": "2026-04-29",
+      "confirmado": true,
+      "url": "https://www.key4biz.it/spid-il-garante-sanziona-lepida-per-violazione-del-gdpr/576931/",
+      "hechos": "Il Garante ha multato Lepida per 100.000 euro (provvedimento del 29 aprile 2026): oltre 7.000 operatori di sportello potevano consultare i dati di più di 1,5 milioni di cittadini registrati a LepidaID."
+    },
+    "ministerodellinterno|2026-05-14": {
+      "empresa": "ministerodellinterno",
+      "fecha": "2026-05-14",
+      "confirmado": true,
+      "url": "https://www.tecnoandroid.it/news/dati-rubati-di-vip-e-calciatori-arrestati-due-poliziotti-1887776/",
+      "hechos": "Un’indagine della Procura di Napoli ha portato all’arresto di due poliziotti che accedevano abusivamente alle banche dati per vendere informazioni ad agenzie e aziende private."
+    },
+    "juventus|2026-05-29": {
+      "empresa": "juventus",
+      "fecha": "2026-05-29",
+      "confirmado": true,
+      "url": "https://www.punto-informatico.it/juventus-football-club-conferma-violazione-dati/",
+      "hechos": "Juventus ha comunicato un’intrusione nei sistemi di un sub-fornitore che conserva le fotografie degli eventi del Club."
+    },
+    "eataly|2026-06-08": {
+      "empresa": "eataly",
+      "fecha": "2026-06-08",
+      "confirmado": true,
+      "url": "https://www.cybersecitalia.it/eataly-colpita-da-un-attacco-informatico-a-rischio-dati-anagrafici-e-acquisti-dei-clienti/65431/",
+      "hechos": "Eataly ha avvisato i clienti di un attacco all’infrastruttura che ospita il suo negozio online."
+    },
+    "trenitalia|2026-06-26": {
+      "empresa": "trenitalia",
+      "fecha": "2026-06-26",
+      "confirmado": true,
+      "url": "https://www.key4biz.it/trenitalia-attacco-hacker-sui-dati-dei-passeggeri-non-coinvolti-credenziali-o-pagamenti/577648/",
+      "hechos": "Trenitalia ha informato i clienti di un incidente causato da soggetti esterni che ha permesso di accedere a dati legati ai titoli di viaggio."
+    },
+    "ausldimodena|2026-06-29": {
+      "empresa": "ausldimodena",
+      "fecha": "2026-06-29",
+      "confirmado": true,
+      "url": "https://www.cybersecurity360.it/legal/sanzione-allausl-di-modena-per-misure-di-sicurezza-inadeguate-la-lezione-per-tutti/",
+      "hechos": "Un attacco ransomware del gruppo Hunters International ha sottratto i file dell’azienda sanitaria, poi pubblicati. Il Garante l’ha multata per 10.000 euro per misure di sicurezza inadeguate."
+    },
+    "gruppospaggiariparma|2026-08-21": {
+      "empresa": "gruppospaggiariparma",
+      "fecha": "2026-08-21",
+      "confirmado": true,
+      "url": "https://www.tecnoandroid.it/news/classeviva-attacco-hacker-a-spaggiari-cambiate-le-password-1962068/",
+      "hechos": "Spaggiari, la società di ClasseViva, ha confermato un’intrusione nel servizio Modulistica Smart della piattaforma Bergantini, datata 30 giugno 2026. Il registro elettronico non è coinvolto."
+    },
+    "teamsystem|2026-08-29": {
+      "empresa": "teamsystem",
+      "fecha": "2026-08-29",
+      "confirmado": true,
+      "url": "https://www.punto-informatico.it/teamsystem-conferma-furto-dati-personali-iban/",
+      "hechos": "TeamSystem ha avvisato i clienti di Contabilità in Cloud di un attacco iniziato il 24 agosto 2026 con furto dei dati inseriti nel software."
+    },
+    "agenziaregionaleperillavorodellemiliaromagna|2026-09-14": {
+      "empresa": "agenziaregionaleperillavorodellemiliarom",
+      "fecha": "2026-09-14",
+      "confirmado": true,
+      "url": "https://www.cybersecurity360.it/legal/graduatorie-online-i-perche-della-sanzione-privacy-a-regione-emilia-romagna/",
+      "hechos": "L’Agenzia ha pubblicato una determinazione con i nomi degli iscritti al collocamento ammessi a una selezione, reperibile con i motori di ricerca. Il Garante l’ha multata per 30.000 euro."
     }
   },
   "empresas": {
@@ -632,7 +764,18 @@
     "zurich": "Zurich",
     "nexths": "NextHS",
     "ikea": "IKEA",
-    "a2a": "A2A"
+    "a2a": "A2A",
+    "amtabbari": "AMTAB Bari",
+    "itaairways": "ITA Airways",
+    "lepida": "Lepida",
+    "ministerodellinterno": "Ministero dell’Interno",
+    "juventus": "Juventus",
+    "eataly": "Eataly",
+    "trenitalia": "Trenitalia",
+    "ausldimodena": "AUSL di Modena",
+    "gruppospaggiariparma": "Gruppo Spaggiari Parma",
+    "teamsystem": "TeamSystem",
+    "agenziaregionaleperillavorodellemiliarom": "Agenzia Regionale per il Lavoro dell’Emilia-Romagna"
   },
   "revision": {}
 }
