@@ -10,25 +10,16 @@ export const prerender = true
 ---
 
 <Layout
-  title={t('Sin conexión', 'Sense connexió')}
-  description={t(
-    'No hay conexión a Internet para consultar el registro.',
-    'No hi ha connexió a internet per consultar el registre.',
-  )}
+  title={t('Nessuna connessione', 'Nessuna connessione')}
+  description="Manca la connessione a Internet per consultare il registro."
   noindex
 >
   <article>
-    <h1>{t('Sin conexión', 'Sense connexió')}</h1>
-    <p>{t(
-      'No hemos podido cargar esta página. Comprueba tu conexión a Internet e inténtalo otra vez.',
-      'No hem pogut carregar aquesta pàgina. Comprova la connexió a internet i torna-ho a provar.',
-    )}</p>
-    <p>{t(
-      'Si puedes abrir otras webs, prueba con otra red o vuelve a intentarlo más tarde.',
-      'Si pots obrir altres webs, prova amb una altra xarxa o torna-ho a intentar més tard.',
-    )}</p>
+    <h1>Nessuna connessione</h1>
+    <p>Non siamo riusciti a caricare la pagina. Controlla la connessione e riprova.</p>
+    <p>Se altri siti si aprono, prova con un’altra rete o riprova più tardi.</p>
     <p>
-      <a href="">{t('Volver a intentarlo', 'Torna-ho a provar')}</a>
+      <a href="">{t('Riprova', 'Riprova')}</a>
     </p>
   </article>
 </Layout>

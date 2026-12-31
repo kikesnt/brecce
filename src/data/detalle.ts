@@ -2,76 +2,44 @@ import { codigoDatos, type Dato } from './guias.ts'
 
 // Se buscan en el texto en minúsculas y sin tildes.
 const patrones: [letra: string, patron: RegExp][] = [
-  [
-    'n',
-    /\bnombres?\b(?! de usuario| y clave de la red)|\bapellidos?\b|datos identificativos|datos (basicos|de (identidad|identificacion))/,
-  ],
-  [
-    'g',
-    /(copias?|imagen|imagenes|fotocopias?|fotos?|fotografias?) (escaneadas? )?(de los?|del|de) (dni|documento|pasaporte)|documentos? de identidad escaneados?|el documento escaneado|\bdni( o nie)? (y su archivo|\([^)]*imagen)/,
-  ],
-  [
-    'h',
-    /\bfoto(grafia)?s?\b(?! (de los?|del|de) (dni|documento|pasaporte))|\bselfie?s?\b|imagen del rostro/,
-  ],
-  ['f', /(fecha|ano|lugar) (y el lugar )?de nacimiento/],
-  ['e', /\bcorreos?\b(?! postal)/],
-  ['o', /\btelefonos?\b|\bmoviles\b|\bmovil\b/],
-  ['a', /\bdireccion(es)?\b(?! (ip|de correo|del? correo|electronica|profesional))|\bdomicilios?\b/],
-  ['q', /seguridad social/],
-  ['x', /\bsexo\b|(?<!violencia de )\bgenero\b|\bnacionalidad\b|estado civil/],
-  [
-    'l',
-    /\bnominas?\b(?! de (empleados|la plantilla))|salariales|laborales|\bpuestos?\b|curriculos?|\bprofesion\b|situacion laboral|academicos?|\bnotas?\b(?! guardadas| de sesion)|curso realizado|demandante de empleo|perfil profesional/,
-  ],
-  ['k', /\bpolizas?\b|\bcontratos?\b|\bcups\b|comercializadora|productos? contratados?/],
-  [
-    'p',
-    /\bpedidos?\b|(?<!tarjeta para |usada en la )\bcompras?\b|comprados|precio del producto|(?<!se cobran las )\bfacturas?\b|historial de facturacion/,
-  ],
-  [
-    'r',
-    /\breservas?\b|\bestancia\b|\bbilletes?\b|\btrayectos\b|\bhotel(es)?\b|\bviajes\b|alojamiento|datos de vuelos/,
-  ],
-  ['v', /\bmatriculas?\b|bastidor/],
-  [
-    'u',
-    /(?<!\btu )\bnombres? de usuario\b|\busuarios? y (las? )?contrasenas?\b|(?<!\bcada )\busuario,|\b(numero|identificador|codigo) (interno )?de (cliente|socio|usuario|estudiante|viajero)\b/,
-  ],
-  [
-    'j',
-    /\bconversacion(es)?\b|\bchats?\b|\bmensajes? (con|entre|enviados?|del aula)\b|consultas al soporte|contenido de los correos|historial de las sesiones/,
-  ],
-  [
-    'y',
-    /(datos|informacion|situacion) (economic|financier)|\bingresos\b|\bdeudas?\b|\bsaldo\b(?! de puntos)|movimientos bancarios|\binversiones\b|\birpf\b|ayudas (economicas|recibidas)|\bprestamos?\b|\bhipotecas?\b/,
-  ],
-  [
-    'z',
-    /\bdenuncias?\b|\bsancion(es)?\b|\binfraccion(es)?\b|\bmultas?\b|procedimientos? penal|resoluciones judiciales|antecedentes penales|delitos sexuales/,
-  ],
-  ['w', /\bip\b|\bubicacion(es)?\b|\bgeolocalizacion\b|\blocalizacion\b/],
-  ['b', /(?<!\bla |\bpendientes de )\bfirmas?\b(?! digital)/],
+  ['n', /\bnom[ei]\b(?! utente)|\bcognom[ei]\b|dati (anagrafici|identificativi|di identificazione)/],
+  ['g', /copi[ae] (del|della|dei|di) (document|carta d|passaport|patente)/],
+  ['h', /\bfotografi[ae]\b|\bfoto\b|\bselfie\b/],
+  ['f', /(data|luogo) di nascita/],
+  ['e', /\be-?mail\b|posta elettronica/],
+  ['o', /\btelefon\w+|\bcellular\w+/],
+  ['a', /\bindirizz[oi]\b(?! (ip|e-?mail|di posta))|\bresidenza\b|\bdomicilio\b/],
+  ['q', /previdenzial|\binps\b/],
+  ['x', /\bsesso\b|\bnazionalita\b|\bcittadinanza\b|stato civile/],
+  ['l', /busta paga|buste paga|curriculum|lavorativ|professione|titoli? di studio/],
+  ['k', /\bpolizz[ae]\b|\bcontratt[oi]\b|contrattual/],
+  ['p', /\bordini\b|\bacquisti\b|\bfattur[ae]\b/],
+  ['r', /prenotazion|\bbigliett[oi]\b|\bsoggiorn|\bviagg[oi]\b/],
+  ['v', /\btarg[ah]e?\b|\btelaio\b/],
+  ['u', /nom[ei] utente|username/],
+  ['j', /\bconversazion[ei]\b|\bchat\b|\bmessaggi\b/],
+  ['y', /dati (economici|finanziari)|economici e patrimoniali|\breddit[oi]\b|\bsaldo\b|movimenti bancari/],
+  ['z', /\bdenunc[ei]\w*|\bsanzion[ei]\b|\bmult[ae]\b|procediment[oi] penal/],
+  ['w', /\bip\b|geolocalizzazione|\bposizione\b/],
+  ['b', /\bfirm[ae]\b(?! digitale)/],
 ]
 
 const sinTildes = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-/** Desde aquí, la frase dice qué queda fuera, qué se ignora o qué asegura solo el atacante. */
-const descarte =
-  /\b(no|ni|sin|exclu\w+|descart\w+|qued\w+ fuera|niega|nego|atacantes? (dicen?|afirm\w+|asegur\w+)|qilin afirma|los atacantes aseguran)\b.*/
-const sinConfirmar = /^(no hay datos afectados confirmados|sin confirmar|no ha confirmado)/
+/** Desde aquí, la frase dice qué queda fuera o qué asegura solo el atacante. */
+const descarte = /\b(non|ne|senza|esclus\w+|nega\w*|secondo l.attaccante)\b.*/
+const sinConfirmar = /^(nessun dato confermato|non confermato|non ha confermato)/
 export const estaSinConfirmar = (texto: string) => sinConfirmar.test(sinTildes(texto))
-const sinDetalle =
-  /\b(no|sin)\b[^.]*\b(detall|aclar|precis|concret|trascend|dice\b|dijo\b|publicado)|\bocult|\bcensur/
+const sinDetalle = /\b(non|senza)\b[^.]*\b(dettagli|chiarit|precisat|specificat|reso noto|detto\b|pubblicat)|\boscurat/
 export const estaSinDetallar = (texto: string) => sinDetalle.test(sinTildes(texto))
 
-const fuera = /(?<!\bno (?:se |le )?)\b(?:exclu\w+|descart\w+|qued\w+ fuera)\b(.*)/
+const fuera = /(?<!\bnon (?:sono stat[ei] )?)\b(?:esclus\w+|non coinvolt\w+)\b(.*)/
 /** Solo los delicados: son los que más tranquiliza saber que no están. */
 const patronesFuera: [letra: string, patron: RegExp][] = [
-  ['d', /\bdni\b|documentos? de identidad/],
-  ['c', /\bcontrasenas?\b|\bclaves\b|\bcredenciales\b/],
-  ['t', /\btarjetas?\b(?! de (fidelizacion|residencia))|\bde pago\b/],
-  ['i', /\bbancari[oa]s?\b(?<!tarjetas? bancarias?)|\biban\b|numeros? de cuenta/],
-  ['s', /\bsalud\b|\bmedicos?\b|\bclinic[oa]s?\b|\bsanitarios\b/],
+  ['d', /codice fiscale|documenti d.identita|carta d.identita/],
+  ['c', /\bpassword\b|credenziali/],
+  ['t', /carte? di (credito|debito|pagamento)/],
+  ['i', /bancari|\biban\b|numer[oi] di conto/],
+  ['s', /\bsalute\b|sanitari|clinic/],
 ]
 /** Letras de los datos delicados que la entidad descarta, salvo los que la ficha da por expuestos. */
 export function descartar(texto: string, expuestas: string) {
@@ -96,10 +64,7 @@ export function detallar(texto: string, expuestos: Dato[]) {
   const afirmado = sinConfirmar.test(limpio)
     ? ''
     : limpio
-        // Lo que sigue a «De la plantilla» es de empleados, y la lista es de clientes.
-        .replace(/(^|\. )de la plantilla.*/, '')
-        .split(/[.;:]\s+/)
-        .filter((frase) => !frase.includes('fue un error'))
+                .split(/[.;:]\s+/)
         .map((frase) => frase.replace(descarte, ''))
         .join('. ')
   const contacto = expuestos.includes('contacto')

@@ -370,55 +370,34 @@ button:hover {
 #menu #instalar:not([hidden]) ~ #tema {
   margin-top: 0;
 }
-/* Interruptor del modo oscuro: el botón se desliza bajo el sol o la luna. */
+/* Selector del tema: día, noche o automático. */
 #tema {
-  position: relative;
   display: flex;
   flex: none;
-  align-items: center;
-  justify-content: space-between;
-  width: 60px;
-  height: 32px;
+  align-self: flex-start;
+  gap: 2px;
   margin: auto 0 0 10px;
-  padding: 0 8px;
+  padding: 3px;
   border-radius: 99px;
   background: var(--pista);
+}
+#tema button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 99px;
   color: var(--muted);
+  font-size: 13px;
 }
-#tema::before {
-  content: '';
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
+#tema button[aria-pressed='true'] {
   background: light-dark(white, #4a4640);
+  color: var(--ink);
   box-shadow: 0 1px 3px #19191b33;
-  transition: translate 0.28s var(--ease-out);
 }
-/* Amplía la zona que se puede pulsar. */
-#tema::after {
-  content: '';
-  position: absolute;
-  inset: -6px;
-}
-#tema svg {
-  position: relative;
-}
-#tema svg:first-child {
-  color: light-dark(var(--ink), var(--muted));
-}
-#tema svg:last-child {
-  color: light-dark(var(--muted), var(--ink));
-}
-[data-tema='oscuro'] #tema::before {
-  translate: 28px;
-}
-#menu #tema:focus-visible {
-  outline-offset: 3px;
-}
-/* El tema lo pone el script: sin él, manda el del sistema y el interruptor sobra. */
+/* El tema lo pone el script: sin él, manda el del sistema y el selector sobra. */
 :root:not([data-tema]) #tema {
   display: none;
 }
@@ -661,20 +640,26 @@ footer .frame {
    cuánto crece cada anillo: menos en el logo pequeño de la cabecera y el pie. */
 .huella {
   --respira: 0.018;
-  --amarillo: #f5ae00;
   flex: none;
   overflow: visible;
 }
 .marca-agua {
-  --amarillo: light-dark(#eeedeb, #201d1b);
-  stroke: var(--amarillo);
+  --agua: light-dark(#eeedeb, #201d1b);
+  stroke: var(--agua);
 }
 .huella path {
   transform-box: view-box;
   transform-origin: 36px 38px;
 }
-.amarillo {
-  stroke: var(--amarillo, #f5ae00);
+/* Il tricolore. Selettori semplici: valgono anche nelle copie fatte con <use>. */
+.verde {
+  stroke: var(--agua, #008c45);
+}
+.bianco {
+  stroke: var(--agua, light-dark(#c4c8c2, #f4f5f0));
+}
+.rosso {
+  stroke: var(--agua, #cd212a);
 }
 .huella path:nth-child(1) {
   --anillo: 5;

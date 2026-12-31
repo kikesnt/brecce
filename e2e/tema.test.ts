@@ -12,17 +12,18 @@ beforeAll(async () => {
   new Function(codigoTema)()
 })
 
-test('sigue el tema del sistema, guarda el contrario y lo olvida al volver', () => {
+test('día y noche se guardan; auto lo olvida y sigue al sistema', () => {
   const inicial = sistema()
-  const otro = inicial === 'claro' ? 'oscuro' : 'claro'
   expect(tema()).toBe(inicial)
 
-  $('#tema').click()
-  expect(tema()).toBe(otro)
-  expect(localStorage.getItem('tema')).toBe(otro)
-  expect($('#tema').getAttribute('aria-checked')).toBe(String(otro === 'oscuro'))
+  for (const modo of ['claro', 'oscuro']) {
+    $(`#tema [data-modo="${modo}"]`).click()
+    expect(tema()).toBe(modo)
+    expect(localStorage.getItem('tema')).toBe(modo)
+    expect($(`#tema [data-modo="${modo}"]`).getAttribute('aria-pressed')).toBe('true')
+  }
 
-  $('#tema').click()
+  $('#tema [data-modo="auto"]').click()
   expect(tema()).toBe(inicial)
   expect(localStorage.getItem('tema')).toBeNull()
 })

@@ -56,7 +56,7 @@ for (const c of casos) if (c.revision > modificada) modificada = c.revision
   <article>
     <a class="back" href={ruta(lista, {}, ca)}>
       <Icon name="back" />
-      {t('Todas las', 'Totes les')} {sustantivo(lista, ca)}
+      {t('Tutte le', 'Tutte le')} {sustantivo(lista, ca)}
     </a>
     <div class="meta">
       <Logo {id} size={40} />
@@ -65,7 +65,7 @@ for (const c of casos) if (c.revision > modificada) modificada = c.revision
       </a>
       <Etiquetas {empresa} enlaces />
     </div>
-    <h1>{t('Brechas de seguridad', 'Bretxes de seguretat')} {de(nombre, ca)}</h1>
+    <h1>{t('Violazioni di dati', 'Violazioni di dati')} {de(nombre, ca)}</h1>
     <p>{resumen}</p>
     <Mia {id} />
     {casos.map((c) => (
@@ -81,22 +81,17 @@ for (const c of casos) if (c.revision > modificada) modificada = c.revision
         {casos.length > 1 && <p>{c.resumen}</p>}
         <p>{c.respuesta}</p>
         <span class="action">
-          {t('Ver ficha y fuentes', 'Veure la fitxa i les fonts')} <Icon name="arrow" />
+          {t('Visualizza scheda e fonti', 'Visualizza scheda e fonti')} <Icon name="arrow" />
         </span>
       </a>
     ))}
     <Pregunta {nombre} {privacidad} />
     {cercanos.length > 0 && (
       <section aria-labelledby="sector">
-        <h2 id="sector">{sectorLocal(sector, ca)} {t('en el registro', 'al registre')}</h2>
+        <h2 id="sector">{sectorLocal(sector, ca)} {t('nel registro', 'nel registro')}</h2>
         <p>
-          {ca ? <>
-            En aquesta categoria hi ha {casosSector.length} bretxes documentades de {entidades.size} entitats:{' '}
-            {porRiesgo(casosSector, ca)}. Aquests són els casos d’altres entitats més propers en el temps:
-          </> : <>
-            En esta categoría hay {casosSector.length} brechas documentadas de {entidades.size} entidades:{' '}
-            {porRiesgo(casosSector)}. Estos son los casos de otras entidades más cercanos en el tiempo:
-          </>}
+          In questa categoria ci sono {casosSector.length} violazioni documentate di {entidades.size} organizzazioni:{' '}
+          {porRiesgo(casosSector)}. Questi sono i casi di altre organizzazioni più vicini nel tempo:
         </p>
         <ul>
           {cercanos.map((c) => (
@@ -106,14 +101,13 @@ for (const c of casos) if (c.revision > modificada) modificada = c.revision
           ))}
         </ul>
         <p>
-          {t('Consulta también las', 'Consulta també les')} <a href={ruta(lista, { anio }, ca)}>{sustantivo(lista, ca)} {t('con brechas de', 'amb bretxes del')} {anio}</a>{' '}
-          {t('y las', 'i les')} <a href={ruta(lista, { riesgo }, ca)}>{sustantivo(lista, ca)} {t('con brechas de riesgo', 'amb bretxes de risc')} {nivel(riesgo, ca).toLowerCase()}</a>.
+          {t('Consulta anche le', 'Consulta anche le')} <a href={ruta(lista, { anio }, ca)}>{sustantivo(lista, ca)} {t('con violazioni di', 'con violazioni di')} {anio}</a>{' '}
+          {t('e le', 'e le')} <a href={ruta(lista, { riesgo }, ca)}>{sustantivo(lista, ca)} {t('con violazioni di rischio', 'con violazioni di rischio')} {nivel(riesgo, ca).toLowerCase()}</a>.
         </p>
       </section>
     )}
     <p class="note">
-      {t('Este historial recoge los casos que hemos podido documentar. La existencia de varias brechas por sí sola no acredita una infracción.',
-        'Aquest historial recull els casos que hem pogut documentar. El fet que hi hagi diverses bretxes no acredita per si sol cap infracció.')}
+      {t('Questo storico raccoglie i casi che siamo riusciti a documentare. L\'esistenza di più violazioni di per sé non attesta un\'infrazione.', 'Questo storico raccoglie i casi che siamo riusciti a documentare. L\'esistenza di più violazioni di per sé non attesta un\'infrazione.')}
     </p>
   </article>
 </Layout>

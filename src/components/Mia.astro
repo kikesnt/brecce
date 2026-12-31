@@ -8,10 +8,7 @@ interface Props {
 ---
 
 <p class="mia">
-  <button class="boton secundario" type="button" data-mia={Astro.props.id} hidden>{t('Añadir a mis empresas', 'Afegeix a les meves empreses')}</button>
-  <a id="ver-mias" href={enlace('/mis-empresas/')} hidden>{t('Ver qué datos tuyos se pueden cruzar', 'Mira quines dades teves es poden creuar')}</a>
-  <small hidden>{t(
-    'Se guarda solo en tu dispositivo. No se envía a Internet.',
-    'Es desa només al teu dispositiu. No s’envia a internet.',
-  )}</small>
+  <button class="boton secundario" type="button" data-mia={Astro.props.id} hidden>{t('Aggiungi alle mie aziende', 'Aggiungi alle mie aziende')}</button>
+  <a id="ver-mias" href={enlace('/mis-empresas/')} hidden>{t('Vedi quali tuoi dati possono essere incrociati', 'Vedi quali tuoi dati possono essere incrociati')}</a>
+  <small hidden>Si salva solo sul tuo dispositivo. Non viene inviato a Internet.</small>
 </p>

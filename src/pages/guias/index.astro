@@ -16,24 +16,18 @@ const casos = (dato: (typeof datos)[number]) => brechas.filter((b) => b.expuesto
 ---
 
 <Layout
-  title={t('Qué hacer si se han filtrado tus datos', 'Què pots fer si s’han filtrat les teves dades')}
-  description={t(
-    'Guías cortas según el dato que se ha filtrado: DNI, IBAN, tarjeta, contraseña, teléfono o salud. Qué hacer hoy, qué vigilar y cómo preguntar a la empresa.',
-    'Guies breus segons la dada filtrada. DNI, IBAN, targeta, contrasenya, telèfon o salut. Què pots fer avui, què cal vigilar i com preguntar a l’empresa.',
-  )}
+  title={t('Cosa fare se i tuoi dati sono stati filtrati', 'Cosa fare se i tuoi dati sono stati filtrati')}
+  description="Guide brevi in base al dato esposto: codice fiscale, IBAN, carta, password, telefono o salute. Che cosa fare oggi, che cosa controllare e come chiedere all’azienda."
   items={datos.map((d) => datosConGuia[d].ruta)}
 >
   <article>
     <a class="back" href={enlace('/')}>
       <Icon name="back" />
-      {t('Portada', 'Inici')}
+      Home
     </a>
-    <h1>{t('Qué hacer si se han filtrado tus datos', 'Què pots fer si s’han filtrat les teves dades')}</h1>
+    <h1>Che cosa fare se i tuoi dati sono stati esposti</h1>
     <p>
-      {t(
-        'Depende de qué haya salido. Elige el dato y sigue los pasos por orden: los primeros son los más urgentes.',
-        'Depèn de què s’hagi filtrat. Tria la dada i segueix els passos per ordre. Els primers són els més urgents.',
-      )}
+      Dipende da che cosa è uscito. Scegli il dato e segui i passi in ordine: i primi sono i più urgenti.
     </p>
     <ul class="lista-guias">
       {datos.map((d) => (
@@ -41,47 +35,32 @@ const casos = (dato: (typeof datos)[number]) => brechas.filter((b) => b.expuesto
           <a href={enlace(datosConGuia[d].ruta)}>
             <strong>{nombreDato(d, ca)}</strong>
             <span>
-              {t('Aparece en', 'Apareix en')} {casos(d)} {casos(d) === 1 ? t('brecha','bretxa') : t('brechas','bretxes')} {t('del registro','del registre')}
+              {'Appare in'} {casos(d)} {casos(d) === 1 ? 'violazione' : 'violazioni'} {t('del registro', 'del registro')}
             </span>
             <Icon name="arrow" />
           </a>
         </li>
       ))}
     </ul>
-    <h2>{t('En cualquier caso', 'En qualsevol cas')}</h2>
+    <h2>{t('In ogni caso', 'In ogni caso')}</h2>
     <ul>
       <li>
-        <strong>{t('Comprueba el aviso.', 'Comprova l’avís.')}</strong> {t(
-          'Los estafadores también envían correos falsos sobre brechas reales. No pulses sus enlaces: entra tú en la web de la empresa o búscala en',
-          'Els estafadors també envien correus falsos sobre bretxes reals. No premis els enllaços. Entra directament al web de l’empresa o busca-la',
-        )}{' '}
-        <a href={enlace('/brechas/')}>{t('el registro','al registre')}</a>.
+        <strong>{t('Controlla l\'avviso.', 'Controlla l\'avviso.')}</strong> Anche i truffatori inviano email false su violazioni vere. Non cliccare sui loro link: vai tu sul sito dell’azienda o cercala in{' '}
+        <a href={enlace('/brechas/')}>{t('il registro', 'il registro')}</a>.
       </li>
       <li>
-        <strong>{t('Guárdalo.', 'Desa’l.')}</strong> {t(
-          'Sirve como prueba si alguien usa tus datos más adelante.',
-          'Et servirà de prova si algú fa servir les teves dades més endavant.',
-        )}
+        <strong>{t('Conservalo.', 'Conservalo.')}</strong> Serve come prova se qualcuno userà i tuoi dati in seguito.
       </li>
       <li>
-        <strong>{t('No te fíes de las prisas.', 'No et refiïs de les presses.')}</strong> {t(
-          'Los datos filtrados se siguen usando meses o años después, así que las llamadas y los mensajes falsos pueden llegar más tarde.',
-          'Les dades filtrades es continuen fent servir mesos o anys després. Les trucades i els missatges falsos poden arribar més endavant.',
-        )}
+        <strong>{t('Non fidarti delle fretta.', 'Non fidarti delle fretta.')}</strong> I dati esposti vengono usati per mesi o anni: chiamate e messaggi falsi possono arrivare molto dopo.
       </li>
       <li>
-        <strong>{t('Pide ayuda.', 'Demana ajuda.')}</strong> {t('Llama al', 'Truca al')} <a href="tel:017">017</a>, la{' '}
-        <Externo href="https://www.incibe.es/linea-de-ayuda-en-ciberseguridad">
-          {t('línea gratuita de INCIBE', 'línia gratuïta de l’INCIBE')}
-        </Externo>.
+        <strong>Chiedi aiuto.</strong> Rivolgiti alla <Externo href="https://www.commissariatodips.it">polizia postale</Externo>.
       </li>
     </ul>
     <Pregunta />
     <a class="history" href={enlace('/mis-empresas/')}>
-      {t(
-        'Mira las brechas de las empresas de las que eres cliente',
-        'Mira les bretxes de les empreses de les quals ets client',
-      )} <Icon name="arrow" />
+      Guarda le violazioni delle aziende di cui sei cliente <Icon name="arrow" />
     </a>
   </article>
 </Layout>

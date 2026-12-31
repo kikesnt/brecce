@@ -5,15 +5,14 @@ import '../styles/portada.css'
 import '../styles/etiquetas-iconos.css'
 import Ayuda from '../components/Ayuda.astro'
 import AyudaRiesgo from '../components/AyudaRiesgo.astro'
-import Buscador from '../components/Buscador.astro'
 import Contexto from '../components/Contexto.astro'
+import Buscador from '../components/Buscador.astro'
 import Explorar from '../components/Explorar.astro'
 import { filasBrechas } from '../data/filas'
 import Graves from '../components/Graves.astro'
 import Icon from '../components/Icon.astro'
 import Huella from '../components/Huella.astro'
 import NotaRegistro from '../components/NotaRegistro.astro'
-import Medios from '../components/Medios.astro'
 import { leerIndice } from '../data/almacen'
 import { masGraves } from '../data/consultas'
 import { slug } from '../data/registro'
@@ -32,8 +31,8 @@ const { brechas, empresas, instituciones } = recuento
 ---
 
 <Layout
-  title={t('Registro de brechas de seguridad en España', 'Registre de bretxes de seguretat a Espanya')}
-  description={ca ? `Consulta ${brechas} bretxes de seguretat i filtracions de dades de ${empresas} empreses i ${instituciones} institucions a Espanya. Cerca una entitat i mira què es va exposar.` : `Consulta ${brechas} brechas de seguridad y filtraciones de datos de ${empresas} empresas y ${instituciones} instituciones en España. Busca una entidad y mira qué se expuso.`}
+  title={'Registro delle violazioni di dati in Italia'}
+  description={`${brechas} violazioni di dati di ${empresas} aziende e ${instituciones} enti in Italia. Cerca un nome e scopri che cosa è stato esposto.`}
   items={ultimas.map((b) => '/brecha/' + slug(b) + '/')}
   {revision}
   transiciones
@@ -42,28 +41,25 @@ const { brechas, empresas, instituciones } = recuento
   <section class="intro">
     <Huella />
     <h1>
-      brechas.es{' '}
-      <span>{t(
-        'Registro público de brechas de seguridad y\u00a0exposición de datos personales en España',
-        'Registre públic de bretxes de seguretat i\u00a0exposició de dades personals a Espanya',
-      )}</span>
+      brecce.org{' '}
+      <span>Registro pubblico delle violazioni di dati personali in Italia</span>
     </h1>
     <a class="enlace-anual" href={enlace('/2026/')}>
       <svg viewBox="0 0 22 22" width="21" height="21" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
-        <path stroke="#ff6c92" d="M2 12C2 4 9 1 14 3" />
-        <path stroke="#ffbc68" d="M5 16C8 11 5 7 11 7S14 13 18 17M18 5Q21 8 20 12" />
-        <path stroke="#aa9fff" d="M8 19Q11 15 11 11M13 16l2 4" />
+        <path stroke="#3ddc84" d="M2 12C2 4 9 1 14 3" />
+        <path stroke="#ffffff" d="M5 16C8 11 5 7 11 7S14 13 18 17M18 5Q21 8 20 12" />
+        <path stroke="#ff5a63" d="M8 19Q11 15 11 11M13 16l2 4" />
       </svg>
-      {t('La huella de 2026', 'L’empremta del 2026')} <Icon name="arrow" />
+      {t('L\'impronta del 2026', 'L\'impronta del 2026')} <Icon name="arrow" />
     </a>
   </section>
   <Graves brechas={graves} />
-  <section aria-label={t('Últimas brechas', 'Últimes bretxes')} id="registro">
+  <section aria-label={t('Ultime violazioni', 'Ultime violazioni')} id="registro">
     <Buscador vista="brechas" {anios} {sectores} {recuento} />
     <div id="resultados" set:html={filasBrechas(ultimas, {}, 0, ca)} />
     <AyudaRiesgo />
     <a class="todas" href={enlace('/brechas/')}>
-      {t(`Ver las ${brechas} brechas`, `Mostra les ${brechas} bretxes`)} <Icon name="arrow" size={17} />
+      Vedi tutte le violazioni <Icon name="arrow" size={17} />
     </a>
     <p class="sr" aria-live="polite" id="total"></p>
     <NotaRegistro />
@@ -71,6 +67,5 @@ const { brechas, empresas, instituciones } = recuento
   <Explorar vista="brechas" {indice} />
   <Ayuda />
   <Contexto />
-  <Medios />
   <script src="../buscador-portada.ts"></script>
 </Layout>

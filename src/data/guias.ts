@@ -1,15 +1,15 @@
 /** Datos expuestos con guía propia, del más delicado al menos. La letra es la de cruce.ts. */
 export const datosConGuia = {
-  salud: { letra: 's', ruta: '/guias/salud/', nombre: 'Datos de salud', tuyo: 'tus datos de salud' },
-  dni: { letra: 'd', ruta: '/guias/dni/', nombre: 'DNI, NIE o pasaporte', tuyo: 'tu DNI' },
-  tarjeta: { letra: 't', ruta: '/guias/tarjeta/', nombre: 'Tarjeta bancaria', tuyo: 'tu tarjeta' },
-  iban: { letra: 'i', ruta: '/guias/iban/', nombre: 'IBAN', tuyo: 'tu IBAN' },
-  contrasena: { letra: 'c', ruta: '/guias/contrasena/', nombre: 'Contraseña', tuyo: 'tu contraseña' },
+  salud: { letra: 's', ruta: '/guias/salud/', nombre: 'Dati sanitari', tuyo: 'i tuoi dati sanitari' },
+  dni: { letra: 'd', ruta: '/guias/dni/', nombre: 'Codice fiscale e documenti', tuyo: 'il tuo codice fiscale' },
+  tarjeta: { letra: 't', ruta: '/guias/tarjeta/', nombre: 'Carta di credito', tuyo: 'la tua carta' },
+  iban: { letra: 'i', ruta: '/guias/iban/', nombre: 'IBAN', tuyo: 'il tuo IBAN' },
+  contrasena: { letra: 'c', ruta: '/guias/contrasena/', nombre: 'Password', tuyo: 'la tua password' },
   contacto: {
     letra: 'm',
     ruta: '/guias/telefono/',
-    nombre: 'Teléfono, correo o dirección',
-    tuyo: 'tu teléfono, tu correo o tu dirección',
+    nombre: 'Email, telefono o indirizzo',
+    tuyo: 'il tuo telefono, la tua email o il tuo indirizzo',
   },
 } as const
 

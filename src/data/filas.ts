@@ -46,13 +46,13 @@ export function gruposExplorar(
   const t = elegirIdioma(ca)
   const anios = [...new Set(filtrar({}).map((b) => b.fecha.slice(0, 4)))]
   const grupos: Record<string, [string, Filtros][]> = {
-    [t('Año', 'Any')]: anios.map((anio) => [anio, { anio }]),
-    [t('Riesgo', 'Risc')]: riesgos.map((riesgo) => [nivel(riesgo, ca), { riesgo }]),
-    Sector: sectores
+    [t('Anno', 'Anno')]: anios.map((anio) => [anio, { anio }]),
+    ['Rischio']: riesgos.map((riesgo) => [nivel(riesgo, ca), { riesgo }]),
+    Settore: sectores
       .map((s): [string, Filtros] => [sectorLocal(s, ca), { sector: claveSector(s) }])
-      .sort(([a], [b]) => a.localeCompare(b, ca ? 'ca' : 'es')),
-    [t('Datos', 'Dades')]: categoriasDato.map((c) => [ca ? c.ca : c.es, { dato: claveDeCategoria(c) }]),
-    Historial: [[t('Con más de una brecha', 'Amb més d’una bretxa'), { reiteradas: true }]],
+      .sort(([a], [b]) => a.localeCompare(b, 'it')),
+    ['Dati']: categoriasDato.map((c) => [ca ? c.ca : c.es, { dato: claveDeCategoria(c) }]),
+    Cronologia: [[t('Con più di una violazione', 'Con più di una violazione'), { reiteradas: true }]],
   }
   const enlace = ([texto, filtros]: [string, Filtros]) => {
     const total = contar(filtrar(filtros))[vista]
@@ -84,11 +84,11 @@ function leyendaHtml(empresas: (Distintivos & { revisar?: string | null | boolea
     if (pendiente && ibex && publica && factura && participada) break
   }
   const items: [string, string][] = []
-  if (pendiente) items.push(['pendiente', t('Alcance por confirmar', 'Abast per confirmar')])
+  if (pendiente) items.push(['pendiente', t('Ambito da confermare', 'Ambito da confermare')])
   if (ibex) items.push(['ibex', 'IBEX 35'])
-  if (publica) items.push(['publica', t('Sector público', 'Sector públic')])
-  if (factura) items.push(['factura', 'Factura +1.000 M€'])
-  if (participada) items.push(['participada', t('Participación pública', 'Participació pública')])
+  if (publica) items.push(['publica', t('Settore pubblico', 'Settore pubblico')])
+  if (factura) items.push(['factura', 'Fatturato oltre 1 mld €'])
+  if (participada) items.push(['participada', t('Partecipazione pubblica', 'Partecipazione pubblica')])
   if (!items.length) return ''
   return `<ul class="leyenda-lista" aria-hidden="true">${items
     .map(([clase, texto]) => `<li>${iconoUse(clase, 15)}${texto}</li>`)
@@ -105,7 +105,7 @@ function etiquetasIconosHtml(
   const partes: string[] = []
   if (porConfirmar)
     partes.push(
-      `<span class="icono pendiente" role="img" aria-label="${t('Alcance por confirmar', 'Abast per confirmar')}">${iconoUse('pendiente', 17)}</span>`,
+      `<span class="icono pendiente" role="img" aria-label="${'Ambito da confermare'}">${iconoUse('pendiente', 17)}</span>`,
     )
   if (ibex35) {
     if (ibex35 === nombre)
@@ -126,17 +126,17 @@ function etiquetasIconosHtml(
   }
   if (publica) {
     const fija = publica === 'empresa' ? 'publica-empresa' : 'publica-organismo'
-    const label = publica === 'empresa' ? 'Empresa pública' : t('Organismo público', 'Organisme públic')
+    const label = publica === 'empresa' ? 'Azienda pubblica' : t('Ente pubblico', 'Ente pubblico')
     partes.push(
       `<span class="icono ${fija}" role="img" aria-label="${label}">${iconoUse('publica', 17)}</span>`,
     )
   }
   if (gran_empresa)
     partes.push(
-      `<span class="icono factura" role="img" aria-label="Factura +1.000 M€">${iconoUse('factura', 17)}</span>`,
+      `<span class="icono factura" role="img" aria-label="Fatturato oltre 1 mld €">${iconoUse('factura', 17)}</span>`,
     )
   if (participacion_publica) {
-    const d = esc(t('Participación pública: ', 'Participació pública: ') + participacion_publica)
+    const d = esc(t('Partecipazione pubblica: ', 'Partecipazione pubblica: ') + participacion_publica)
     partes.push(
       `<span class="icono" role="img" aria-label="${d}" data-d="${d}">${iconoUse('participada', 17)}</span>`,
     )

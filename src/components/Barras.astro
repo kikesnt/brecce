@@ -7,7 +7,7 @@ import { idioma } from '../data/idioma'
 const { ca } = idioma(Astro.url)
 interface Props {
   datos: [string, number][]
-  total: number
+  total?: number
   maximo?: number
   clase?: (nombre: string, i: number) => string | false
   banderas?: boolean
@@ -30,8 +30,8 @@ const minimo = Number((maximo * 0.012).toFixed(2))
         {etiquetaAepd(nombre, ca)}
       </span>
       <progress aria-hidden="true" max={maximo} value={valor > 0 ? Math.max(valor, minimo) : 0}></progress>
-      <b>{numero(valor)}</b>
-      <small>{porcentaje(valor, total)}</small>
+      <b>{valor.toLocaleString('it-IT', { useGrouping: 'always' })}</b>
+      {total && <small>{porcentaje(valor, total)}</small>}
     </li>
   ))}
 </ul>

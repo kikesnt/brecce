@@ -20,18 +20,18 @@ export const GET: APIRoute = ({ site, url }) => {
   const rssUrl = origin + enlace('/rss.xml')
   const xmlItems = items.map((b) => {
     // pubDate es el día en que se añadió: el texto aclara de cuándo es el aviso y si falta confirmar el alcance.
-    const contexto = `${avisoDel(b.fecha, ca)}${fecha(b.fecha, false, ca)}.${b.revisar ? t(' Alcance por confirmar.', ' Abast pendent de confirmar.') : ''}`
+    const contexto = `${avisoDel(b.fecha, ca)}${fecha(b.fecha, false, ca)}.${b.revisar ? t('Ambito da confermare.', 'Ambito da confermare.') : ''}`
     const link = origin + enlace(`/brecha/${b.slug}/`)
     const riesgo = nivel(b.riesgo, ca).toLowerCase()
     const titulo = escapar(b.titulo)
-    const descripcion = escapar(`${b.nombre} · ${t('riesgo', 'risc')} ${riesgo}. ${b.resumen}`)
+    const descripcion = escapar(`${b.nombre} · rischio ${riesgo}. ${b.resumen}`)
     return `    <item>
       <title>${titulo}</title>
       <link>${link}</link>
       <guid isPermaLink="true">${link}</guid>
       <pubDate>${rfc822(b.publicada)}</pubDate>
       <category>${escapar(sectorLocal(b.sector, ca))}</category>
-      <category>${t('Riesgo', 'Risc')} ${riesgo}</category>
+      <category>Rischio ${riesgo}</category>
       <description>${descripcion}. ${contexto}</description>
     </item>`
   })
@@ -39,10 +39,10 @@ export const GET: APIRoute = ({ site, url }) => {
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n` +
     `  <channel>\n` +
-    `    <title>brechas.es · ${t('Registro de brechas de seguridad', 'Registre de bretxes de seguretat')}</title>\n` +
+    `    <title>Brecce · ${t('Registro delle violazioni di sicurezza', 'Registro delle violazioni di sicurezza')}</title>\n` +
     `    <link>${home}</link>\n` +
-    `    <description>${t('Brechas de seguridad y exposición de datos personales en España, según se añaden al registro.', 'Bretxes de seguretat i exposició de dades personals a Espanya a mesura que s’afegeixen al registre.')}</description>\n` +
-    `    <language>${t('es-ES', 'ca-ES')}</language>\n` +
+    `    <description>${t('Violazioni di sicurezza ed esposizione di dati personali in Italia, secondo quanto viene aggiunto al registro.', 'Violazioni di sicurezza ed esposizione di dati personali in Italia, secondo quanto viene aggiunto al registro.')}</description>\n` +
+    `    <language>${'it-IT'}</language>\n` +
     `    <atom:link href="${rssUrl}" rel="self" type="application/rss+xml" />\n` +
     (actualizado ? `    <lastBuildDate>${rfc822(actualizado)}</lastBuildDate>\n` : '') +
     xmlItems.join('\n') +

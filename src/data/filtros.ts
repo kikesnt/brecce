@@ -1,7 +1,7 @@
 import { categoriaPorClave, claveDeCategoria } from './categorias.ts'
 import { ordenDe, type Orden } from './columnas.ts'
-import { claveSector, elegirIdioma, localizar, nivel, sectorLocal, esCa } from './idioma.ts'
-import { articleData, fecha, riesgos, type Distintivos, type Resumen, type Riesgo } from './registro.ts'
+import { claveSector, localizar, nivel, sectorLocal, esCa } from './idioma.ts'
+import { fecha, riesgos, type Distintivos, type Resumen, type Riesgo } from './registro.ts'
 import { de, elegir, limites, porRiesgo } from './textos.ts'
 
 /** Cada combinación de filtros tiene una única URL: /brechas/2026/riesgo-alto/sector-salud/reiteradas/?q=dni */
@@ -109,11 +109,11 @@ export function describir(
       .filter(Boolean)
       .join(' ')
   return [
-    riesgo && 'de riesgo ' + riesgo.toLowerCase(),
-    anio && (riesgo ? 'en ' : 'de ') + anio,
-    nombre && 'del sector ' + nombre,
+    riesgo && 'di rischio ' + nivel(riesgo, ca).toLowerCase(),
+    anio && 'del ' + anio,
+    nombre && 'del settore ' + sectorLocal(nombre, ca),
     categoria && 'con ' + categoria.conEs,
-    reiteradas && (vista === 'brechas' ? 'en entidades con varios casos' : 'en más de una ocasión'),
+    reiteradas && (vista === 'brechas' ? 'in organizzazioni con più casi' : 'in più di un’occasione'),
   ]
     .filter(Boolean)
     .join(' ')
@@ -133,14 +133,10 @@ export function contar(brechas: (Pick<Distintivos, 'publica'> & { empresa: strin
   return { brechas: brechas.length, empresas: empresas.size, instituciones: instituciones.size }
 }
 
-const enumerar = /* @__PURE__ */ new Intl.ListFormat('es')
-
-const enumerarCa = /* @__PURE__ */ new Intl.ListFormat('ca')
-const singular = { brechas: 'brecha', empresas: 'empresa', instituciones: 'institución' }
-const singularCa = { brechas: 'bretxa', empresas: 'empresa', instituciones: 'institució' }
-const pluralCa = { brechas: 'bretxes', empresas: 'empreses', instituciones: 'institucions' }
-export const sustantivo = (vista: Vista, ca: boolean, una = false) =>
-  una ? (ca ? singularCa : singular)[vista] : ca ? pluralCa[vista] : vista
+const enumerar = /* @__PURE__ */ new Intl.ListFormat('it')
+const singular = { brechas: 'violazione', empresas: 'azienda', instituciones: 'ente' }
+const plural = { brechas: 'violazioni', empresas: 'aziende', instituciones: 'enti' }
+export const sustantivo = (vista: Vista, _ca: boolean, una = false) => (una ? singular : plural)[vista]
 export const cuantas = (n: number, vista: Vista, ca: boolean) => n + ' ' + sustantivo(vista, ca, n === 1)
 
 /** Párrafo que resume una lista: riesgo, caso más reciente y entidades con más casos. */
@@ -160,26 +156,17 @@ export function resumirLista(
     if (entidad) entidad.total++
     else casos.set(b.empresa, { nombre: b.nombre, total: 1 })
   }
-  const reciente = ca
-    ? `${de(ultima.nombre, ca)}, amb avís ${articleData(ultima.fecha, 'de')}${fecha(ultima.fecha, false, ca)}`
-    : `${de(ultima.nombre)}, del ${fecha(ultima.fecha)}`
-  if (ca && brechas.length === 1)
-    return `Aquesta llista recull 1 bretxa de risc ${nivel(ultima.riesgo, ca).toLowerCase()}: la ${reciente}.`
+  const reciente = `${de(ultima.nombre)}, del ${fecha(ultima.fecha)}`
   if (brechas.length === 1)
-    return `Esta lista recoge 1 brecha de riesgo ${ultima.riesgo.toLowerCase()}: la ${reciente}.`
+    return `Questo elenco contiene 1 violazione di rischio ${nivel(ultima.riesgo, ca).toLowerCase()}: quella ${reciente}.`
   const mayores = [...casos.values()]
     .filter(({ total }) => total > 1)
     .sort((a, b) => b.total - a.total)
     .slice(0, 3)
     .map(({ nombre, total }) => `${nombre} (${total})`)
-  if (ca)
-    return (
-      `Aquesta llista recull ${brechas.length} bretxes: ${porRiesgo(brechas, ca)}. La més recent és la ${reciente}.` +
-      (mayores.length > 1 ? ` Les entitats amb més casos són ${enumerarCa.format(mayores)}.` : '')
-    )
   return (
-    `Esta lista recoge ${brechas.length} brechas: ${porRiesgo(brechas)}. La más reciente es la ${reciente}.` +
-    (mayores.length > 1 ? ` Las entidades con más casos son ${enumerar.format(mayores)}.` : '')
+    `Questo elenco contiene ${brechas.length} violazioni: ${porRiesgo(brechas)}. La più recente è quella ${reciente}.` +
+    (mayores.length > 1 ? ` Le organizzazioni con più casi sono ${enumerar.format(mayores)}.` : '')
   )
 }
 
@@ -194,53 +181,27 @@ export function textosListado(
   recuento: Recuento,
   ca = false,
 ) {
-  const t = elegirIdioma(ca)
   const detalle = describir(filtros, vista, sectores, ca)
-  const titulo =
-    (vista === 'brechas'
-      ? detalle
-        ? t('Brechas de seguridad', 'Bretxes de seguretat')
-        : t('Todas las brechas de seguridad', 'Totes les bretxes de seguretat')
-      : (vista === 'empresas' ? t('Empresas', 'Empreses') : t('Instituciones', 'Institucions')) +
-        t(' con brechas de seguridad', ' amb bretxes de seguretat')) +
-    (detalle && ' ' + detalle) +
-    (filtros.q ? ` ${t('con', 'amb')} «${filtros.q}»` : '')
+  const base =
+    vista === 'brechas'
+      ? detalle ? 'Violazioni di dati' : 'Tutte le violazioni di dati'
+      : (vista === 'empresas' ? 'Aziende' : 'Enti') + ' con violazioni di dati'
+  const titulo = base + (detalle && ' ' + detalle) + (filtros.q ? ` con «${filtros.q}»` : '')
   const entidades = (['empresas', 'instituciones'] as const)
     .filter((tipo) => recuento[tipo])
     .map((tipo) => cuantas(recuento[tipo], tipo, ca))
-    .join(t(' y ', ' i '))
+    .join(' e ')
   const total =
     vista === 'brechas'
-      ? cuantas(recuento.brechas, vista, ca) + (entidades && t(' en ', ' a ') + entidades)
+      ? cuantas(recuento.brechas, vista, ca) + (entidades && ' in ' + entidades)
       : cuantas(recuento[vista], vista, ca)
-  const inicio = `${titulo}: ${total}${t(' en España', ' a Espanya')}`
+  const inicio = `${titulo}: ${total} in Italia`
   const descripcion = elegir(
     limites.descripcion,
-    `${inicio}, ${t('con', 'amb')} ${vista === 'brechas' ? t('los datos afectados, la fecha y las fuentes de cada caso', 'les dades afectades, la data i les fonts de cada cas') : t('el número de casos y la fecha del último aviso de cada una', 'el nombre de casos i la data del darrer avís de cadascuna')}.`,
-    `${inicio}, ${t('con', 'amb')} ${vista === 'brechas' ? t('los datos afectados y las fuentes', 'les dades afectades i les fonts') : t('el número de casos y el último aviso', 'el nombre de casos i el darrer avís')}.`,
+    `${inicio}, con ${vista === 'brechas' ? 'dati interessati, data e fonti di ogni caso' : 'numero di casi e data dell’ultimo'}.`,
+    `${inicio}.`,
   )
-  const enEspana = titulo + t(' en España', ' a Espanya')
-  const pagina =
-    filtros.q || (filtros.anio && filtros.riesgo) || enEspana.length > limites.titulo ? titulo : enEspana
-  if (vista === 'brechas' && !detalle && !filtros.q) {
-    const anio = new Date().getFullYear()
-    return {
-      titulo,
-      pagina: t(
-        `Últimas brechas de seguridad en España (${anio})`,
-        `Últimes bretxes de seguretat a Espanya (${anio})`,
-      ),
-      total,
-      descripcion,
-    }
-  }
-  if ((filtros.sector || filtros.dato) && pagina.length > limites.titulo) {
-    return {
-      titulo,
-      pagina: pagina.replace(t(' de seguridad', ' de seguretat'), ''),
-      total,
-      descripcion,
-    }
-  }
+  const enItalia = titulo + ' in Italia'
+  const pagina = filtros.q || (filtros.anio && filtros.riesgo) || enItalia.length > limites.titulo ? titulo : enItalia
   return { titulo, pagina, total, descripcion }
 }

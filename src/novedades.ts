@@ -34,7 +34,7 @@ export async function mostrar(anterior: number, portada: boolean) {
       if (!nuevas.has(ficha(fila)) || fila.querySelector('.nueva')) continue
       const marca = document.createElement('span')
       marca.className = 'nueva'
-      marca.textContent = ca ? 'Nova' : 'Nueva'
+      marca.textContent = 'Nuova'
       fila.querySelector('.nombre')!.append(' ', marca)
     }
   }

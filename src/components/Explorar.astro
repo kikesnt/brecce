@@ -17,7 +17,7 @@ const { indice, vista, resumen } = Astro.props
 ---
 
 <section class="explorar" aria-labelledby="explorar">
-  <h2 id="explorar">{t('Explora el registro', 'Explora el registre')}</h2>
+  <h2 id="explorar">{t('Esplora il registro', 'Esplora il registro')}</h2>
   {resumen !== undefined && <p id="resumen-lista">{resumen}</p>}
   <dl id="facetas" set:html={facetas(indice, vista, ca)} />
 </section>

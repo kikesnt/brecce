@@ -20,20 +20,18 @@ import Pregunta from '../../components/Pregunta.astro'
 import { cercanas } from '../../data/cercanas'
 import { claveSector, esInstitucion, ruta } from '../../data/filtros'
 import { datosConGuia, nombreDato } from '../../data/guias'
-import { frasePlazo } from '../../data/plazos'
 import { avisoDel, fecha } from '../../data/registro'
 import { de, descripcionBrecha, tituloBrecha } from '../../data/textos'
-import { esProveedorAjeno } from '../../data/proveedor-ajeno'
 import { idioma, esCa, sectorLocal, nivel } from '../../data/idioma'
 
 const { ca, t, enlace } = idioma(Astro.url)
 const pasos = {
-  salud: t('Confirma cualquier petición de informes con tu centro de salud.', 'Confirma qualsevol petició d’informes amb el teu centre de salut.'),
-  dni: t('Guarda el aviso y revisa si recibes contratos que no has solicitado.', 'Desa l’avís i revisa si reps contractes que no has sol·licitat.'),
-  tarjeta: t('Llama al número oficial de tu banco para revisar los cargos y valorar el bloqueo.', 'Truca al número oficial del banc per revisar els càrrecs i valorar el bloqueig.'),
-  iban: t('Activa alertas de movimientos y comunica los recibos desconocidos al banco.', 'Activa alertes de moviments i comunica els rebuts desconeguts al banc.'),
-  contrasena: t('Cámbiala también donde la hayas reutilizado y activa el segundo factor.', 'Canvia-la també on l’hagis reutilitzat i activa el segon factor.'),
-  contacto: t('Si te piden un pago, abre la web oficial por tu cuenta y comprueba la solicitud.', 'Si et demanen un pagament, obre el web oficial pel teu compte i comprova la sol·licitud.'),
+  salud: t('Conferma qualsiasi richiesta di informazioni con il tuo centro di salute.', 'Conferma qualsiasi richiesta di informazioni con il tuo centro di salute.'),
+  dni: t('Salva l\'avviso e controlla se ricevi contratti che non hai richiesto.', 'Salva l\'avviso e controlla se ricevi contratti che non hai richiesto.'),
+  tarjeta: t('Chiama il numero ufficiale della tua banca per controllare gli addebiti e valutare il blocco.', 'Chiama il numero ufficiale della tua banca per controllare gli addebiti e valutare il blocco.'),
+  iban: t('Attiva avvisi sui movimenti e comunica i ricevuti sconosciuti alla banca.', 'Attiva avvisi sui movimenti e comunica i ricevuti sconosciuti alla banca.'),
+  contrasena: t('Cambia anche dove l\'hai riutilizzata e attiva il secondo fattore.', 'Cambia anche dove l\'hai riutilizzata e attiva il secondo fattore.'),
+  contacto: t('Se ti chiedono un pagamento, apri il sito ufficiale per conto tuo e verifica la richiesta.', 'Se ti chiedono un pagamento, apri il sito ufficiale per conto tuo e verifica la richiesta.'),
 }
 export const prerender = true
 
@@ -59,14 +57,8 @@ export function getStaticPaths({ routePattern }: { routePattern: string }) {
 }
 
 const { brecha: b, total: count, delSector } = Astro.props
-const { brechas, origenes } = registro(ca)
 const { nombre } = b
 const url = '/empresa/' + b.empresa + '/'
-const plazo = frasePlazo(b, ca)
-const origen = origenes.find((o) => o.id === b.origen)
-const hermanas = b.origen ? brechas.filter((o) => o.origen === b.origen && o.slug !== b.slug) : []
-// Algunos proveedores tienen su propia ficha: en ella sobra decir que el problema estuvo en un proveedor.
-const ajeno = esProveedorAjeno(origen, b.empresa, nombre)
 const ultimoDia = b.cronologia.at(-1)?.dia
 ---
 
@@ -80,7 +72,7 @@ const ultimoDia = b.cronologia.at(-1)?.dia
   <article>
     <a class="back" href={enlace('/brechas/')}>
       <Icon name="back" />
-      {t('Todas las brechas', 'Totes les bretxes')}
+      {t('Tutte le violazioni', 'Tutte le violazioni')}
     </a>
     <div class="meta">
       <a href={enlace(url)}>
@@ -93,72 +85,31 @@ const ultimoDia = b.cronologia.at(-1)?.dia
           {avisoDel(b.fecha, ca)}<time datetime={b.fecha}>{fecha(b.fecha, false, ca)}</time>
         </span>
         <div class="rating">
-          <span class="sr">{t('Riesgo', 'Risc')}</span> <Riesgo nivel={b.riesgo} soloIcono />
-          <button type="button" class="ayuda" popovertarget="ayuda-riesgo" aria-label={t('Qué significa el riesgo', 'Què significa el risc')}>?</button>
+          <span class="sr">Rischio</span> <Riesgo nivel={b.riesgo} soloIcono />
+          <button type="button" class="ayuda" popovertarget="ayuda-riesgo" aria-label={t('Cosa significa il rischio', 'Cosa significa il rischio')}>?</button>
         </div>
       </div>
     </div>
     <h1>{b.titulo}</h1>
     {ultimoDia && (
       <p class="ultima-novedad">
-        <strong>{t('Última novedad', 'Darrera novetat')}, <time datetime={ultimoDia}>{fecha(ultimoDia, false, ca)}</time>:</strong>{' '}
+        <strong>{t('Ultima novità', 'Ultima novità')}, <time datetime={ultimoDia}>{fecha(ultimoDia, false, ca)}</time>:</strong>{' '}
         {b.cronologia.filter((h) => h.dia === ultimoDia).map((h) => h.texto).join(' ')}{' '}
-        <a href="#cronologia">{t('Ver qué ha ido pasando', 'Què ha anat passant')}</a>
+        <a href="#cronologia">{t('Guarda cosa è successo', 'Guarda cosa è successo')}</a>
       </p>
     )}
-    <h2>{t('Qué pasó', 'Què va passar')}</h2>
+    <h2>{t('Cosa è successo', 'Cosa è successo')}</h2>
     <Parrafos texto={b.hechos} destacados={b.destacados} />
-    {plazo && (
-      <p>
-        {plazo} <a href={enlace('/plazos/')}>{t('Cuánto tardan otras entidades', 'Quant triguen altres entitats')}</a>.
-      </p>
-    )}
-    {hermanas.length > 0 ? (
-      <p>
-        {t('El mismo ataque afectó también a', 'El mateix atac també va afectar')}{' '}
-        {hermanas.map((h, i) => (
-          <>
-            {i > 0 && (i === hermanas.length - 1 ? t(' y a ', ' i ') : t(', a ', ', '))}
-            <a href={enlace(`/brecha/${h.slug}/`)}>{h.nombre}</a>
-          </>
-        ))}
-        . <a href={enlace('/proveedores/')}>{t('Ver otros ataques a proveedores', 'Altres atacs a proveïdors')}</a>.
-      </p>
-    ) : (
-      ajeno && origen && (
-        <p>
-          {t(
-            'Según lo publicado, el problema estuvo en un proveedor:',
-            'Segons el que s’ha publicat, el problema va ser en un proveïdor:',
-          )} {origen.nombre}.{' '}
-          <a href={enlace('/proveedores/')}>{t('Ver otros ataques a proveedores', 'Altres atacs a proveïdors')}</a>.
-        </p>
-      )
-    )}
     {ultimoDia && <Cronologia hitos={b.cronologia} />}
-    <h2>{t('Qué datos pudieron quedar expuestos', 'Quines dades van poder quedar exposades')}</h2>
+    <h2>{t('Quali dati potrebbero essere stati esposti', 'Quali dati potrebbero essere stati esposti')}</h2>
     <Expuestos original={b.datosOriginales} texto={b.datos} expuestos={b.expuestos} destacados={b.destacados} />
-    <h2>{t('Qué hizo', 'Què va fer')} {b.publica === 'organismo' ? t('la entidad', 'l’entitat') : t('la empresa', 'l’empresa')}</h2>
+    <h2>{t('Cosa ha fatto', 'Cosa ha fatto')} {b.publica === 'organismo' ? t('l\'ente', 'l\'ente') : t('l\'azienda', 'l\'azienda')}</h2>
     <Parrafos texto={b.respuesta} destacados={b.destacados} />
-    {b.sancion && (
-      <p>
-        <a href={enlace('/sanciones/')}>
-          {b.sancion.tipo === 'multa' ? t(
-            'Compara la multa con las demás del registro',
-            'Compara la multa amb les altres del registre',
-          ) : t('Ver otras resoluciones del registro', 'Altres resolucions del registre')}
-        </a>
-        .
-      </p>
-    )}
-    <h2>{t('Qué hacer si te afecta', 'Què fer si t’afecta')}</h2>
+    <h2>{t('Cosa fare se ti riguarda', 'Cosa fare se ti riguarda')}</h2>
     <Parrafos texto={b.consejo} destacados={b.destacados} />
     {b.expuestos.length > 0 && (
       <>
-        <p>{t(
-          'Sigue los pasos según el dato que se haya filtrado:',
-          'Segueix els passos segons la dada que s’hagi filtrat:',
-        )}</p>
+        <p>Segui i passi in base al dato esposto:</p>
         <ul class="guias-ficha">
           {b.expuestos.map((d) => (
             <li>
@@ -169,8 +120,9 @@ const ultimoDia = b.cronologia.at(-1)?.dia
       </>
     )}
     <p>
-      {t('Si necesitas ayuda, puedes llamar al', 'Si necessites ajuda, pots trucar al')} <a href="tel:017">017</a>, la{' '}
-      <Externo href="https://www.incibe.es/linea-de-ayuda-en-ciberseguridad">{t('línea gratuita de INCIBE', 'línia gratuïta de l’INCIBE')}</Externo>.
+      Per segnalare richieste sospette o un uso illecito dei tuoi dati puoi rivolgerti alla{' '}
+      <Externo href="https://www.commissariatodips.it">polizia postale</Externo> o al{' '}
+      <Externo href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</Externo>.
     </p>
     <Pregunta {nombre} privacidad={b.privacidad} aviso={b.revisar ? undefined : b.aviso} />
     {b.certificaciones.map((c) => <Certificado certificado={c} />)}
@@ -182,19 +134,19 @@ const ultimoDia = b.cronologia.at(-1)?.dia
     </ul>
     <Mia id={b.empresa} />
     <a class="history" href={enlace(url)}>
-      Historial {de(nombre, ca)} · {count} {count === 1 ? t('brecha', 'bretxa') : t('brechas', 'bretxes')} <Icon name="arrow" />
+      Cronologia {de(nombre, ca)} · {count} {count === 1 ? 'violazione' : 'violazioni'} <Icon name="arrow" />
     </a>
     {delSector.length > 0 && (
       <>
-        <h2>{t('Otras brechas del sector', 'Altres bretxes del sector')} {sectorLocal(b.sector, ca)}</h2>
+        <h2>{t('Altre violazioni del settore', 'Altre violazioni del settore')} {sectorLocal(b.sector, ca)}</h2>
         <MismoSector brechas={delSector} />
       </>
     )}
-    <p class="note">{t('Última revisión de la ficha:', 'Darrera revisió de la fitxa:')} <time datetime={b.revision}>{fecha(b.revision, false, ca)}</time>.</p>
+    <p class="note">{t('Ultima revisione della scheda:', 'Ultima revisione della scheda:')} <time datetime={b.revision}>{fecha(b.revision, false, ca)}</time>.</p>
     <p class="note">
-      {t('Ver', 'Consulta')} <a href={ruta('brechas', { anio: b.fecha.slice(0, 4) }, ca)}>{t('brechas de', 'bretxes del')} {b.fecha.slice(0, 4)}</a>,{' '}
-      <a href={ruta('brechas', { riesgo: b.riesgo }, ca)}>{t('brechas de riesgo', 'bretxes de risc')} {nivel(b.riesgo, ca).toLowerCase()}</a> o{' '}
-      <a href={ruta('brechas', { sector: claveSector(b.sector) }, ca)}>{t('brechas del sector', 'bretxes del sector')} {sectorLocal(b.sector, ca)}</a>.
+      Vedi <a href={ruta('brechas', { anio: b.fecha.slice(0, 4) }, ca)}>{'violazioni del'} {b.fecha.slice(0, 4)}</a>,{' '}
+      <a href={ruta('brechas', { riesgo: b.riesgo }, ca)}>{t('violazioni di rischio', 'violazioni di rischio')} {nivel(b.riesgo, ca).toLowerCase()}</a> o{' '}
+      <a href={ruta('brechas', { sector: claveSector(b.sector) }, ca)}>{t('violazioni del settore', 'violazioni del settore')} {sectorLocal(b.sector, ca)}</a>.
     </p>
   </article>
   <AyudaRiesgo />

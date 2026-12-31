@@ -1,5 +1,3 @@
-import { enCa } from './idioma'
-
 /**
  * Service worker. Solo guarda la página sin conexión, con su CSS y sus fuentes: el registro se pide siempre
  * a la red, para no enseñar fichas antiguas ni dejar en el dispositivo un rastro de las visitadas.
@@ -7,7 +5,6 @@ import { enCa } from './idioma'
  */
 export const codigoSw = (version: string) => `const cache = 'sin-conexion-${version}'
 const pagina = '/sin-conexion/'
-const catala = '${enCa('/sin-conexion/')}'
 
 addEventListener('install', (e) => {
   skipWaiting()
@@ -15,13 +12,11 @@ addEventListener('install', (e) => {
     (async () => {
       const guardada = await caches.open(cache)
       const archivos = new Set()
-      await Promise.all([pagina, catala].map(async (ruta) => {
-        const respuesta = await fetch(ruta, { cache: 'reload' })
-        if (!respuesta.ok) throw new Error('Sin página sin conexión')
-        const html = await respuesta.clone().text()
-        for (const archivo of html.match(/\\/_astro\\/[^"]+\\.(?:css|woff2)/g) || []) archivos.add(archivo)
-        await guardada.put(ruta, respuesta)
-      }))
+      const respuesta = await fetch(pagina, { cache: 'reload' })
+      if (!respuesta.ok) throw new Error('Sin página sin conexión')
+      const html = await respuesta.clone().text()
+      for (const archivo of html.match(/\\/_astro\\/[^"]+\\.(?:css|woff2)/g) || []) archivos.add(archivo)
+      await guardada.put(pagina, respuesta)
       await guardada.addAll([...archivos])
     })(),
   )
@@ -62,7 +57,7 @@ const navegar = async (e) => {
       }),
     ])
   } catch (error) {
-    return guardado(/^\\/ca(?:\\/|$)/.test(new URL(e.request.url).pathname) ? catala : pagina, error)
+    return guardado(pagina, error)
   } finally {
     clearTimeout(espera)
   }

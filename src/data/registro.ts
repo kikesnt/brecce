@@ -85,7 +85,7 @@ export const slug = (b: Pick<Resumen, 'empresa' | 'fecha'>) => b.empresa + '-' +
 export const original = (id: string) => '/logos/' + id + '.png'
 export const miniatura = (id: string) => '/logos/' + id + '.avif'
 // Crear un formateador cuesta más que usarlo, y cada lista escribe cientos de fechas.
-const formato = (month: 'short' | 'long', locale = 'es-ES') =>
+const formato = (month: 'short' | 'long', locale = 'it-IT') =>
   new Intl.DateTimeFormat(locale, { timeZone: 'UTC', day: 'numeric', month, year: 'numeric' })
 // PURE los deja fuera del JavaScript del buscador, que no escribe fechas.
 const largo = /* @__PURE__ */ formato('long')
@@ -122,4 +122,4 @@ export function articleData(iso: string, prep: 'de' | 'a' | '' = '') {
   return prep === 'de' ? 'del ' : prep === 'a' ? 'al ' : 'el '
 }
 export const avisoDel = (iso: string, ca: boolean) =>
-  ca ? 'Avís ' + articleData(iso, 'de') : 'Aviso del '
+  ca ? 'Avís ' + articleData(iso, 'de') : 'Segnalata il '

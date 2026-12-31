@@ -126,7 +126,7 @@ export function sentenciasFicha(ficha) {
     sqlTexto(ficha.consejo),
     sqlTexto(ficha.revision),
     sqlTexto(ficha.revisar),
-    sqlTexto(ficha.expuestos.join(', ')),
+    sqlTexto(ficha.expuestos.join(',')),
     'NULL', 'NULL', 'NULL', 'NULL', '0',
     'NULL', 'NULL',
   ]

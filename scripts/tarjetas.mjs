@@ -8,9 +8,7 @@ import { laminaAnual } from './lamina-anual.mjs'
 import { mosaico } from './mosaico.mjs'
 import { pintarFicha } from './tarjeta-ficha.mjs'
 import { columnas, rutaMosaico } from '../src/data/mosaico.ts'
-import { guiasCa } from '../src/data/guias-ca.ts'
 import { elegirIdioma, enCa, nivel as riesgoLocal, sectorLocal } from '../src/data/idioma.ts'
-import { traducirRegistro } from './traducciones.mjs'
 import {
   articleData,
   avisoDel,
@@ -76,7 +74,23 @@ export async function tarjetas({ dir, registro }) {
   const leerLogo = (id) => {
     let promesa = bytesLogo.get(id)
     if (!promesa) {
-      promesa = readFile('public' + original(id))
+      promesa = readFile('public' + original(id)).catch(async (error) => {
+        if (error.code !== 'ENOENT') throw error
+        // Sin logo, un monograma: las fichas automáticas no traen ninguno.
+        const lienzo = createCanvas(128, 128)
+        const c = lienzo.getContext('2d')
+        c.fillStyle = '#19191b'
+        c.fillRect(0, 0, 128, 128)
+        c.fillStyle = '#fcfbf8'
+        c.font = '56px RegistroSans'
+        c.textAlign = 'center'
+        const nombre = empresas.find((e) => e.id === id).nombre
+        c.fillText(nombre.split(/\s+/).slice(0, 2).map((p) => p[0].toUpperCase()).join(''), 64, 83)
+        const png = await lienzo.encode('png')
+        await writeFile('public' + original(id), png)
+        await writeFile(new URL(original(id).slice(1), dir), png)
+        return png
+      })
       bytesLogo.set(id, promesa)
     }
     return promesa
@@ -193,7 +207,7 @@ export async function tarjetas({ dir, registro }) {
       ctx.fillStyle = '#fcfbf8'
       ctx.fillRect(0, 0, 1200, 630)
       ctx.drawImage(huella, 68, 54, 51, 54)
-      texto('brechas.es', 132, 98, '50px RegistroSerif')
+      texto('brecce.org', 132, 98, '50px RegistroSerif')
       ctx.textAlign = 'right'
       texto(categoria.toUpperCase(), 1130, 92, '24px RegistroSans', rojo)
       ctx.textAlign = 'left'
@@ -230,14 +244,14 @@ export async function tarjetas({ dir, registro }) {
     const t = elegirIdioma(ca)
     const contar = (casos) =>
       casos.length === 1
-        ? t('1 brecha documentada', '1 bretxa documentada')
-        : casos.length + t(' brechas documentadas', ' bretxes documentades')
+        ? t('1 violazione documentata', '')
+        : casos.length + t(' violazioni documentate', '')
     const resumen = (path, titulo, total) => ({
       path,
-      categoria: t('Registro público', 'Registre públic'),
+      categoria: t('Registro pubblico', ''),
       titulo,
       pie: total,
-      detalle: t('España', 'Espanya'),
+      detalle: 'Italia',
     })
 
     // Las listas de empresas e instituciones de un filtro. Las vacías no tienen tarjeta.
@@ -247,15 +261,15 @@ export async function tarjetas({ dir, registro }) {
         casos.map((b) => ({ empresa: b.empresa, publica: publicas.get(b.empresa) })),
       )
       return [
-        ['empresas', t('Empresas', 'Empreses'), '1 empresa'],
-        ['instituciones', t('Instituciones', 'Institucions'), t('1 institución', '1 institució')],
+        ['empresas', t('Aziende', ''), '1 azienda'],
+        ['instituciones', t('Enti', ''), t('1 ente', '')],
       ]
         .filter(([vista]) => recuento[vista])
         .map(([vista, nombre, una]) =>
           resumen(
             ruta(vista, filtros),
-            nombre + t(' con brechas ', ' amb bretxes ') + detalle,
-            recuento[vista] === 1 ? una : recuento[vista] + ' ' + t(vista, nombre.toLowerCase()),
+            nombre + t(' con violazioni ', '') + detalle,
+            recuento[vista] === 1 ? una : recuento[vista] + ' ' + nombre.toLowerCase(),
           ),
         )
     }
@@ -268,7 +282,7 @@ export async function tarjetas({ dir, registro }) {
         : []),
       ...brechas.map((b) => ({
         path: '/brecha/' + slug(b) + '/',
-        categoria: t('Riesgo estimado', 'Risc estimat'),
+        categoria: t('Rischio stimato', ''),
         titulo: b.titulo,
         pie: avisoDel(b.fecha, ca) + fecha(b.fecha, false, ca),
         detalle: riesgoLocal(b.riesgo, ca).toLowerCase(),
@@ -280,36 +294,36 @@ export async function tarjetas({ dir, registro }) {
         return {
           path: '/empresa/' + e.id + '/',
           categoria: t(
-            'Historial de empresa',
-            e.publica === 'organismo' ? 'Historial de la institució' : 'Historial de l’empresa',
+            'Cronologia',
+            '',
           ),
           titulo: contar(casos),
           pie:
-            t('Último aviso del ', 'Darrer avís ' + articleData(casos[0].fecha, 'de')) +
+            'Ultima segnalazione: ' +
             fecha(casos[0].fecha, false, ca),
           detalle: sectorLocal(e.sector, ca),
           empresa: e.id,
         }
       }),
-      ...listas({}, t('de seguridad', 'de seguretat'), brechas),
+      ...listas({}, t('di dati', ''), brechas),
       resumen(
         '/brechas/',
-        t('Todas las brechas de seguridad', 'Totes les bretxes de seguretat'),
+        t('Tutte le violazioni di dati', ''),
         contar(brechas),
       ),
       ...[...Map.groupBy(brechas, (b) => b.fecha.slice(0, 4))].flatMap(([anio, casos]) => [
         resumen(
           ruta('brechas', { anio }),
-          t('Brechas de seguridad de ', 'Bretxes de seguretat del ') + anio,
+          t('Violazioni di dati del ', '') + anio,
           contar(casos),
         ),
-        ...listas({ anio }, t('de ', 'del ') + anio, casos),
+        ...listas({ anio }, 'del ' + anio, casos),
       ]),
       ...riesgos.flatMap((riesgo) => {
         const casos = brechas.filter((b) => b.riesgo === riesgo)
-        const nivel = t('de riesgo ', 'de risc ') + riesgoLocal(riesgo, ca).toLowerCase()
+        const nivel = t('di rischio ', '') + riesgoLocal(riesgo, ca).toLowerCase()
         return [
-          resumen(ruta('brechas', { riesgo }), t('Brechas ', 'Bretxes ') + nivel, contar(casos)),
+          resumen(ruta('brechas', { riesgo }), t('Violazioni ', '') + nivel, contar(casos)),
           ...listas({ riesgo }, nivel, casos),
         ]
       }),
@@ -318,21 +332,21 @@ export async function tarjetas({ dir, registro }) {
         return [
           resumen(
             ruta('brechas', { sector }),
-            t('Brechas del sector ', 'Bretxes del sector ') + sectorLocal(nombre, ca),
+            t('Violazioni del settore ', '') + sectorLocal(nombre, ca),
             contar(casos),
           ),
-          ...listas({ sector }, 'del sector ' + sectorLocal(nombre, ca), casos),
+          ...listas({ sector }, 'del settore ' + sectorLocal(nombre, ca), casos),
         ]
       }),
       ...categoriasDato.flatMap((categoria) => {
         const casos = brechas.filter((b) => expone(letrasPorSlug.get(slug(b)), categoria))
         if (!casos.length) return []
         const dato = claveDeCategoria(categoria)
-        const detalle = t('con ' + categoria.conEs, 'amb ' + categoria.conCa)
+        const detalle = 'con ' + categoria.conEs
         return [
           resumen(
             ruta('brechas', { dato }),
-            t('Brechas de seguridad ', 'Bretxes de seguretat ') + detalle,
+            t('Violazioni ', '') + detalle,
             contar(casos),
           ),
           ...listas({ dato }, detalle, casos),
@@ -341,83 +355,51 @@ export async function tarjetas({ dir, registro }) {
       ...[brechas.filter((b) => historial.get(b.empresa).length > 1)].flatMap((casos) => [
         resumen(
           ruta('brechas', { reiteradas: true }),
-          t('Entidades con varias brechas', 'Entitats amb diverses bretxes'),
+          t('Organizzazioni con più violazioni', ''),
           contar(casos),
         ),
-        ...listas({ reiteradas: true }, t('en más de una ocasión', 'en més d’una ocasió'), casos),
+        ...listas({ reiteradas: true }, t('in più di un’occasione', ''), casos),
       ]),
-      resumen(
-        '/estadisticas/',
-        t('Estadísticas de brechas de datos en España', 'Estadístiques de bretxes de dades a Espanya'),
-        t('Informes de la AEPD', 'Informes de l’AEPD'),
-      ),
-      resumen(
-        '/cve/',
-        t('Fallos de seguridad publicados cada mes', 'Errors de seguretat publicats cada mes'),
-        t('Por tecnología', 'Per tecnologia'),
-      ),
+      resumen('/pro/', 'Per aziende e professionisti', 'Vigilanza, API e report'),
+      resumen('/plazos/', 'Quanto ci mettono ad avvisare', 'Dall’incidente all’avviso'),
+      resumen('/sanciones/', 'Multe per violazioni di dati', 'Le decisioni del Garante'),
+      resumen('/proveedores/', 'Fornitori attaccati', 'Un guasto, molte organizzazioni'),
       resumen(
         '/avisar/',
-        t('Avisar de una brecha de seguridad', 'Avisar d’una bretxa de seguretat'),
-        t('Formulario cifrado', 'Formulari xifrat'),
+        t('Segnala una violazione', ''),
+        t('segnala@brecce.org', ''),
       ),
       resumen(
         '/criterios/',
-        t('Cómo verificamos las brechas de seguridad', 'Com verifiquem les bretxes de seguretat'),
-        t('Criterios y privacidad', 'Criteris i privacitat'),
+        t('Come verifichiamo le violazioni', ''),
+        t('Criteri e privacy', ''),
       ),
       resumen(
         '/aviso-legal/',
-        t('Aviso legal', 'Avís legal'),
-        t('Titular y condiciones', 'Titular i condicions'),
+        t('Avviso legale', ''),
+        t('Titolare e condizioni', ''),
       ),
       resumen(
         '/manifiesto/',
-        t(
-          'Manifiesto ciudadano por la protección de datos',
-          'Manifest ciutadà per la protecció de dades',
-        ),
-        t('Ocho peticiones ciudadanas', 'Vuit peticions ciutadanes'),
+        'Manifesto',
+        t('Perché esiste Brecce', ''),
       ),
       resumen(
         '/guias/',
-        t('Qué hacer si se han filtrado tus datos', 'Què pots fer si s’han filtrat les teves dades'),
-        t('Guías paso a paso', 'Guies pas a pas'),
+        t('Che cosa fare se i tuoi dati sono stati esposti', ''),
+        t('Guide passo per passo', ''),
       ),
       ...datos.map((dato) =>
         resumen(
           datosConGuia[dato].ruta,
-          (ca ? guiasCa : guias)[dato].titulo,
-          t('Guía paso a paso', 'Guia pas a pas'),
+          guias[dato].titulo,
+          t('Guida passo per passo', ''),
         ),
       ),
       resumen(
         '/mis-empresas/',
-        t('Qué datos tuyos se pueden cruzar', 'Quines dades teves es poden creuar'),
-        t('La lista no sale de tu navegador', 'La llista no surt del navegador'),
-      ),
-      resumen(
-        '/conectar/',
-        t('Pregunta al registro desde tu IA', 'Pregunta al registre des de la teva IA'),
-        t('Claude, ChatGPT y otros asistentes', 'Claude, ChatGPT i altres assistents'),
-      ),
-      resumen(
-        '/plazos/',
-        t('Cuánto tardan las empresas en avisar', 'Quant triguen les empreses a avisar'),
-        t('Del incidente al aviso, en días', 'De l’incident a l’avís, en dies'),
-      ),
-      resumen(
-        '/proveedores/',
-        t(
-          'Proveedores atacados: un fallo, muchas empresas',
-          'Proveïdors atacats, un sol error i moltes empreses',
-        ),
-        origenes.length + t(' orígenes identificados', ' orígens identificats'),
-      ),
-      resumen(
-        '/sanciones/',
-        t('Multas y sanciones por brechas de datos', 'Multes i sancions per bretxes de dades'),
-        sanciones.filter((s) => s.tipo === 'multa').length + t(' multas', ' multes'),
+        t('Quali tuoi dati si possono incrociare', ''),
+        t('La lista resta nel tuo browser', ''),
       ),
     ]
 
@@ -426,7 +408,6 @@ export async function tarjetas({ dir, registro }) {
 
   const tareas = [
     ...componer(registro.brechas, false),
-    ...componer(traducirRegistro(registro).brechas, true),
   ]
 
   // Genera las tarjetas OG con un pool acotado de lienzos en paralelo (o copia desde caché incremental).
@@ -439,7 +420,7 @@ export async function tarjetas({ dir, registro }) {
   )
 
   // El informe tiene una portada horizontal y una lámina vertical descargable.
-  for (const ca of [false, true]) {
+  for (const ca of [false]) {
     const base = ca ? 'ca/2026' : '2026'
     await writeFile(new URL('og/' + base + '.png', dir), await laminaAnual(registro.brechas, ca, false))
     await writeFile(new URL(base + '/resumen.png', dir), await laminaAnual(registro.brechas, ca, true))

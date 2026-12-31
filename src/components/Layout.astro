@@ -6,10 +6,10 @@ import Icon from './Icon.astro'
 import Huella from './Huella.astro'
 import Transiciones from './Transiciones.astro'
 import { autor } from '../data/autor'
-import { idioma, enCa, sinIdioma } from '../data/idioma'
+import { idioma } from '../data/idioma'
 import { hermanos } from '../data/hermanos'
 import { iconosLista, icons, type SvgIconName } from '../data/iconos'
-import { articleData, fecha } from '../data/registro'
+import { fecha } from '../data/registro'
 import { codigoTema } from '../data/tema'
 import { conMarca } from '../data/textos'
 import serif from '../fonts/RegistroSerif.woff2?url'
@@ -44,54 +44,35 @@ const { anuario } = Astro.props
 const origin = Astro.site!.origin
 const error = Astro.response.status === 404 || /^\/404\/?$/.test(Astro.url.pathname)
 const { ca, lang, t, enlace } = idioma(error ? { pathname: Astro.originPathname } : Astro.url)
-const original = error ? '/' : sinIdioma(Astro.url.pathname)
+const original = error ? '/' : Astro.url.pathname
 const path = original.endsWith('/') ? original : original + '/'
 const home = path === '/'
 const absolute = (ruta: string) => origin + enlace(ruta)
 const canonical = absolute(path)
-const alternates = { es: origin + path, ca: origin + enCa(path), 'x-default': origin + path }
-// Se mantienen las búsquedas y el orden al cambiar de idioma, fuera de las URL canónicas.
-const query = new URLSearchParams()
-if (/^\/(brechas|empresas|instituciones)\//.test(path)) {
-  for (const key of ['q', 'orden']) {
-    const value = Astro.url.searchParams.get(key)
-    if (value) query.set(key, value)
-  }
-}
-const cambio = (ca ? path : enCa(path)) + (query.size ? '?' + query : '')
-const image = origin + (home && !ca ? '/registro.png' : '/og' + enlace(imagePath ?? path).slice(0, -1) + '.png')
-const lema = t(
-  'Registro público de brechas de seguridad y exposición de datos personales en España',
-  'Registre públic de bretxes de seguretat i exposició de dades personals a Espanya',
-)
-const imageAlt = home ? 'brechas.es · ' + lema : article ? article.company + ' · ' + article.headline : title
-const telegram = 'https://t.me/brechas_es'
+const image = origin + (home ? '/registro.png' : '/og' + (imagePath ?? path).slice(0, -1) + '.png')
+const lema = 'Registro pubblico delle violazioni di dati personali in Italia'
+const imageAlt = home ? 'brecce.org · ' + lema : article ? article.company + ' · ' + article.headline : title
 const publisher = {
   '@type': 'Organization',
   '@id': origin + '/#organizacion',
-  name: 'brechas.es',
+  name: 'Brecce',
   url: absolute('/'),
   logo: { '@type': 'ImageObject', url: origin + '/icon-512.png', width: 512, height: 512 },
   description: lema,
+  email: 'ciao@brecce.org',
   publishingPrinciples: absolute('/criterios/'),
-  sameAs: [autor.github + '/brechas.es', telegram],
-  founder: {
-    '@type': 'Person',
-    name: autor.nombre,
-    alternateName: 'midudev',
-    sameAs: [autor.linkedin, autor.github],
-  },
+  founder: { '@type': 'Person', name: autor.nombre, sameAs: [autor.github] },
 }
 const organization = article?.company ?? company
 const guia = path.startsWith('/guias/') && path !== '/guias/'
 const esArticulo = !!article || guia
 const parent = guia
-  ? { name: t('Guías', 'Guies'), item: absolute('/guias/') }
+  ? { name: 'Guide', item: absolute('/guias/') }
   : article || company || path.startsWith('/empresas/') || path.startsWith('/instituciones/')
       ? institucion || path.startsWith('/instituciones/')
-        ? { name: t('Instituciones', 'Institucions'), item: absolute('/instituciones/') }
-        : { name: t('Empresas', 'Empreses'), item: absolute('/empresas/') }
-      : { name: t('Brechas', 'Bretxes'), item: absolute('/brechas/') }
+        ? { name: 'Enti', item: absolute('/instituciones/') }
+        : { name: 'Aziende', item: absolute('/empresas/') }
+      : { name: 'Violazioni', item: absolute('/brechas/') }
 const nested =
   guia ||
   article ||
@@ -102,10 +83,10 @@ const nested =
 const site = {
   '@type': 'WebSite',
   '@id': absolute('/#website'),
-  name: 'brechas.es',
-  alternateName: t('Registro de brechas de seguridad en España', 'Registre de bretxes de seguretat a Espanya'),
+  name: 'Brecce',
+  alternateName: 'Registro delle violazioni di dati in Italia',
   url: absolute('/'),
-  inLanguage: lang + '-ES',
+  inLanguage: 'it-IT',
   publisher: { '@id': publisher['@id'] },
 }
 const page = {
@@ -113,7 +94,7 @@ const page = {
   name: title,
   description,
   url: canonical,
-  inLanguage: lang + '-ES',
+  inLanguage: 'it-IT',
   isPartOf: { '@id': site['@id'] },
   publisher: { '@id': publisher['@id'] },
   ...(modified && { dateModified: modified }),
@@ -132,7 +113,7 @@ const page = {
     '@id': canonical + '#article',
     headline: article?.headline ?? title,
     author: { '@id': publisher['@id'] },
-    articleSection: guia ? t('Guías', 'Guies') : t('Brechas de seguridad', 'Bretxes de seguretat'),
+    articleSection: guia ? 'Guide' : 'Violazioni di sicurezza',
     isAccessibleForFree: true,
     ...(sources?.length && { citation: sources }),
     mainEntityOfPage: canonical,
@@ -146,31 +127,6 @@ const page = {
         '@type': 'ListItem',
         position: i + 1,
         url: absolute(url),
-      })),
-    },
-  }),
-  ...(dataset && {
-    mainEntity: {
-      '@type': 'Dataset',
-      '@id': canonical + '#dataset',
-      url: canonical,
-      name: title,
-      description,
-      inLanguage: 'es-ES',
-      isAccessibleForFree: true,
-      license: dataset.licencia,
-      creator: {
-        '@type': 'Organization',
-        name: 'Agencia Española de Protección de Datos',
-        url: 'https://www.aepd.es/',
-      },
-      spatialCoverage: t('España', 'Espanya'),
-      temporalCoverage: dataset.periodo,
-      isBasedOn: dataset.fuentes,
-      distribution: dataset.archivos.map(([encodingFormat, url]) => ({
-        '@type': 'DataDownload',
-        encodingFormat,
-        contentUrl: origin + url,
       })),
     },
   }),
@@ -212,42 +168,40 @@ const schema = noindex
 // Todas las secciones salen en el pie. Las que llevan icono, también en el menú lateral.
 const secciones: [string, [string, string, SvgIconName?][]][] = [
   [
-    t('Registro', 'Registre'),
+    'Registro',
     [
-      [t('Brechas', 'Bretxes'), '/brechas/', 'candado'],
-      [t('Empresas', 'Empreses'), '/empresas/', 'edificio'],
-      [t('Instituciones', 'Institucions'), '/instituciones/', 'institucion'],
-      [t('Proveedores', 'Proveïdors'), '/proveedores/'],
-      [t('Sanciones', 'Sancions'), '/sanciones/'],
-      [t('Plazos', 'Terminis'), '/plazos/'],
-      [t('Estadísticas', 'Estadístiques'), '/estadisticas/', 'cifras'],
-      [t('Informe de 2026', 'Informe del 2026'), '/2026/', 'calendar'],
-      [t('Fallos de seguridad', 'Errors de seguretat'), '/cve/', 'fallo'],
+      ['Violazioni', '/brechas/', 'candado'],
+      ['Aziende', '/empresas/', 'edificio'],
+      ['Enti pubblici', '/instituciones/', 'institucion'],
+      ['L’impronta del 2026', '/2026/', 'calendar'],
+      ['Tempi di avviso', '/plazos/'],
+      ['Multe e sanzioni', '/sanciones/'],
+      ['Fornitori attaccati', '/proveedores/'],
     ],
   ],
   [
-    t('Para ti', 'Per a tu'),
+    'Per te',
     [
-      [t('Guías', 'Guies'), '/guias/', 'salvavidas'],
-      [t('Mis empresas', 'Les meves empreses'), '/mis-empresas/', 'marcador'],
-      [t('Conectar tu IA', 'Connecta la teva IA'), '/conectar/', 'asistente'],
-      ['Canal de Telegram', telegram, 'telegram'],
-      ['Canal RSS', '/rss.xml', 'rss'],
+      ['Guide', '/guias/', 'salvavidas'],
+      ['Le mie aziende', '/mis-empresas/', 'marcador'],
+      ['Per aziende', '/pro/', 'edificio'],
+      ['Feed RSS', '/rss.xml', 'rss'],
     ],
   ],
   [
-    t('Proyecto', 'Projecte'),
+    'Progetto',
     [
-      [t('Manifiesto', 'Manifest'), '/manifiesto/', 'megafono'],
-      [t('Criterios y privacidad', 'Criteris i privacitat'), '/criterios/', 'escudo'],
-      [t('Aviso legal', 'Avís legal'), '/aviso-legal/'],
+      ['Chi siamo', '/criterios/#responsabile', 'megafono'],
+      ['Manifesto', '/manifiesto/', 'megafono'],
+      ['Criteri e privacy', '/criterios/', 'escudo'],
+      ['Avviso legale', '/aviso-legal/'],
     ],
   ],
   [
-    t('Colabora', 'Col·labora'),
+    'Collabora',
     [
-      [t('Avisar de una brecha', 'Avisa d’una bretxa'), '/avisar/', 'sobre'],
-      [t('Código fuente', 'Codi font'), 'https://github.com/midudev/brechas.es', 'codigo'],
+      ['Segnala una violazione', '/avisar/', 'sobre'],
+      ['Codice sorgente', 'https://github.com/kikesnt/brecce', 'codigo'],
     ],
   ],
 ]
@@ -281,17 +235,12 @@ const actual = (href: string) =>
     ) : (
       <>
         <link rel="canonical" href={canonical} />
-        {Object.entries(alternates).map(([hreflang, href]) => <link rel="alternate" {hreflang} {href} />)}
         <meta name="robots" content="max-image-preview:large" />
-        <link rel="alternate" type="application/rss+xml" title={t('Últimas brechas · brechas.es', 'Últimes bretxes · brechas.es')} href={absolute('/rss.xml')} />
-        {dataset?.archivos.map(([type, url]) => (
-          <link rel="alternate" type={type} href={origin + url} />
-        ))}
+        <link rel="alternate" type="application/rss+xml" title="Ultime violazioni · Brecce" href={absolute('/rss.xml')} />
         {esArticulo && modified && <meta property="article:modified_time" content={modified} />}
         <meta property="og:url" content={canonical} />
         <meta property="og:site_name" content={site.name} />
-        <meta property="og:locale" content={lang + '_ES'} />
-        <meta property="og:locale:alternate" content={t('ca_ES', 'es_ES')} />
+        <meta property="og:locale" content={'it_IT'} />
         <meta property="og:type" content={esArticulo ? 'article' : 'website'} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
@@ -327,24 +276,15 @@ const actual = (href: string) =>
       </svg>
     )}
     <a class="skip" href="#contenido">
-      {t('Saltar al contenido', 'Ves al contingut')}
+      {t('Salta al contenuto', 'Salta al contenuto')}
     </a>
     <header class:list={['frame', anuario ? 'cabecera-anual' : 'lateral']}>
       <a href={enlace('/')} class="brand">
         <Huella id="huella-g" width={30} height={32} />
-        brechas.es
-      </a>
-      <a id="idioma" href={cambio} hreflang={t('ca', 'es')} lang={t('ca', 'es')}
-        aria-label={t('Canvia al català', 'Cambiar al castellano')}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <circle cx="12" cy="12" r="9.5" />
-          <ellipse cx="12" cy="12" rx="4" ry="9.5" />
-          <path d="M2.5 12h19" />
-        </svg>
-        {t('Català', 'Castellano')}
+        brecce.org
       </a>
       <slot name="acciones" />
-      <button class="abrir-menu" hidden={anuario} type="button" popovertarget="menu" aria-label={t('Abrir el menú', 'Obre el menú')}>
+      <button class="abrir-menu" hidden={anuario} type="button" popovertarget="menu" aria-label={t('Apri il menu', 'Apri il menu')}>
         <Icon name="menu" size={22} />
       </button>
       {/* En escritorio está siempre a la vista. En pantallas menores es un popover, sin JavaScript. */}
@@ -354,7 +294,7 @@ const actual = (href: string) =>
           type="button"
           popovertarget="menu"
           popovertargetaction="hide"
-          aria-label={t('Cerrar el menú', 'Tanca el menú')}
+          aria-label={t('Chiudi il menu', 'Chiudi il menu')}
         >
           <Icon name="cerrar" size={22} />
         </button>
@@ -379,17 +319,17 @@ const actual = (href: string) =>
         </nav>
         {/* Lo muestra src/pwa.ts cuando el navegador permite instalar la web. */}
         <button id="instalar" type="button" hidden>
-          <Icon name="instalar" size={20} /> {t('Instalar la app', 'Instal·la l’aplicació')}
+          <Icon name="instalar" size={20} /> {t('Installa l\'app', 'Installa l\'app')}
         </button>
         <p id="instalar-ayuda" role="status" hidden>
-          {ca ? <>Toca <strong>Comparteix</strong> al navegador i tria <strong>Afegeix a la pantalla d’inici</strong>.</> :
-            <>Pulsa <strong>Compartir</strong> en tu navegador y elige <strong>Añadir a pantalla de inicio</strong>.</>}
+          Premi <strong>Condividi</strong> nel browser e scegli <strong>Aggiungi alla schermata Home</strong>.
         </p>
-        <button id="tema" type="button" role="switch" aria-checked="false" aria-label={t('Modo oscuro', 'Mode fosc')}>
-          <Icon name="sol" size={16} />
-          <Icon name="luna" size={16} />
-        </button>
-        {revision && <p class="al-dia">{t('Actualizado el ', 'Actualitzat ' + articleData(revision))}{fecha(revision, true, ca)}</p>}
+        <div id="tema" role="group" aria-label="Tema">
+          <button type="button" data-modo="claro" aria-pressed="false" aria-label="Giorno" title="Giorno"><Icon name="sol" size={16} /></button>
+          <button type="button" data-modo="oscuro" aria-pressed="false" aria-label="Notte" title="Notte"><Icon name="luna" size={16} /></button>
+          <button type="button" data-modo="auto" aria-pressed="false">Auto</button>
+        </div>
+        {revision && <p class="al-dia">Aggiornato il {fecha(revision, true, ca)}</p>}
       </div>
     </header>
     <main class="frame" id="contenido">
@@ -425,11 +365,11 @@ const actual = (href: string) =>
             >
               <use href="#huella-g" />
             </svg>
-            brechas.es
+            brecce.org
           </a>
           <p>{lema}</p>
         </div>
-        <nav aria-label={t('Pie de página', 'Peu de pàgina')}>
+        <nav aria-label={t('Piè di pagina', 'Piè di pagina')}>
           {secciones.map(([titulo, enlaces]) => (
             <div>
               <h2>{titulo}</h2>
@@ -452,7 +392,7 @@ const actual = (href: string) =>
           ))}
         </nav>
         <div class="hermanos">
-          <h2 id="hermanos">{t('En otros países', 'En altres països')}</h2>
+          <h2 id="hermanos">{t('In altri paesi', 'In altri paesi')}</h2>
           <ul aria-labelledby="hermanos">
             {hermanos.map(([pais, nombre, url]) => (
               <li>
@@ -465,13 +405,8 @@ const actual = (href: string) =>
           </ul>
         </div>
         <p class="credito">
-          {ca ? <>
-            Creat per <a href={enlace('/criterios/#responsable')}>midudev</a>, sense patrocinadors. Aquest web no fa servir
-            galetes, tret de <a href={enlace('/criterios/#cookies')}>la de seguretat del formulari d’avisos</a>.
-          </> : <>
-            Creado por <a href="/criterios/#responsable">midudev</a>, sin patrocinadores. Esta web no usa
-            cookies, salvo <a href="/criterios/#cookies">la de seguridad del formulario de avisos</a>.
-          </>}
+          Progetto indipendente, senza sponsor e senza cookie di tracciamento. Non è un registro
+          ufficiale. Ispirato a <Externo href="https://brechas.es" class="source">brechas.es</Externo> di midudev (licenza MIT).
         </p>
       </div>
     </footer>
@@ -484,12 +419,6 @@ const actual = (href: string) =>
     )}
     <script>
       import '../pwa'
-
-      // Los fragmentos nunca llegan al servidor. Se conservan también al cambiar de idioma.
-      const idioma = document.querySelector<HTMLAnchorElement>('#idioma')!
-      const ancla = () => { idioma.hash = location.hash }
-      ancla()
-      addEventListener('hashchange', ancla)
 
       // Si no se cierra, tapa la página al girar una tableta o al volver atrás
       const cerrar = () => document.getElementById('menu')!.hidePopover()

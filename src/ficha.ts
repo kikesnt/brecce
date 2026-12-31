@@ -41,13 +41,7 @@ if (marcar) {
   const pintar = () => {
     const mia = leerMias().includes(id)
     marcar.setAttribute('aria-pressed', String(mia))
-    marcar.textContent = ca
-      ? mia
-        ? 'A les meves empreses'
-        : 'Afegeix a les meves empreses'
-      : mia
-        ? 'En mis empresas'
-        : 'Añadir a mis empresas'
+    marcar.textContent = mia ? 'Nelle mie aziende' : 'Aggiungi alle mie aziende'
     enlace.hidden = !mia
   }
   marcar.addEventListener('click', () => {

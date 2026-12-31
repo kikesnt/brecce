@@ -39,14 +39,14 @@ test('simulado: publica 2, deja 1 en revisión y descarta la reivindicación del
 
   const financiera = b.find((x) => x.empresa === 'financieravertientedelperu')
   assert.equal(financiera.riesgo, 'Alto')
-  assert.equal(financiera.expuestos, 'dni, contacto')
+  assert.equal(financiera.expuestos, 'dni,contacto')
   assert.equal(financiera.revisar, null)
   assert.equal(financiera.revision, '2026-12-31')
   assert.doesNotMatch(financiera.datos, /^Sin confirmar/)
 
   const clinica = b.find((x) => x.empresa === 'clinicasanrafaeldearequipa')
   assert.equal(clinica.riesgo, 'Muy alto')
-  assert.equal(clinica.expuestos, 'salud, dni')
+  assert.equal(clinica.expuestos, 'salud,dni')
   assert.equal(clinica.revisar, '2027-01-07')
   assert.match(clinica.datos, /^Sin confirmar\./)
 
@@ -76,7 +76,7 @@ test('simulado Italia: publica en italiano con claves internas del esquema intac
   db.exec(readFileSync(resumen.migracion.ruta, 'utf8'))
   const banca = db.prepare("SELECT * FROM brechas WHERE empresa = 'bancaauroradeltirreno'").get()
   assert.equal(banca.riesgo, 'Alto')
-  assert.equal(banca.expuestos, 'dni, iban, contacto')
+  assert.equal(banca.expuestos, 'dni,iban,contacto')
   assert.match(banca.titulo, /^Accesso non autorizzato/)
   assert.equal(banca.revisar, null)
   const clinica = db.prepare("SELECT * FROM brechas WHERE empresa = 'clinicasantacrocediverona'").get()

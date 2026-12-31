@@ -20,7 +20,7 @@ export async function renderParcial(vista: Vista, filtros: Filtros, url: URL, si
     ? `<title>${esc(conMarca(pagina))}</title><meta name="description" content="${esc(descripcion)}"><meta name="robots" content="noindex">`
     : `<title>${esc(conMarca(pagina))}</title><meta name="description" content="${esc(descripcion)}"><link rel="canonical" href="${esc(canonical)}"><meta name="robots" content="max-image-preview:large">`
 
-  const vistas = `<nav id="vistas" aria-label="${t('Vista del registro', 'Vista del registre')}">${pestanas(vista, filtros, recuento, ca)}</nav>`
+  const vistas = `<nav id="vistas" aria-label="${t('Vista del registro', 'Vista del registro')}">${pestanas(vista, filtros, recuento, ca)}</nav>`
 
   const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">${head}</head><body><h1 id="titulo">${esc(titulo)}</h1>${vistas}<div id="resultados">${resultados}</div><p class="sr" aria-live="polite" id="total">${esc(total)}</p></body></html>`
 

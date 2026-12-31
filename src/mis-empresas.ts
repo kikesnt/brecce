@@ -99,7 +99,7 @@ const listarEmpresas = (con: Empresa[]) => {
     ? crear(
         'details',
         {},
-        crear('summary', {}, t(`${con.length} empresas`, `${con.length} empreses`)),
+        crear('summary', {}, `${con.length} aziende`),
         nombres,
       )
     : crear('p', {}, nombres)
@@ -113,11 +113,11 @@ function pintarCruce(lista: Empresa[]) {
   // Sin datos conocidos, un cero parecería una buena noticia.
   $('cuantos').textContent = cruce.length ? String(cruce.length) : '?'
   $('de-donde').textContent = !cruce.length
-    ? t('No se sabe qué datos se expusieron', 'No se sap quines dades es van exposar')
-    : (cruce.length === 1 ? t('dato tuyo ', 'dada teva ') : t('datos tuyos ', 'dades teves ')) +
+    ? t('Non si sa quali dati siano stati esposti', 'Non si sa quali dati siano stati esposti')
+    : (cruce.length === 1 ? ' tuo dato' : ' tuoi dati') +
       (lista.length === 1
-        ? 'en 1 empresa'
-        : t(`al juntar ${lista.length} empresas`, `en combinar les dades de ${lista.length} empreses`))
+        ? ' in 1 azienda'
+        : ` mettendo insieme ${lista.length} aziende`)
   $('circulando').replaceChildren(
     ...cruce.map(({ letra, nombre, icono, delicado, ruta, con }) => {
       const nuevo = pintados && !pintados.has(letra)
@@ -127,7 +127,7 @@ function pintarCruce(lista: Empresa[]) {
         dibujar(icono),
         crear('h3', {}, nombre),
         listarEmpresas(con),
-        ...(ruta ? [enlace(ruta, t('Qué hacer', 'Què pots fer'))] : []),
+        ...(ruta ? [enlace(ruta, t('Cosa fare', 'Cosa fare'))] : []),
       )
     }),
   )
@@ -135,7 +135,7 @@ function pintarCruce(lista: Empresa[]) {
   pintados = new Set(cruce.map(({ letra }) => letra))
   const sinDetalle = lista.filter((e) => e.casos.some((c) => !c.letras))
   $('sin-detalle').replaceChildren(
-    t('Faltan detalles de alguna brecha de ', 'Falten detalls d’alguna bretxa de '),
+    'Mancano dettagli su qualche violazione di ',
     ...nombrar(sinDetalle),
     '.',
   )
@@ -153,7 +153,7 @@ function pintar() {
       const { id, nombre } = empresa
       const quitar = crear('button', { type: 'button' }, pintarLogo(empresa), nombre)
       quitar.dataset.quitar = id
-      quitar.ariaLabel = t('Quitar ', 'Treu ') + nombre
+      quitar.ariaLabel = 'Rimuovi ' + nombre
       return crear('li', {}, quitar)
     }),
   )
@@ -180,7 +180,7 @@ function pintar() {
             crear(
               'span',
               { className: 'risk level' + caso.riesgo },
-              t('Riesgo ', 'Risc ') + nivel(riesgos[caso.riesgo], ca).toLowerCase(),
+              'Rischio ' + nivel(riesgos[caso.riesgo], ca).toLowerCase(),
             ),
           ),
         ),
@@ -219,40 +219,28 @@ function buscar() {
   let lista = encontradas.slice(0, maximo)
   if (texto && !encontradas.length) {
     const ya = mias().find(coincide(texto))
-    if (ya) aviso = t(`${ya.nombre} ya está en tu lista.`, `${ya.nombre} ja és a la teva llista.`)
+    if (ya) aviso = `${ya.nombre} è già nella tua lista.`
     else {
       lista = parecidos(texto, catalogo)
       aviso = lista.length
-        ? t(
-            `No tenemos ninguna brecha de «${texto}». ¿Es una de estas?`,
-            `No tenim cap bretxa de «${texto}». És una d’aquestes?`,
-          )
-        : t(
-            `No tenemos ninguna brecha de «${texto}». Puede que no conste o que nos falte.`,
-            `No tenim cap bretxa de «${texto}». Pot ser que no consti o que ens falti.`,
-          )
+        ? `Non abbiamo violazioni di «${texto}». È una di queste?`
+        : `Non abbiamo violazioni di «${texto}». Può darsi che non ce ne siano o che ci manchi.`
     }
   } else if (encontradas.length > maximo)
-    aviso = t(
-      `Mostramos ${maximo} de ${encontradas.length}. Escribe más para acotar.`,
-      `Mostrem ${maximo} de ${encontradas.length}. Escriu més per acotar la cerca.`,
-    )
+    aviso = `Ne mostriamo ${maximo} di ${encontradas.length}. Scrivi ancora per restringere.`
   resultados.replaceChildren(
     ...lista.map((empresa) => {
       const { id, nombre } = empresa
       const boton = crear('button', { type: 'button' }, pintarLogo(empresa), nombre)
       boton.dataset.anadir = id
-      boton.ariaLabel = t('Añadir ', 'Afegeix ') + nombre
+      boton.ariaLabel = 'Aggiungi ' + nombre
       return crear('li', {}, boton)
     }),
   )
   estado.textContent = aviso
 }
 
-const sinGuardar = t(
-  'Tu navegador no permite guardar la lista. Revisa si estás en modo privado.',
-  'El navegador no permet desar la llista. Comprova si estàs en mode privat.',
-)
+const sinGuardar = 'Il browser non permette di salvare la lista. Controlla se sei in modalità privata.'
 
 function anadir(id: string) {
   const ids = leerMias()
@@ -262,12 +250,9 @@ function anadir(id: string) {
   resultados.replaceChildren()
   pintar()
   const nuevos = cruzar(mias()).length - antes
-  const suma = nuevos > 0 ? ` +${nuevos} ${nuevos === 1 ? t('dato', 'dada') : t('datos', 'dades')}.` : ''
+  const suma = nuevos > 0 ? ` +${nuevos} ${nuevos === 1 ? 'dato' : 'dati'}.` : ''
   estado.textContent = guardado
-    ? t(
-        `${empresas.get(id)!.nombre} está en tu lista.${suma}`,
-        `${empresas.get(id)!.nombre} és a la teva llista.${suma}`,
-      )
+    ? `${empresas.get(id)!.nombre} è nella tua lista.${suma}`
     : sinGuardar
   campo.focus()
 }
@@ -275,10 +260,7 @@ function anadir(id: string) {
 function quitar(id: string) {
   guardarMias(leerMias().filter((i) => i !== id))
   pintar()
-  estado.textContent = t(
-    `Hemos quitado ${empresas.get(id)!.nombre}.`,
-    `Hem tret ${empresas.get(id)!.nombre}.`,
-  )
+  estado.textContent = `Abbiamo rimosso ${empresas.get(id)!.nombre}.`
   // El botón pulsado ya no existe: el foco pasa al título de la lista o al buscador.
   if ($('lista').hidden) campo.focus()
   else $('tuyas').focus()
@@ -296,11 +278,11 @@ $('anadir').addEventListener('submit', (evento) => {
 })
 campo.addEventListener('input', buscar)
 $('vaciar').addEventListener('click', () => {
-  if (!confirm(t('¿Borrar la lista de este navegador?', 'Vols esborrar la llista d’aquest navegador?')))
+  if (!confirm(t('Eliminare la lista di questo browser?', 'Eliminare la lista di questo browser?')))
     return
   guardarMias([])
   pintar()
-  estado.textContent = t('Hemos borrado la lista.', 'Hem esborrat la llista.')
+  estado.textContent = t('Abbiamo eliminato la lista.', 'Abbiamo eliminato la lista.')
   campo.focus()
 })
 
@@ -327,8 +309,5 @@ async function cargar() {
 
 $('mias').hidden = false
 cargar().catch(() => {
-  estado.textContent = t(
-    'No hemos podido cargar el registro. Recarga la página para intentarlo otra vez.',
-    'No hem pogut carregar el registre. Torna a carregar la pàgina per provar-ho de nou.',
-  )
+  estado.textContent = 'Non siamo riusciti a caricare il registro. Ricarica la pagina per riprovare.'
 })

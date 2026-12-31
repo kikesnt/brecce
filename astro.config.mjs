@@ -1,8 +1,7 @@
 import { createHash } from 'node:crypto'
-import { globSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { estilos } from './scripts/estilos.mjs'
-import { traducirRegistro } from './scripts/traducciones.mjs'
 import { leerRegistro } from './scripts/registro.mjs'
 import { defineConfig, passthroughImageService } from 'astro/config'
 import cloudflare from '@astrojs/cloudflare'
@@ -13,7 +12,6 @@ import { detallar } from './src/data/detalle.ts'
 import { cabecera, indexar } from './src/data/indice-busqueda.ts'
 import { leerDatos } from './src/data/guias.ts'
 import { rutaMosaico } from './src/data/mosaico.ts'
-import { enCa } from './src/data/idioma.ts'
 import { riesgos } from './src/data/registro.ts'
 
 const hash = (codigo) => 'sha256-' + createHash('sha256').update(codigo).digest('base64')
@@ -156,7 +154,7 @@ function registroEstaticoPlugin() {
         }
         const original = registroDelBuild()
         cache = `const es = ${JSON.stringify(preparar(original))};
-          const cat = ${JSON.stringify(preparar(traducirRegistro(original)))};
+          const cat = es;
           export const { brechas, empresas } = es;
           export const registro = (ca) => ca ? cat : es;`
       }
@@ -229,7 +227,7 @@ function aepdPortadaPlugin() {
 }
 
 export default defineConfig({
-  site: 'https://brechas.es',
+  site: 'https://brecce.org',
   // No usamos astro:assets en runtime: evita empaquetar el endpoint /_image y ~43 KB muertos en el Worker.
   adapter: cloudflare({ imageService: 'custom' }),
   image: {
@@ -238,28 +236,6 @@ export default defineConfig({
   },
   session: false,
   integrations: [
-    // La misma plantilla sirve ambos idiomas, incluidos getStaticPaths y las rutas del Worker.
-    {
-      name: 'catala',
-      hooks: {
-        'astro:config:setup': ({ injectRoute }) => {
-          for (const fichero of globSync('**/*.astro', { cwd: 'src/pages' })) {
-            const archivo = fichero.replaceAll('\\', '/')
-            if (archivo === '404.astro' || archivo.split('/').some((parte) => parte.startsWith('_')))
-              continue
-            const ruta = '/' + archivo.replace(/(?:^|\/)index\.astro$/, '').replace(/\.astro$/, '')
-            injectRoute({ pattern: enCa(ruta), entrypoint: './src/pages/' + archivo })
-          }
-          for (const archivo of [
-            'rss.xml',
-            'datos/registro.json',
-            'datos/busqueda.json',
-            'datos/novedades.json',
-          ])
-            injectRoute({ pattern: '/ca/' + archivo, entrypoint: './src/pages/' + archivo + '.ts' })
-        },
-      },
-    },
     {
       name: 'estilos',
       hooks: { 'astro:build:done': (salida) => estilos(salida, hash(codigoTema), versionBuild) },
@@ -268,7 +244,7 @@ export default defineConfig({
       name: 'imagenes-del-registro',
       hooks: {
         'astro:server:setup': ({ server }) => {
-          for (const ca of [false, true]) {
+          for (const ca of [false]) {
             const base = ca ? '/ca/2026' : '/2026'
             for (const [ruta, vertical] of [
               [base + '/resumen.png', true],

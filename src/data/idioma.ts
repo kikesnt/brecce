@@ -36,7 +36,8 @@ const riesgosCa: Record<Riesgo, string> = {
   Medio: 'Mitjà',
   Bajo: 'Baix',
 }
-export const nivel = (riesgo: Riesgo, ca: boolean) => (ca ? riesgosCa[riesgo] : riesgo)
+const riesgosIt: Record<Riesgo, string> = { 'Muy alto': 'Molto alto', Alto: 'Alto', Medio: 'Medio', Bajo: 'Basso' }
+export const nivel = (riesgo: Riesgo, ca: boolean) => (ca ? riesgosCa[riesgo] : riesgosIt[riesgo])
 
 export const sectoresCa = new Map(
   Object.entries({
@@ -60,8 +61,15 @@ export const sectoresCa = new Map(
     Ocio: 'Lleure',
   }),
 )
-export const sectorLocal = (nombre: string, ca: boolean) =>
-  ca ? (sectoresCa.get(nombre) ?? nombre) : nombre
+const sectoresIt = new Map(
+  Object.entries({
+    Tecnología: 'Tecnologia', Salud: 'Sanità', Administración: 'Pubblica amministrazione', Energía: 'Energia',
+    Seguros: 'Assicurazioni', Comercio: 'Commercio', Transporte: 'Trasporti', Servicios: 'Servizi',
+    Alimentación: 'Alimentare', Telecomunicaciones: 'Telecomunicazioni', Turismo: 'Turismo', Banca: 'Banca',
+    Deporte: 'Sport', Pagos: 'Pagamenti', Educación: 'Istruzione', Juego: 'Giochi', Política: 'Politica', Ocio: 'Tempo libero',
+  }),
+)
+export const sectorLocal = (nombre: string, ca: boolean) => (ca ? sectoresCa : sectoresIt).get(nombre) ?? nombre
 
 export const claveSector = enClave
 
@@ -98,7 +106,7 @@ const diccionario = (invertir: boolean) => {
 
 const alCatalan = diccionario(false)
 const alCastellano = diccionario(true)
-export const esCa = (ruta: string) => ruta === '/ca' || ruta.startsWith('/ca/')
+export const esCa = (_ruta: string) => false
 export const sinIdioma = (ruta: string) => (esCa(ruta) ? alCastellano(ruta.slice(3) || '/') : ruta)
 
 /** Solo para destinos internos de la web. Los recursos y las API conservan su URL. */
@@ -109,7 +117,7 @@ export function idioma({ pathname }: { pathname: string }) {
   const ca = esCa(pathname)
   return {
     ca,
-    lang: ca ? 'ca' : 'es',
+    lang: 'it',
     enlace: (ruta: string) => localizar(ruta, ca),
     t: elegirIdioma(ca),
   }

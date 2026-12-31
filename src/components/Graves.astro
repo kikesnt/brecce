@@ -15,10 +15,7 @@ const { brechas } = Astro.props
 
 {brechas.length > 0 && (
   <section class="graves" aria-labelledby="graves">
-    <h2 id="graves">{t(
-      `Las más graves de los últimos ${graves.dias} días`,
-      `Les més greus dels darrers ${graves.dias} dies`,
-    )}</h2>
+    <h2 id="graves">{`Le più gravi degli ultimi ${graves.dias} giorni`}</h2>
     <div class="tira">
       {brechas.map((b) => (
         <a class="grave" href={enlace('/brecha/' + slug(b) + '/')}>

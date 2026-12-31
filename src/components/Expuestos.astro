@@ -27,7 +27,7 @@ const fuera = elegir(descartar(original, letras))
 const corte = sinConfirmar ? texto.search(/[.:](\s|$)/) : -1
 const aviso = sinConfirmar
   ? (corte < 0 ? texto : texto.slice(0, corte))
-  : !dentro.length && estaSinDetallar(original) && t('Sin detallar','Sense detalls')
+  : !dentro.length && estaSinDetallar(original) && t('Senza dettagli', 'Senza dettagli')
 const resto = sinConfirmar && corte < 0 ? '' : texto.slice(corte + 1).trim()
 const cuerpo = resto.charAt(0).toUpperCase() + resto.slice(1)
 ---
@@ -45,10 +45,7 @@ const cuerpo = resto.charAt(0).toUpperCase() + resto.slice(1)
   </ul>
 )}
 {dentro.some((d) => d.delicado) && dentro.some((d) => !d.delicado) && (
-  <p class="leyenda-datos">{t(
-    'En rojo, los más peligrosos en malas manos.',
-    'En vermell, les dades més perilloses en males mans.',
-  )}</p>
+  <p class="leyenda-datos">{'In rosso, i più pericolosi nelle mani sbagliate.'}</p>
 )}
 {aviso && (
   <div class="sin-datos">
@@ -61,7 +58,7 @@ const cuerpo = resto.charAt(0).toUpperCase() + resto.slice(1)
 )}
 {fuera.length > 0 && (
   <div class="descartados">
-    <p id="descartados">{t('Quedan fuera, según lo publicado', 'En queden fora, segons el que s’ha publicat')}</p>
+    <p id="descartados">{t('Sono esclusi, secondo quanto pubblicato', 'Sono esclusi, secondo quanto pubblicato')}</p>
     <ul aria-labelledby="descartados">
       {fuera.map(({ nombre, icono }) => (
         <li>

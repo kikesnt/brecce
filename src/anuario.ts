@@ -64,7 +64,7 @@ function mostrar(destino: number, inicial = false) {
   anterior.disabled = pagina === 0
   siguiente.setAttribute(
     'aria-label',
-    pagina === ultima ? t('Volver a empezar', 'Torna a començar') : t('Siguiente', 'Següent'),
+    pagina === ultima ? t('Riprendere da capo', 'Riprendere da capo') : t('Siguiente', 'Següent'),
   )
   siguiente.classList.toggle('repetir', pagina === ultima)
   const hash = pagina ? '#' + escena.id : ''
@@ -234,11 +234,11 @@ for (const boton of botones('[data-dialogo]')) {
 porId('copiar').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(url.value)
-    confirmacion.textContent = t('Enlace copiado', 'Enllaç copiat')
+    confirmacion.textContent = t('Link copiato', 'Link copiato')
   } catch {
     url.focus()
     url.select()
-    confirmacion.textContent = t('Copia el enlace seleccionado.', 'Copia l’enllaç seleccionat.')
+    confirmacion.textContent = t('Copia il link selezionato.', 'Copia il link selezionato.')
   }
 })
 const nativo = porId('nativo')
@@ -249,7 +249,7 @@ if (typeof navigator.share === 'function') {
       await navigator.share({ title: document.title, url: url.value })
     } catch (e) {
       if ((e as Error).name !== 'AbortError')
-        confirmacion.textContent = t('Puedes copiar el enlace.', 'Pots copiar l’enllaç.')
+        confirmacion.textContent = t('Puoi copiare il link.', 'Puoi copiare il link.')
     }
   })
 }

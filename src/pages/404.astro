@@ -8,17 +8,14 @@ const { t, enlace } = idioma({ pathname: Astro.originPathname })
 ---
 
 <Layout
-  title={t('Página no encontrada', 'Pàgina no trobada')}
-  description={t(
-    'No encontramos esta página en el registro de brechas.',
-    'No trobem aquesta pàgina al registre de bretxes.',
-  )}
+  title={t('Pagina non trovata', 'Pagina non trovata')}
+  description="Non troviamo questa pagina nel registro."
   noindex
 >
   <article>
-    <h1>{t('Página no encontrada', 'Pàgina no trobada')}</h1>
+    <h1>Pagina non trovata</h1>
     <p>
-      <a href={enlace('/')}>{t('Volver al registro de brechas', 'Torna al registre de bretxes')}</a>
+      <a href={enlace('/')}>{t('Torna al registro delle violazioni', 'Torna al registro delle violazioni')}</a>
     </p>
   </article>
 </Layout>

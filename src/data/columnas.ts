@@ -32,61 +32,61 @@ export interface Columna<T> {
   }
 }
 
-const alfabetico = /* @__PURE__ */ new Intl.Collator('es').compare
+const alfabetico = /* @__PURE__ */ new Intl.Collator('it').compare
 const alfabeticoCa = /* @__PURE__ */ new Intl.Collator('ca').compare
 const porNombre = {
   comparar: (a: { nombre: string }, b: { nombre: string }, ca: boolean) =>
     (ca ? alfabeticoCa : alfabetico)(a.nombre, b.nombre),
   primero: 'asc',
-  asc: { valor: 'a-z', detalle: ['de la A a la Z', 'de la A a la Z'] },
-  desc: { valor: 'z-a', detalle: ['de la Z a la A', 'de la Z a la A'] },
+  asc: { valor: 'a-z', detalle: ['dalla A alla Z', 'de la A a la Z'] },
+  desc: { valor: 'z-a', detalle: ['dalla Z alla A', 'de la Z a la A'] },
 } satisfies Columna<{ nombre: string }>['orden']
 
 export const columnasBrechas: Columna<{ nombre: string; riesgo: Riesgo }>[] = [
   {
-    titulo: ['Fecha', 'Data'],
+    titulo: ['Data', 'Data'],
     orden: {
       primero: 'desc',
-      asc: { valor: 'antiguas', detalle: ['más antiguas primero', 'les més antigues primer'] },
-      desc: { detalle: ['más recientes primero', 'les més recents primer'] },
+      asc: { valor: 'antiguas', detalle: ['prima le meno recenti', 'les més antigues primer'] },
+      desc: { detalle: ['prima le più recenti', 'les més recents primer'] },
     },
   },
-  { titulo: ['Empresa', 'Empresa'], orden: porNombre },
-  { titulo: ['Datos afectados', 'Dades afectades'], clase: 'data' },
+  { titulo: ['Organizzazione', 'Empresa'], orden: porNombre },
+  { titulo: ['Dati coinvolti', 'Dades afectades'], clase: 'data' },
   {
-    titulo: ['Riesgo', 'Risc'],
+    titulo: ['Rischio', 'Risc'],
     clase: 'col-riesgo',
     // El botón abre AyudaRiesgo.astro, que queda fuera de la lista porque el buscador la reescribe.
     extra: (ca) =>
-      `<button type="button" class="ayuda" popovertarget="ayuda-riesgo" aria-label="${elegirIdioma(ca)('Qué significa el riesgo', 'Què significa el risc')}">?</button>`,
+      `<button type="button" class="ayuda" popovertarget="ayuda-riesgo" aria-label="${elegirIdioma(ca)('Che cosa significa il rischio', 'Què significa el risc')}">?</button>`,
     orden: {
       // `riesgos` va del más alto al más bajo.
       comparar: (a, b) => riesgos.indexOf(b.riesgo) - riesgos.indexOf(a.riesgo),
       primero: 'desc',
-      asc: { valor: 'menor-riesgo', detalle: ['de menor a mayor', 'de més baix a més alt'] },
-      desc: { valor: 'mayor-riesgo', detalle: ['de mayor a menor', 'de més alt a més baix'] },
+      asc: { valor: 'menor-riesgo', detalle: ['dal più basso al più alto', 'de més baix a més alt'] },
+      desc: { valor: 'mayor-riesgo', detalle: ['dal più alto al più basso', 'de més alt a més baix'] },
     },
   },
 ]
 
 /** Las de las empresas y las instituciones. */
 export const columnasEntidades: Columna<{ nombre: string; brechas: number }>[] = [
-  { titulo: ['Nombre', 'Nom'], orden: porNombre },
+  { titulo: ['Nome', 'Nom'], orden: porNombre },
   {
-    titulo: ['Brechas', 'Bretxes'],
+    titulo: ['Violazioni', 'Bretxes'],
     orden: {
       comparar: (a, b) => a.brechas - b.brechas,
       primero: 'desc',
-      asc: { valor: 'menos-brechas', detalle: ['de menos a más', 'de menys a més'] },
-      desc: { valor: 'mas-brechas', detalle: ['de más a menos', 'de més a menys'] },
+      asc: { valor: 'menos-brechas', detalle: ['da meno a più', 'de menys a més'] },
+      desc: { valor: 'mas-brechas', detalle: ['da più a meno', 'de més a menys'] },
     },
   },
   {
-    titulo: ['Último aviso', 'Darrer avís'],
+    titulo: ['Ultima segnalazione', 'Darrer avís'],
     orden: {
       primero: 'desc',
-      asc: { valor: 'antiguas', detalle: ['más antiguos primero', 'els més antics primer'] },
-      desc: { detalle: ['más recientes primero', 'els més recents primer'] },
+      asc: { valor: 'antiguas', detalle: ['prima i meno recenti', 'els més antics primer'] },
+      desc: { detalle: ['prima i più recenti', 'els més recents primer'] },
     },
   },
 ]
@@ -130,8 +130,8 @@ export function cabecera(
       const siguiente = activo ? (activo === 'asc' ? 'desc' : 'asc') : orden.primero
       const detalle = t(...orden[activo ?? siguiente].detalle)
       const etiqueta = activo
-        ? `${nombre}, ${detalle}. ${t('Cambiar orden', 'Canvia l’ordre')}`
-        : `${t('Ordenar por', 'Ordena per')} ${nombre.toLowerCase()}, ${detalle}`
+        ? `${nombre}, ${detalle}. ${t('Cambia ordine', 'Cambia ordine')}`
+        : `${t('Ordina per', 'Ordina per')} ${nombre.toLowerCase()}, ${detalle}`
       const clases = 'orden' + (activo ? ' activo' : '') + (activo === 'asc' ? ' asc' : '')
       contenido = `<a class="${clases}" href="${esc(direccion(orden[siguiente].valor))}" aria-label="${etiqueta}">${nombre} <span class="ic ic-down ic-14" aria-hidden="true"></span></a>`
       if (!clase) return contenido

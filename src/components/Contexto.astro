@@ -1,100 +1,58 @@
 ---
 import '../styles/cifras.css'
 import Barras from './Barras.astro'
-import Claves from './Claves.astro'
-import Columnas from './Columnas.astro'
 import Externo from './Externo.astro'
-import Icon from './Icon.astro'
-import { portadaAepd } from 'virtual:aepd-portada'
-import { deMes, nombreMes, decimal, descargas, numero, tramoAnual, vecesAnterior } from '../data/aepd-formato'
-import { idioma } from '../data/idioma'
 
-const { ca, t, enlace } = idioma(Astro.url)
-const mes = nombreMes(portadaAepd.mes, 'largo', ca)
-const mesSolo = nombreMes(portadaAepd.mes, 'mes', ca)
-const { year, previo, url, formulario, medios, severidad, notificaciones } = portadaAepd
-const tramo = tramoAnual(portadaAepd.mes, ca)
-const veces = vecesAnterior(portadaAepd.totalActual, portadaAepd.totalPrevio)
+// Cifre del Garante, verificate il 31/12/2026. Aggiornarle a mano a ogni relazione annuale (luglio).
+const notifiche: [string, number][] = [
+  ['2019', 1443],
+  ['2020', 1387],
+  ['2021', 2071],
+  ['2022', 1351],
+  ['2023', 2037],
+  ['2024', 2204],
+  ['2025', 2415],
+]
 ---
 
 <section class="cifras contexto" aria-labelledby="contexto">
-  <h2 id="contexto">{t('El contexto, en cifras', 'El context en xifres')}</h2>
+  <h2 id="contexto">Il contesto, in cifre</h2>
   <p class="entradilla">
-    {veces && tramo ? (
-      <>
-        {tramo[0].toUpperCase() + tramo.slice(1)}{t(
-          ', la Agencia Española de Protección de Datos (AEPD) recibió',
-          ', l’Agència Espanyola de Protecció de Dades (AEPD) va rebre',
-        )}{' '}
-        <strong>
-          {decimal(veces)} {t('veces las notificaciones de todo', 'vegades el nombre de notificacions de tot el')} {previo}
-        </strong>
-        .
-      </>
-    ) : (
-      <>
-        {t('Brechas notificadas a la', 'Bretxes notificades a')} <strong>{t(
-          'Agencia Española de Protección de Datos (AEPD)',
-          'l’Agència Espanyola de Protecció de Dades (AEPD)',
-        )}</strong>.
-      </>
-    )}
+    Dal 1° novembre al 30 dicembre 2026 il Garante per la protezione dei dati personali ha ricevuto{' '}
+    <strong>più segnalazioni di violazioni che in tutto il 2025</strong>.
   </p>
-  <Claves />
+  <dl class="claves">
+    <div>
+      <dt>segnalazioni in due mesi<small>1° novembre – 30 dicembre 2026</small></dt>
+      <dd>2.800+</dd>
+    </div>
+    <div>
+      <dt>notifiche in tutto il 2025<small><b>+10%</b> rispetto al 2024</small></dt>
+      <dd>2.415</dd>
+    </div>
+    <div>
+      <dt>milioni di persone coinvolte<small>nel 2025, circa</small></dt>
+      <dd>7,6</dd>
+    </div>
+    <div>
+      <dt>milioni di euro di sanzioni riscosse<small>nel 2025, per ogni tipo di violazione della privacy</small></dt>
+      <dd>37</dd>
+    </div>
+  </dl>
   <figure class="grafica">
-    <h3>{t('Notificaciones de brechas al mes', 'Notificacions de bretxes al mes')}</h3>
-    <p class="aclaracion">
-      {t('Bajo cada año, su total.', 'Sota cada any, el total.')} {year} {t(`llega hasta ${mesSolo}`, `inclou dades fins al mes ${deMes(mesSolo)}`)}.
-    </p>
-    <Columnas
-      serie={notificaciones}
-      etiqueta={t('Notificaciones de brechas al mes', 'Notificacions de bretxes al mes')}
-      unidad={t('notificaciones', 'notificacions')}
-      formato={numero}
-    />
-    <p class="aclaracion">
-      {t(
-        'Cuando falla un proveedor, cada organización afectada puede enviar su propia notificación.',
-        'Quan falla un proveïdor, cada organització afectada pot enviar la seva pròpia notificació.',
-      )}{' '}
-      <a href={enlace('/estadisticas/#lectura')}>{t('Cómo leer estos datos', 'Com cal llegir aquestes dades')}</a>
-    </p>
+    <h3>Notifiche di violazioni al Garante, per anno</h3>
+    <p class="aclaracion">Il 2026 non compare: il totale dell’anno non è ancora stato pubblicato.</p>
+    <Barras datos={notifiche} />
   </figure>
-  <div class="pareja">
-    <figure class="grafica">
-      <h3>{t('Cómo se producen', 'Com es produeixen')}</h3>
-      <p class="aclaracion">{t(
-        `Las cinco vías más citadas en ${mes}`,
-        `Les cinc vies més citades durant el mes ${deMes(mes)}`,
-      )}.</p>
-      <Barras datos={medios} total={formulario} />
-      <p class="aclaracion">
-        {t(
-          'Una misma notificación puede indicar varias vías, así que los porcentajes suman más de 100.',
-          'Una mateixa notificació pot indicar diverses vies i, per això, els percentatges sumen més de 100.',
-        )}
-      </p>
-    </figure>
-    <figure class="grafica">
-      <h3>{t('Gravedad para las personas', 'Gravetat per a les persones')}</h3>
-      <p class="aclaracion">{t('Según la organización que notifica.', 'Segons l’organització que ho notifica.')}</p>
-      <Barras
-        datos={severidad}
-        total={formulario}
-        clase={(_, i) => (i < 3 ? 'nivel' + i : i === 3 ? 'neutro' : 'desconocido')}
-      />
-    </figure>
-  </div>
-  <a class="mas" href={enlace('/estadisticas/')}>
-    {t('Ver todas las estadísticas', 'Consulta totes les estadístiques')} <Icon name="arrow" size={17} />
-  </a>
   <p class="fuente">
-    <Externo href={url}>{t(`Fuente: informe de la AEPD de ${mes}`, `Informe de l’AEPD del mes ${deMes(mes)}`)} (PDF)</Externo>
-    <a href={descargas.csv} download>
-      {t('Descargar CSV', 'Descarrega el CSV')}
-    </a>
-    <a href={descargas.json} download>
-      {t('Descargar JSON', 'Descarrega el JSON')}
-    </a>
+    <span>Fonti:</span>
+    <Externo href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10266612">Relazione 2025</Externo>
+    <Externo href="https://www.ansa.it/sito/notizie/topnews/2026/12/30/impennata-di-violazioni-dei-dati-personali-negli-ultimi-due-mesi-in-italia_3a7cf3c6-7229-4981-a985-ed48492a2631.html">Ultimi due mesi (ANSA)</Externo>
+    <Externo href="https://franchetto.legal/garante-relazione-annuale-2025/">Persone coinvolte (Franchetto Legal)</Externo>
+    <Externo href="https://www.garanteprivacy.it/web/guest/home/docweb/-/docweb-display/docweb/9787164">2021</Externo>
+    <Externo href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9716650">2020</Externo>
+    <Externo href="https://www.agendadigitale.eu/sicurezza/privacy/relazione-annuale-garante-privacy-i-punti-chiave-per-il-futuro/">2019</Externo>
+    <Externo href="https://www.ilsole24ore.com/art/privacy-notificati-garante-1351-violazioni-dati-riscosse-sanzioni-oltre-9-milioni-euro-AEP0AMyD">2022</Externo>
+    <Externo href="https://www.italiaoggi.it/diritto-e-fisco/giustizia/privacy-nel-2024-triplicati-gli-incassi-da-sanzioni-npbvh7vk">2023–2024</Externo>
   </p>
 </section>

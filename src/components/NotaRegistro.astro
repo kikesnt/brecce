@@ -4,10 +4,7 @@ const { t, enlace } = idioma(Astro.url)
 ---
 
 <p class="note">
-  {t(
-    'Estos son los casos que tenemos documentados. No podemos garantizar que sean todos los que existen. La fecha corresponde al aviso o a la publicación citada.',
-    'Aquests són els casos que hem documentat. No podem garantir que hi siguin tots. La data correspon a l’avís o a la publicació citada.',
-  )}{' '}
-  <a href={enlace('/criterios/')}>{t('Cómo verificamos los casos', 'Com verifiquem els casos')}</a> ·{' '}
-  <a href={enlace('/criterios/#etiquetas')}>{t('Qué significan los iconos', 'Què signifiquen les icones')}</a>
+  Questi sono i casi che abbiamo documentato. Non possiamo garantire che siano tutti. La data è quella della segnalazione o della pubblicazione citata.{' '}
+  <a href={enlace('/criterios/')}>{t('Come verifichiamo i casi', 'Come verifichiamo i casi')}</a> ·{' '}
+  <a href={enlace('/criterios/#etiquetas')}>{t('Cosa significano le icone', 'Cosa significano le icone')}</a>
 </p>

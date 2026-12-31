@@ -1,7 +1,7 @@
 import { type Riesgo, riesgos } from './registro.ts'
 
 // La portada, el gráfico de riesgo y las imágenes para compartir usan los mismos trazos.
-export const tintas = ['#ff6c92', '#ffbc68', '#aa9fff', '#73edd6'] as const
+export const tintas = ['#ff5a63', '#f4f5f0', '#3ddc84', '#9aa39d'] as const
 export const fondoAnual = '#25194a'
 
 /** Crestas de la huella de brechas.es, en un cuadrado de 600 unidades. Cada

@@ -6,7 +6,6 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { ejecutarCf, lanzarCf } from './cf.mjs'
 import { config } from './config.mjs'
-import { comprobarTraducciones } from './traducciones.mjs'
 import { leerRegistro } from './registro.mjs'
 import { detallar } from '../src/data/detalle.ts'
 import { leerDatos } from '../src/data/guias.ts'
@@ -16,9 +15,7 @@ const muestra = !existsSync('migrations')
 if (!muestra && process.env.REGISTRO === 'muestra')
   throw new Error('Hay migraciones privadas. Quita REGISTRO=muestra para aplicar esas migraciones.')
 if (remoto && muestra) throw new Error('Falta la carpeta migrations: la muestra no se publica')
-// Un despliegue no debe descubrir las traducciones pendientes cuando ya cambió D1.
 const registro = muestra ? null : leerRegistro()
-if (registro) comprobarTraducciones(registro)
 const argumentos = ['d1', 'migrations', 'apply', config.baseDatos]
 if (!remoto) argumentos.push('--local')
 if (muestra) argumentos.push('--dir', 'muestra')

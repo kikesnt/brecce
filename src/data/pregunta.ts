@@ -1,85 +1,44 @@
-import { articleData, fecha } from './registro.ts'
+import { fecha } from './registro.ts'
 
-export const modeloAepd = 'https://www.aepd.es/documento/formulario-derecho-de-acceso.pdf'
-export const modeloSupresion = 'https://www.aepd.es/documento/formulario-derecho-de-supresion.pdf'
-export const asunto = 'Solicitud de acceso a mis datos personales'
-export const asuntoSupresion = 'Solicitud de supresión de mis datos personales'
-
-export const asuntoCa = 'Sol·licitud d’accés a les meves dades personals'
-export const asuntoSupresionCa = 'Sol·licitud de supressió de les meves dades personals'
-
-const salutacio = (entitat?: string, avis?: string) =>
-  `A l’atenció de la persona responsable de protecció de dades${entitat ? ' (' + entitat + ')' : ''}:
-
-Em dic [nom i cognoms].${avis ? ` Us escric per la bretxa de seguretat de què es va avisar ${articleData(avis)}${fecha(avis, false, true)}.` : ''}`
-
-const signatura = `Em podeu identificar per aquest correu. Si us cal res més, digueu-me quina dada necessiteu. No adjunto el DNI perquè no és necessari per a aquesta sol·licitud.
-
-Atentament,
-[nom i cognoms]`
+export const modello = 'https://www.garanteprivacy.it/i-miei-diritti'
+export const asunto = 'Richiesta di accesso ai miei dati personali'
+export const asuntoSupresion = 'Richiesta di cancellazione dei miei dati personali'
 
 const saludo = (entidad?: string, aviso?: string) =>
-  `A la persona responsable de protección de datos${entidad ? ' de ' + entidad : ''}:
+  `Al responsabile della protezione dei dati${entidad ? ' di ' + entidad : ''}:
 
-Me llamo [nombre y apellidos].${aviso ? ` Les escribo por la brecha de seguridad de la que se avisó el ${fecha(aviso)}.` : ''}`
+Mi chiamo [nome e cognome].${aviso ? ` Scrivo in merito alla violazione di dati segnalata il ${fecha(aviso)}.` : ''}`
 
-const firma = `Me pueden identificar por este correo. Si necesitan algo más, díganme qué dato. No adjunto mi DNI porque no es necesario para esta solicitud.
+const firma = `Potete identificarmi tramite questa email. Se serve altro, indicatemi quale dato. Non allego un documento perché non è necessario per questa richiesta.
 
-Un saludo,
-[nombre y apellidos]`
+Cordiali saluti,
+[nome e cognome]`
 
-/**
- * Solicitud del derecho de acceso, resumida del modelo de la AEPD, con la información que el artículo 34
- * del RGPD exige dar a los afectados por una brecha. Algunos programas de correo cortan los enlaces de más
- * de 2.000 caracteres: `bun run verificar` avisa si se pasa.
- */
-export function solicitud(entidad?: string, aviso?: string, ca = false) {
-  if (ca)
-    return `${salutacio(entidad, aviso)}
-
-D’acord amb l’article 15 del RGPD, us demano que em faciliteu gratuïtament i en el termini d’un mes:
-
-1. Si alguna bretxa ha afectat les meves dades i quines.
-2. Una còpia de les dades que teniu sobre mi.
-3. Per a què les feu servir i amb qui les compartiu, també fora de la UE.
-4. Quant de temps les conservareu.
-5. D’on les heu obtingudes, si no us les he donat jo.
-6. Si preneu decisions automàtiques amb aquestes dades i com ho feu.
-
-Si una bretxa ha afectat les meves dades, també us demano la informació de l’article 34 del RGPD: què ha passat, quines conseqüències pot tenir per a mi i quines mesures heu pres o prendreu per reduir-les.
-
-${signatura}`
+/** Diritto di accesso (art. 15 GDPR) e informazioni dell'art. 34. */
+export function solicitud(entidad?: string, aviso?: string, _ca = false) {
   return `${saludo(entidad, aviso)}
 
-Según el artículo 15 del RGPD, pido que me faciliten gratis y en el plazo de un mes:
+Ai sensi dell'articolo 15 del GDPR chiedo di ricevere gratuitamente, entro un mese:
 
-1. Si alguna brecha ha afectado a mis datos y a cuáles.
-2. Una copia de los datos que tienen sobre mí.
-3. Para qué los usan y con quién los comparten, también fuera de la UE.
-4. Cuánto tiempo los van a guardar.
-5. De dónde salieron, si no los di yo.
-6. Si toman decisiones automáticas con ellos y cómo.
+1. Se una violazione ha riguardato i miei dati, e quali.
+2. Una copia dei dati che avete su di me.
+3. Per che cosa li usate e con chi li condividete, anche fuori dall'UE.
+4. Per quanto tempo li conserverete.
+5. Da dove provengono, se non li ho forniti io.
+6. Se li usate per decisioni automatizzate, e come.
 
-Si una brecha ha afectado a mis datos, pido también la información que recoge el artículo 34 del RGPD: qué ocurrió, qué consecuencias puede tener para mí y qué medidas han tomado o van a tomar para reducirlas.
+Se una violazione ha riguardato i miei dati, chiedo anche le informazioni dell'articolo 34 del GDPR: che cosa è successo, quali conseguenze può avere per me e quali misure avete preso o prenderete.
 
 ${firma}`
 }
 
-/** Solicitud del derecho de supresión, resumida del modelo de la AEPD, para quien ya no es cliente. */
-export function supresion(entidad?: string, aviso?: string, ca = false) {
-  if (ca)
-    return `${salutacio(entidad, aviso)} Ja no soc client ni tinc cap relació amb vosaltres.
+/** Diritto alla cancellazione (art. 17 GDPR), per chi non è più cliente. */
+export function supresion(entidad?: string, aviso?: string, _ca = false) {
+  return `${saludo(entidad, aviso)} Non sono più cliente e non ho alcun rapporto con voi.
 
-D’acord amb l’article 17 del RGPD, us demano que suprimiu les meves dades personals, perquè ja no són necessàries per a la finalitat per a la qual les vau recollir, i que em confirmeu el resultat en el termini d’un mes.
+Ai sensi dell'articolo 17 del GDPR chiedo la cancellazione dei miei dati personali, non più necessari per le finalità per cui sono stati raccolti, e conferma dell'esito entro un mese.
 
-Si la llei us obliga a conservar alguna dada, digueu-me quina, per què i fins quan. Mentrestant l’heu de bloquejar, com exigeix l’article 32 de la Llei orgànica 3/2018. Si heu comunicat les meves dades a altres entitats, us demano que els comuniqueu la supressió i em digueu quines són (article 19 del RGPD).
-
-${signatura}`
-  return `${saludo(entidad, aviso)} Ya no soy cliente ni tengo ninguna relación con ustedes.
-
-Según el artículo 17 del RGPD, pido que borren mis datos personales, porque ya no son necesarios para el fin con el que los recogieron, y que me confirmen el resultado en el plazo de un mes.
-
-Si la ley les obliga a guardar alguno, díganme cuál, por qué y hasta cuándo. Mientras tanto, deben bloquearlo, como exige el artículo 32 de la Ley Orgánica 3/2018. Si han comunicado mis datos a otras entidades, pido que les comuniquen la supresión y me digan cuáles son (artículo 19 del RGPD).
+Se la legge vi obbliga a conservarne alcuni, indicatemi quali, perché e fino a quando, e limitatene il trattamento. Se li avete comunicati ad altri, informateli della cancellazione e ditemi chi sono (articolo 19 del GDPR).
 
 ${firma}`
 }

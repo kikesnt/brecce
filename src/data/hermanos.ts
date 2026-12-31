@@ -1,5 +1,6 @@
 /** Registros de otros países que parten de brechas.es o de su idea. Se enlazan en el pie, con su bandera. */
 export const hermanos: [pais: string, nombre: string, url: string][] = [
+  ['España', 'Brechas España', 'https://brechas.es/'],
   ['Argentina', 'Brechas Argentina', 'https://brechasar.com/'],
   ['México', 'Brechas México', 'https://brechasmexico.com/'],
   ['Uruguay', 'Brechas Uruguay', 'https://brechasuy.com/'],
@@ -11,4 +12,6 @@ export const hermanos: [pais: string, nombre: string, url: string][] = [
   ['Guatemala', 'Brechas Guatemala', 'https://brechasgt.com/'],
   ['Panamá', 'Esclusas', 'https://esclusas.org/'],
   ['Portugal', 'fugadedados.pt', 'https://fugadedados.pt/'],
+  ['Honduras', 'Brechas Honduras', 'https://brechashn.com/'],
+  ['República Dominicana', 'Brechas RD', 'https://brechasrd.com/'],
 ]

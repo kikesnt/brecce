@@ -3,10 +3,10 @@ import { bindings, defineConfig, exports } from 'cf/config'
 export default defineConfig({
   accountId: config.accountId,
   worker: {
-    name: 'brechas-es',
+    name: 'brecce',
     entrypoint: './src/worker.ts',
     compatibilityDate: '2026-12-10',
-    domains: config.zona ? ['brechas.es'] : [],
+    domains: config.zona ? ['brecce.org'] : [],
     workersDev: config.workersDevTemporal === true,
     previewUrls: false,
     observability: {
@@ -20,7 +20,6 @@ export default defineConfig({
       DB: bindings.d1({ id: config.baseDatos }),
       AVISOS: bindings.kv({ id: config.namespace }),
       BUSQUEDAS: bindings.rateLimit({ namespace: '20261224', simple: { limit: 120, period: 60 } }),
-      TURNSTILE: bindings.secret(),
     },
     exports: { Limite: exports.durableObject({ storage: 'sqlite' }) },
   },

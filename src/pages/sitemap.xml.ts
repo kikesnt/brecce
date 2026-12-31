@@ -1,10 +1,8 @@
 import type { APIRoute } from 'astro'
 import { brechas } from 'virtual:registro-estatico'
-import cve from '../data/cve.json'
 import { categoriasDato, claveDeCategoria, expone } from '../data/categorias'
 import { detallar } from '../data/detalle'
 import { claveSector, esInstitucion, ruta, vistas } from '../data/filtros'
-import { enCa } from '../data/idioma'
 import { datos, datosConGuia } from '../data/guias'
 import { revisionGuias } from '../data/guias-textos'
 
@@ -35,17 +33,7 @@ export const GET: APIRoute = ({ site }) => {
   const paths: [string, string?][] = [
     ['/', ultima],
     ['/2026/', reciente(porAnio.get('2026') ?? [])],
-    ...[
-      '/avisar/',
-      '/aviso-legal/',
-      '/conectar/',
-      '/criterios/',
-      '/estadisticas/',
-      '/manifiesto/',
-      '/mis-empresas/',
-    ].map((path): [string] => [path]),
-    ['/cve/', cve.corte],
-    ...['/plazos/', '/proveedores/', '/sanciones/'].map((path): [string, string] => [path, ultima]),
+    ...['/avisar/', '/aviso-legal/', '/criterios/', '/manifiesto/', '/mis-empresas/', '/pro/', '/plazos/', '/sanciones/', '/proveedores/'].map((path): [string] => [path]),
     ...['/guias/', ...datos.map((dato) => datosConGuia[dato].ruta)].map((path): [string, string] => [
       path,
       revisionGuias,
@@ -65,7 +53,6 @@ export const GET: APIRoute = ({ site }) => {
   ]
   const origin = site!.origin
   const urls = paths
-    .flatMap(([path, fecha]) => [path, enCa(path)].map((url) => [url, fecha]))
     .map(
       ([path, fecha]) =>
         `<url><loc>${origin}${path}</loc>${fecha ? `<lastmod>${fecha}</lastmod>` : ''}</url>`,

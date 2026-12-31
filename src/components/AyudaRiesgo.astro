@@ -6,22 +6,13 @@ const { t, enlace } = idioma(Astro.url)
 // Resume los niveles de /criterios/#riesgo: si cambian allí, actualízalos aquí.
 ---
 
-<div id="ayuda-riesgo" popover role="dialog" aria-label={t('Qué significa el riesgo', 'Què significa el risc')}>
-  <p>{t(
-    'El riesgo es nuestra estimación del daño que la brecha puede causar a una persona. No es una valoración oficial.',
-    'El risc és la nostra estimació del dany que la bretxa pot causar a una persona. No és una valoració oficial.',
-  )}</p>
+<div id="ayuda-riesgo" popover role="dialog" aria-label={t('Cosa significa il rischio', 'Cosa significa il rischio')}>
+  <p>Il rischio è la nostra stima del danno che la violazione può causare a una persona. Non è una valutazione ufficiale.</p>
   <ul class="niveles">
-    <li class="level0"><strong>{t('Muy alto.', 'Molt alt.')}</strong> {t(
-      'Datos de salud, o de tarjetas si permiten pagos fraudulentos.',
-      'Dades de salut o de targetes si permeten fer pagaments fraudulents.',
-    )}</li>
-    <li class="level1"><strong>{t('Alto.', 'Alt.')}</strong> {t(
-      'Documentos de identidad, datos bancarios, facturas o claves.',
-      'Documents d’identitat, dades bancàries, factures o claus.',
-    )}</li>
-    <li class="level2"><strong>{t('Medio.', 'Mitjà.')}</strong> {t('Datos de contacto o de perfil.', 'Dades de contacte o de perfil.')}</li>
-    <li class="level3"><strong>{t('Bajo.', 'Baix.')}</strong> {t('Solo el correo electrónico.', 'Només el correu electrònic.')}</li>
+    <li class="level0"><strong>{t('Molto alto.', 'Molto alto.')}</strong> Dati sanitari, o di carte se permettono pagamenti fraudolenti.</li>
+    <li class="level1"><strong>{'Alto.'}</strong> Documenti d’identità, dati bancari, fatture o password.</li>
+    <li class="level2"><strong>{'Medio.'}</strong> {t('Dati di contatto o di profilo.', 'Dati di contatto o di profilo.')}</li>
+    <li class="level3"><strong>Basso.</strong> {t('Solo l\'indirizzo email.', 'Solo l\'indirizzo email.')}</li>
   </ul>
-  <a href={enlace('/criterios/#riesgo')}>{t('Cómo estimamos el riesgo', 'Com estimem el risc')}</a>
+  <a href={enlace('/criterios/#riesgo')}>{t('Come stimiamo il rischio', 'Come stimiamo il rischio')}</a>
 </div>
