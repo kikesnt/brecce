@@ -10,7 +10,7 @@ Si el texto NO describe una brecha, filtración o exposición de datos personale
 
 Esquema exacto:
 {
-  "es_brecha": true,
+  "es_brecha": true,${cfg.soloPais ? `\n  "en_pais": true si la organización es de ${cfg.nombre} o el texto dice que hay personas en ${cfg.nombre} afectadas; si no, false (que la noticia salga en un medio de ${cfg.nombre} no basta),` : ''}
   "empresa": "nombre de la organización afectada (empresa, ayuntamiento, universidad, etc.)",
   "sector": uno de ["Administración","Alimentación","Banca","Comercio","Deporte","Educación","Energía","Juego","Ocio","Pagos","Política","Salud","Seguros","Servicios","Tecnología","Telecomunicaciones","Transporte","Turismo"],
   "fecha": "AAAA-MM-DD de la comunicación o publicación (la fecha de la noticia si no hay otra)",

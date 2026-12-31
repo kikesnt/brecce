@@ -115,8 +115,9 @@ export function sumarDias(iso, dias) {
  * Decide qué hacer con una extracción.
  * @returns {{accion:'publicar'|'revision'|'descartar', confirmado?:boolean, motivos:string[]}}
  */
-export function decidirPublicacion(ext, { citasValidas = [], hoy }) {
+export function decidirPublicacion(ext, { citasValidas = [], hoy, soloPais = false }) {
   if (!ext || ext.es_brecha === false) return { accion: 'descartar', motivos: ['no_es_brecha'] }
+  if (soloPais && ext.en_pais !== true) return { accion: 'descartar', motivos: ['fuera_del_pais'] }
   const tipo = String(ext.tipo_fuente || 'otro')
   if (tipo === 'atacante') return { accion: 'descartar', motivos: ['solo_fuente_atacante'] }
   const empresa = String(ext.empresa || '').trim()

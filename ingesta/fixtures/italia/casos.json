@@ -10,6 +10,7 @@
     "texto": "Comunicato di sicurezza. Banca Aurora del Tirreno comunica che il 27 dicembre 2026 ha rilevato un accesso non autorizzato a un proprio server. Secondo la banca, l'incidente potrebbe aver esposto il codice fiscale, l'IBAN e i recapiti di una parte dei clienti dei servizi di home banking. L'istituto assicura che le password e i dati delle carte non sono stati coinvolti. Abbiamo bloccato l'accesso, rafforzato i controlli e inviato la notifica al Garante per la protezione dei dati personali. Invitiamo i clienti a diffidare di messaggi che chiedono codici o password e a contattarci per qualsiasi dubbio.",
     "extraccion": {
       "es_brecha": true,
+      "en_pais": true,
       "empresa": "Banca Aurora del Tirreno",
       "sector": "Banca",
       "fecha": "2026-12-30",
@@ -39,6 +40,7 @@
     "texto": "Un gruppo di pazienti della Clinica Santa Croce di Verona ha denunciato questa settimana che le proprie cartelle cliniche circolano su un forum. Secondo la denuncia, i file conterrebbero nomi, codici fiscali, diagnosi ed esiti di laboratorio. La clinica non ha confermato la fuga di dati e ha fatto sapere al quotidiano di stare verificando i propri sistemi. L'Autorità garante ha ricordato che le strutture sanitarie devono notificare gli incidenti che riguardano dati sensibili.",
     "extraccion": {
       "es_brecha": true,
+      "en_pais": true,
       "empresa": "Clinica Santa Croce di Verona",
       "sector": "Salud",
       "fecha": "2026-12-30",
@@ -68,6 +70,7 @@
     "texto": "Un gruppo ransomware ha pubblicato sul proprio sito di leak di aver rubato 200 GB di dati del Gruppo Alimentare Rossi. Il post include schermate e un elenco di file, ma non contiene alcuna conferma dell'azienda né delle autorità.",
     "extraccion": {
       "es_brecha": true,
+      "en_pais": true,
       "empresa": "Gruppo Alimentare Rossi",
       "sector": "Alimentación",
       "fecha": "2026-12-30",

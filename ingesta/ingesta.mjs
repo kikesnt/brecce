@@ -88,7 +88,7 @@ export async function ejecutar({ pais = process.env.PAIS || 'peru', simulado = f
     }
 
     const citasValidas = verificarCitas(ext.citas, texto)
-    const decision = decidirPublicacion(ext, { citasValidas, hoy: args.hoy })
+    const decision = decidirPublicacion(ext, { citasValidas, hoy: args.hoy, soloPais: cfg.soloPais })
     estado.urls[c.url] = { estado: decision.accion, motivos: decision.motivos, fecha: args.hoy }
     if (decision.accion !== 'publicar') {
       resumen[decision.accion === 'revision' ? 'revision' : 'descartados']++

@@ -141,3 +141,12 @@ test('slugId cumple el CHECK [a-z0-9] y evita colisiones', () => {
   assert.match(slugId('!!!'), /^[a-z0-9]+$/)
   assert.equal(sumarDias('2026-12-31', 7), '2027-01-07')
 })
+
+test('solo país: descarta lo de fuera o sin indicar, y no afecta a otros países', () => {
+  const ext = { es_brecha: true, empresa: 'Acme Corp', fecha: '2026-12-30', tipo_fuente: 'autoridad', confianza: 0.9 }
+  const opciones = { citasValidas: ['cita literal larga'], hoy: '2026-12-31', soloPais: true }
+  assert.deepEqual(decidirPublicacion({ ...ext, en_pais: false }, opciones).motivos, ['fuera_del_pais'])
+  assert.deepEqual(decidirPublicacion(ext, opciones).motivos, ['fuera_del_pais'])
+  assert.equal(decidirPublicacion({ ...ext, en_pais: true }, opciones).accion, 'publicar')
+  assert.equal(decidirPublicacion(ext, { ...opciones, soloPais: false }).accion, 'publicar')
+})

@@ -1,6 +1,7 @@
 {
   "nombre": "Italia",
   "idioma": "it-IT",
+  "soloPais": true,
   "idiomaDestino": "italiano",
   "hl": "it",
   "gl": "IT",
