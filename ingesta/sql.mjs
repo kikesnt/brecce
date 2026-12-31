@@ -62,6 +62,7 @@ export function construirFicha(ext, candidato, { citasValidas = [], hoy, confirm
   if (!confirmado && !datos.toLowerCase().startsWith(prefijo.toLowerCase()) && !/^sin confirmar/i.test(datos)) {
     datos = datos ? `${prefijo} ${datos}` : `${prefijo} ${cfg.datosSinConfirmar || 'No hay datos afectados confirmados.'}`
   }
+  if (confirmado) datos = datos.replace(/^(sin confirmar|non confermato|non confermare|no confirmado)[.,:;\s-]*/i, '').trim()
   const fecha = ext.fecha
   const revision = fecha > hoy ? fecha : hoy
   return {
