@@ -1,0 +1,63 @@
+{
+  "urls": {
+    "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPX2xMcEVNSEpXcWNLS3QtdDlkQ011anByVmo0QWlKU1FxQVFPS2FvWmctRVdER2FsZWJMOFhpQmRnUHhsdHZISkVpcEVCalBheFFtLW5SaTl6cTBQOFB3WlpjVW1XVkZja2VmbzRQMGx3M0JKWlNuNVl5bmJxdnlZVWlHVVd3d0ZrSlFRbUxkekc2bklHbC1xbDdhTHVUa3FsSWZCSERYZEFqM1hPRXRrYUdFalhONzIxMjY5SVVQVWdSak9kS2I2cnphVnBQNktUNnlhQlpTNkN6RXht?oc=5": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://news.google.com/rss/articles/CBMivwFBVV95cUxNeHB0d2RiMGZOcHBoc3NvcTNyWkNlNV9vLUM0U1pmcTNxck1CSmZmZW9WeEpyQUh1c0U4UVhXd2MzREZUNENhZXlHM2dKSEYxWDkyb0g1dnBNYXBSdEZEOHRQZkNrX1VCSlVPZGlJYlZLdm9WUFRHVkMyQ3hzcldIWmRhMWF6VXdmcDBzdFNQQ2U2MEdES1RDbkZtV0dmTDVkdkNmRjhla1lnNHItYnQ4OVFMaHQyOVJ1UnNaZTNqcw?oc=5": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://news.google.com/rss/articles/CBMikwFBVV95cUxNWi1kSVZkLXJvYmlxWjlTaDRWSm1XUGVFMXIybDNSN3B1cHNqNm5HemNwMTVzSUNYOE5xQnNwbnVKM3IzTkFVMEphd0FVWGVVMEtFdFhLakZvbEhLQlpnalRpdUNQN05aMnpSV0dxM25uUVBkZGtxamZXVDdnMmNxNlVKbHRiRFhmclMyY2lhcXpkQzQ?oc=5": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcXUzeV9OQjYxcEUtX1lHWmhMejA0MzQ5c1k1TXMyWll6dUhEeW1YSGNiWjJuZE1TT2Q4Szk3UkFCRTMwRC10bzhiU2JtT0FyampnQ3N6cjBGTU5kTGdMV1RTNkdaaGo3aFI5cldWbFNxM2hEZHBabkszbzhlb0lMMUxXazJhVGM?oc=5": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPVXZNU0Flay10aE5yc1NtV1B2a0poR3RYeWpsanRwS053RXdRUUtnT0V0R2dwVy0zbERGMXNWdTNOMTBxNmlMQU13S05ScWlTOGtVbXUzTnNaNjM0VkxZbVpKOVBCcHVaaDRxN1Fjd2haYXBaX3lOY0dpLV9NWU1vOHhQQU9adGt2emtXWEtBaEhQQUhQbEM5SjFyZXY1RUMwUVRFT2FhWFAxVHppeksybXZCSy1MNFRuTVl2WWFUSUFJWHV3MXZZY3lLOW12SmNTeFVhMDhBa1Rrc0wtaFlrX2RTY3ZUcDVxdTFrZmdSSXJSdw?oc=5": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOLVlpcUhlQzJKODRpczIxcTAtNnpwN040UUtuaU5hb3UyR1lRdDFTZlFNb1dwOV9tYUtGdjVlZ2k0Y1hnV3lIcDA2QTROSnQtVjk2N2JMMUcwY0ZjeVFkVkM3RWRUajN1MG9CTDFKc0hsN2tZeDhQdWd6NEtta1o5SFVEbnZqR1dLcDk5a0txN0hHNEdwYy02R3RmeTNCazU1STJlbU05eC1pSGs?oc=5": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPb0lMSGRqaHJuZHhuQmJnR1gtdzVoRWFfc01LVFF0TzR5a09RWldYeVhxMVZWZVUxd0c0ZWlhdnRRRmdSSldzVnBOWnNVWmxjTkVqMjlOcGs2eGRzaVBRcUtBOUlzU0g3RkNYRnRwZXlnWW41MG5tcTNVOWlTc0RScE1GcDB3RHppaWVyMThYOVRsVzFlR0s4R3htcGF3d2E3NXZnWWZWVDBvMnVFaWxHV2lCS2NNd1ptcHYyUUh3X0FuNGNzUFVUNkRkb2hqeUhDMTFrbXcxbW53bG9WMlNIaNIB5gFBVV95cUxPdi1WaGhfZWx3T194Z2tJaVJibDU2anctX1ZmT0VHNWJaaUZORFJnMFI4RldybmJ3Nk8zWnJZdXFPTWFFRThJTV9FZEZxUDAzODJna1hkTlloT1JtMlM5TzdnNUlzUnF3d1VoME1XX3JHampGV2Y3WURvVDdJNkVHekd0cnpveHpxNEVYd203QmtpcG9HOUN1MXhEN2dDTUk5RWF1MEZfakFaaWcyVjJ6OU1EX2xIM0RXbVdDcTZMWjh5clNZR3dJUnBkaUpvbVhrNk1lVmlLSDhaOEQ1cEdod01fZE5Sdw?oc=5": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    },
+    "https://news.google.com/rss/articles/CBMipgFBVV95cUxNb2hkU2pweHdJS3Fnb0Y3ZC1EdWlaZHZqNG80MktlU0Q5elVlQmhSMVVTWW1tMDRvbVF4X3NJVGpqenVPdTFiWl9DenpWdmpuOEtiWWNBcmRKaHZfd0RISnFtYmg2VnE4MFlDQkt2YXNxdXQ3SkFaYlV3N0tRWC1uMTk2NDViUjlyYUpVd3c5d3dyV3lvclROQk9TLWZ1MUNxVEJTdkd3?oc=5": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2026-12-31"
+    }
+  },
+  "fichas": {},
+  "empresas": {},
+  "revision": {}
+}
