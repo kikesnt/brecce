@@ -24,7 +24,7 @@ const detalle = ca
 
 // Algunos incidentes solo tienen mes: se dibujan a mediados.
 const soloMes = momento.length === 7
-const mes = new Intl.DateTimeFormat(t('es-ES', 'ca-ES'), { timeZone: 'UTC', month: 'short', year: 'numeric' })
+const mes = new Intl.DateTimeFormat('it-IT', { timeZone: 'UTC', month: 'short', year: 'numeric' })
 const cuando = soloMes ? mes.format(new Date(momento)) : fecha(momento, true, ca)
 const hitoCa = { Ataque: 'Atac', Incidente: 'Incident', 'Se detectó': 'Detecció', 'Se conoció': 'Es va fer públic' }
 const suceso = ca ? hitoCa[hito] + ', ' + cuando : hito + (hito.startsWith('Se ') ? (soloMes ? ' en ' : ' el ') : ', ') + cuando

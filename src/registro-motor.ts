@@ -14,7 +14,7 @@ import {
 } from './data/filtros'
 import { columnasBrechas, columnasEntidades, ordenar, type Orden } from './data/columnas'
 import { riesgos, type Distintivos, type Riesgo, type Empresa } from './data/registro'
-import { contiene, palabras } from './data/busqueda'
+import { contiene, palabras, priorizarExactas } from './data/busqueda'
 import { cabecera, expandir, type IndiceBusqueda } from './data/indice-busqueda'
 import { filasBrechas, filasEmpresas, gruposExplorar, pestanas } from './data/filas'
 import { categoriaPorClave, expone } from './data/categorias'
@@ -202,13 +202,13 @@ function renderLocal(datos: DatosLocales, vista: Vista, filtros: Filtros) {
       (e) => ids.has(e.id) && esInstitucion(e) === (vista === 'instituciones'),
     )
     resultadosHtml = filasEmpresas(
-      ordenar(columnasEntidades, empresas, filtros.orden, ca),
+      priorizarExactas(ordenar(columnasEntidades, empresas, filtros.orden, ca), filtros.orden ? undefined : palabras(filtros.q).join(' ')),
       vista,
       filtros,
       ca,
     )
   } else {
-    resultadosHtml = filasBrechas(ordenar(columnasBrechas, filtradas, filtros.orden, ca), filtros, 6, ca)
+    resultadosHtml = filasBrechas(priorizarExactas(ordenar(columnasBrechas, filtradas, filtros.orden, ca), filtros.orden ? undefined : palabras(filtros.q).join(' ')), filtros, 6, ca)
   }
 
   const vistasHtml = pestanas(vista, filtros, recuento, ca)

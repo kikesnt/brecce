@@ -1,7 +1,7 @@
 import { completarBrecha, leerDetalles, leerIndice, type Entrada, type Indice } from './almacen'
 import { categoriaPorClave, expone } from './categorias'
 import { columnasBrechas, columnasEntidades, ordenar } from './columnas'
-import { contiene, normalizar, palabras } from './busqueda'
+import { contiene, normalizar, palabras, priorizarExactas } from './busqueda'
 import { filasBrechas, filasEmpresas, gruposExplorar } from './filas'
 import { sinResultados } from './sin-resultados'
 import { claveSector, contar, esInstitucion, textosListado, type Filtros, type Vista } from './filtros'
@@ -102,7 +102,7 @@ export async function listado(vista: Vista, filtros: Filtros, ca = false) {
         : brechas.length
     resultados = sinResultados(vista, filtros, todas, sinFiltros, recuento, ca)
   } else if (vista === 'brechas') {
-    const filas = ordenar(columnasBrechas, brechas, filtros.orden, ca)
+    const filas = priorizarExactas(ordenar(columnasBrechas, brechas, filtros.orden, ca), filtros.orden ? undefined : palabras(filtros.q).join(' '))
     enlaces = filas.map((b) => `/brecha/${b.slug}/`)
     resultados = filasBrechas(filas, filtros, 6, ca)
   } else {
@@ -110,7 +110,7 @@ export async function listado(vista: Vista, filtros: Filtros, ca = false) {
     const encontradas = indice
       .empresasOrdenadas()
       .filter((e) => ids.has(e.id) && esInstitucion(e) === (vista === 'instituciones'))
-    const filas = ordenar(columnasEntidades, encontradas, filtros.orden, ca)
+    const filas = priorizarExactas(ordenar(columnasEntidades, encontradas, filtros.orden, ca), filtros.orden ? undefined : palabras(filtros.q).join(' '))
     enlaces = filas.map((e) => `/empresa/${e.id}/`)
     resultados = filasEmpresas(filas, vista, filtros, ca)
   }

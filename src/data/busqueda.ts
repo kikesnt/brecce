@@ -88,15 +88,44 @@ const frasesCompiladas = equivalentes
 export const frases = (texto: string) =>
   frasesCompiladas.filter(([, re]) => re.test(texto)).map(([e]) => e)
 
-function variantes(p: string) {
-  if (!/^[a-z-]{4,}$/.test(p)) return undefined
+function buscarPalabra(p: string) {
+  const literal = (texto: string) => texto.includes(p)
+  if (!/^[a-z-]{4,}$/.test(p)) return literal
   const propias = formas(p)
-  const grupo = equivalentes.find((g) => g.some((e) => propias.includes(e))) ?? []
-  return new RegExp(`\\b(${[...propias, ...grupo.flatMap(formas)].join('|')})\\b`)
+  const grupo = equivalentes.find((g) => g.some((e) => propias.includes(e)))
+  // Las formas que contienen la palabra ya las encuentra includes.
+  const otras = [...new Set(grupo ? [...propias, ...grupo.flatMap(formas)] : propias)].filter(
+    (v) => !v.includes(p),
+  )
+  if (!otras.length) return literal
+  const re = new RegExp(`\\b(${otras.join('|')})\\b`)
+  if (grupo) return (texto: string) => literal(texto) || re.test(texto)
+  // Sin sinónimos, singular y plural comparten al menos la raíz.
+  const raiz = p.replace(/(?:es|[as])$/, '')
+  return (texto: string) => texto.includes(raiz) && (literal(texto) || re.test(texto))
 }
 
 /** El texto, ya normalizado, tiene todas las palabras, en cualquier orden: «dni iberdrola» e «iberdrola dni». */
 export function contiene(buscadas: string[]) {
-  const patrones = buscadas.map(variantes)
-  return (texto: string) => buscadas.every((p, i) => texto.includes(p) || !!patrones[i]?.test(texto))
+  const patrones = buscadas.map(buscarPalabra)
+  return (texto: string) => patrones.every((encaja) => encaja(texto))
+}
+
+type Identidad = { nombre: string } & ({ empresa: string } | { id: string })
+
+export function esExacta(fila: Identidad, consulta: string) {
+  const id = 'empresa' in fila ? fila.empresa : fila.id
+  return id === consulta || palabras(fila.nombre).join(' ') === consulta
+}
+
+/** El orden de entrada se conserva dentro de cada grupo. */
+export function priorizarExactas<T extends Identidad>(filas: T[], consulta?: string) {
+  if (!consulta) return filas
+  const exactas: T[] = []
+  const otras: T[] = []
+  for (const fila of filas) {
+    if (esExacta(fila, consulta)) exactas.push(fila)
+    else otras.push(fila)
+  }
+  return exactas.length ? exactas.concat(otras) : filas
 }

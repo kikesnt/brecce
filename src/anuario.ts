@@ -25,7 +25,7 @@ function pausar() {
   clearTimeout(reloj)
   reloj = undefined
   reproducir.setAttribute('aria-pressed', 'false')
-  reproducir.setAttribute('aria-label', t('Reproducir', 'Reprodueix'))
+  reproducir.setAttribute('aria-label', 'Riproduci')
   mandos.classList.remove('en-marcha')
 }
 
@@ -33,7 +33,7 @@ function iniciar() {
   pausar()
   if (pagina === ultima) mostrar(0)
   reproducir.setAttribute('aria-pressed', 'true')
-  reproducir.setAttribute('aria-label', t('Pausar', 'Pausa'))
+  reproducir.setAttribute('aria-label', 'Pausa')
   mandos.classList.add('en-marcha')
   reloj = window.setTimeout(() => {
     mostrar(pagina + 1)
@@ -64,7 +64,7 @@ function mostrar(destino: number, inicial = false) {
   anterior.disabled = pagina === 0
   siguiente.setAttribute(
     'aria-label',
-    pagina === ultima ? t('Riprendere da capo', 'Riprendere da capo') : t('Siguiente', 'Següent'),
+    pagina === ultima ? t('Riprendere da capo', 'Riprendere da capo') : 'Avanti',
   )
   siguiente.classList.toggle('repetir', pagina === ultima)
   const hash = pagina ? '#' + escena.id : ''

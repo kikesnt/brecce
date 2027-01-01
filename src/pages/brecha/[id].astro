@@ -135,7 +135,7 @@ const ultimoDia = b.cronologia.at(-1)?.dia
     </p>
     <Pregunta {nombre} privacidad={b.privacidad} aviso={b.revisar ? undefined : b.aviso} />
     {b.certificaciones.map((c) => <Certificado certificado={c} />)}
-    <h2>{t('Fuentes', 'Fonts')}</h2>
+    <h2>{'Fonti'}</h2>
     <ul class="sources">
       {b.fuentes.map(([label, href]) => (
         <li>{href ? <Externo href={href}>{label}</Externo> : label}</li>
