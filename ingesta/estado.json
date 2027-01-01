@@ -784,6 +784,90 @@
         "ataque_ya_publicado"
       ],
       "fecha": "2027-01-01"
+    },
+    "https://www.msn.com/it-it/notizie/other/impennata-di-violazioni-dei-dati-personali-negli-ultimi-due-mesi-in-italia/ar-AA2kCTEu": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.quibrescia.it/cronaca/2027/01/01/attacco-hacker-ad-a2a-confermata-la-violazione-di-dati-personali-dei-clienti/858084/": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.affaritaliani.it/economia/attacco-hacker-ad-a2a-violati-dati-di-alcuni-clienti-lazienda-avvia-gli-accertamenti.html": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.t24economia.it/territori/attacco-hacker-regione-paralizzata-a-rischio-la-ripresa-delle-attivita-lunedi-4-gennaio": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.notizie.it/a2a-colpita-attacco-hacker-quali-conseguenze-servizi-dati/": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.055firenze.it/art/245962/attacco-informatico-alla-regione-disservizi-con-effetti-su-alcuni-servizi-sanitari": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.quotidiano.net/economia/attacco-hacker-ad-a2a-violati-i-dati-personali-dei-clienti-scatta-lallerta-truffe-v691i3ss": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.cdt.ch/news/kuhnenagel-vittima-di-un-attacco-informatico-448663": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.cybersecitalia.it/soggetti-nis-acn-al-via-dal-1-gennaio-2027-la-nuova-finestra-di-registrazione/74368/": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.cybersecitalia.it/ai-incidente-cyber-colpisce-alcuni-ambienti-sandbox-di-mistral-a-rischio-i-documenti-dei-clienti/74360/": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.cybersecitalia.it/belgio-un-grave-incidente-di-cybersicurezza-ha-colpito-il-governo-della-vallonia/74357/": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.cybersecitalia.it/anthropic-beccata-con-le-mani-nella-marmellata/74353/": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2027-01-01"
     }
   },
   "fichas": {
