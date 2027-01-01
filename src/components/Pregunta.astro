@@ -19,7 +19,7 @@ const textoSupresion = supresion(nombre, aviso, ca)
 ---
 
 <section class="pregunta" id="preguntar" aria-labelledby="preguntar-titulo">
-  <h2 id="preguntar-titulo">Chiedi a {nombre ?? 'l’azienda'} che cosa sa di te</h2>
+  <h2 id="preguntar-titulo">Chiedi {nombre ? `a ${nombre}` : 'all’azienda'} che cosa sa di te</h2>
   <p>
     Hai il diritto di sapere quali tuoi dati conserva, per che cosa li usa e se una violazione ti ha riguardato. In questo caso, anche quali conseguenze può avere e che cosa è stato fatto per ridurle. La risposta è gratuita e di regola deve arrivare entro un mese.
   </p>

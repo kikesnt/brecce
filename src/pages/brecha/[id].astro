@@ -142,7 +142,7 @@ const ultimoDia = b.cronologia.at(-1)?.dia
         <MismoSector brechas={delSector} />
       </>
     )}
-    <p class="note">{t('Ultima revisione della scheda:', 'Ultima revisione della scheda:')} <time datetime={b.revision}>{fecha(b.revision, false, ca)}</time>.</p>
+    <p class="note">{t('Ultimo aggiornamento della scheda:', 'Ultimo aggiornamento della scheda:')} <time datetime={b.revision}>{fecha(b.revision, false, ca)}</time>.</p>
     <p class="note">
       Vedi <a href={ruta('brechas', { anio: b.fecha.slice(0, 4) }, ca)}>{'violazioni del'} {b.fecha.slice(0, 4)}</a>,{' '}
       <a href={ruta('brechas', { riesgo: b.riesgo }, ca)}>{t('violazioni di rischio', 'violazioni di rischio')} {nivel(b.riesgo, ca).toLowerCase()}</a> o{' '}
