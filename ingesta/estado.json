@@ -897,13 +897,6 @@
       "url": "https://www.ilmessaggero.it/frosinone/frosinone_asl_graduatorie_chat_dati_riservati-9979585.html",
       "hechos": "Le graduatorie finali del Bando unico di mobilità interna sono state diffuse su WhatsApp senza autorizzazione. La FP Cgil ha sollevato preoccupazioni riguardo alla riservatezza dei dati dei dipendenti. L'Asl ha segnalato il caso alle autorità competenti."
     },
-    "codicilombardia|2026-12-22": {
-      "empresa": "codicilombardia",
-      "fecha": "2026-12-22",
-      "confirmado": false,
-      "url": "https://www.dietrolanotizia.eu/2026/12/codici-lombardia-dati-personali-attenzione-alle-truffe-due-le-verifiche-fondamentali-da-eseguire/",
-      "hechos": "CODICI Lombardia avverte i cittadini sui rischi di truffe legate all'esposizione dei dati personali. È fondamentale verificare l'autenticità delle comunicazioni ricevute dalle aziende riguardo ai dati esposti."
-    },
     "yazio|2026-12-29": {
       "empresa": "yazio",
       "fecha": "2026-12-29",
@@ -950,7 +943,6 @@
     "teamsystem": "TeamSystem",
     "agenziaregionaleperillavorodellemiliarom": "Agenzia Regionale per il Lavoro dell’Emilia-Romagna",
     "aslfrosinone": "Asl Frosinone",
-    "codicilombardia": "CODICI Lombardia",
     "yazio": "Yazio"
   },
   "revision": {}

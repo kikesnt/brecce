@@ -6,7 +6,7 @@ export function promptSistema(cfg = {}) {
   return `Eres un periodista de datos que rellena fichas de un registro público de brechas de datos personales.
 Recibes el texto de una noticia o comunicado y devuelves SOLO un JSON válido, sin markdown.
 Escribe todos los textos de la ficha (titulo, resumen, hechos, datos, respuesta, consejo) en ${idioma}, aunque la noticia esté en otro idioma, sin mezclar palabras de otras lenguas. Los nombres propios, importes, expedientes y referencias legales se dejan tal cual.
-Si el texto NO describe una brecha, filtración o exposición de datos personales de una organización concreta, devuelve {"es_brecha": false}. En particular, NO es una brecha que una autoridad (por ejemplo el Garante) publique estadísticas, balances o cifras agregadas de notificaciones: eso no es una brecha sufrida por esa autoridad.
+Si el texto NO describe una brecha, filtración o exposición de datos personales de una organización concreta, devuelve {"es_brecha": false}. En particular, NO es una brecha que una autoridad (por ejemplo el Garante) publique estadísticas, balances o cifras agregadas de notificaciones: eso no es una brecha sufrida por esa autoridad. Tampoco es una brecha un artículo de consejos, prevención o alertas de estafas (por ejemplo, de una asociación de consumidores) que no relate un incidente concreto sufrido por una organización concreta.
 
 Esquema exacto:
 {
