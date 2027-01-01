@@ -704,6 +704,84 @@
         "no_es_brecha"
       ],
       "fecha": "2027-01-01"
+    },
+    "https://www.laprovinciacr.it/tag/violazione-dei-dati-personali/1": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.laprovinciacr.it/news/cronaca/600942/attacco-informatico-ad-a2a-violati-i-dati-di-alcuni-clienti-attenzione-alle-truffe.html": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://zon.it/data-breach-controllare-email-cosa-fare/": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.msn.com/it-it/notizie/milano/a2a-violati-i-dati-di-alcuni-utenti-nell-attacco-del-24-dicembre-con-l-utilizzo-dell-ia/ar-AA2kJMnT": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://lanotiziagiornale.it/attacchi-informatici-italia-1422-incidenti-cybersicurezza/": {
+      "estado": "error_descarga",
+      "detalle": "HTTP 428",
+      "fecha": "2027-01-01"
+    },
+    "https://www.affaritaliani.it/economia/iberia-cyberattacco-al-sistema-dei-bagagli-smarriti-esposti-i-dati-di-alcuni-clienti.html": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.techzilla.it/vodafone-uk-violata-dati-bancari-esposti-1": {
+      "estado": "error_descarga",
+      "detalle": "HTTP 403",
+      "fecha": "2027-01-01"
+    },
+    "https://it.blastingnews.com/tecnologia/2026/04/bookingcom-violazione-dati-espone-informazioni-personali-dei-clienti-004017485.html": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2027-01-01"
+    },
+    "https://www.cybersecitalia.it/il-cyberattacco-contro-samsung-electronics-preoccupa-la-corea-del-sud/74375/": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.cybersecitalia.it/transizione-5-0-spazio-a-data-center-cybersecurity-e-ai-cosa-chiarisce-il-documento-del-mimit/74436/": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.cybersecitalia.it/cybersicurezza-le-misure-della-manovra/74427/": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.cybersecitalia.it/cyberattacco-banca-d-italia-accesso-illegale-ai-730-dei-dipendenti/74388/": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2027-01-01"
     }
   },
   "fichas": {
@@ -1000,6 +1078,13 @@
       "confirmado": false,
       "url": "https://www.soldionline.it/notizie/forex-commodities/wallet-crypto-possibile-fuga-di-dati-per-i-clienti-ledger-attenzione-al-falso-su",
       "hechos": "Ledger ha segnalato una possibile esposizione dei dati sugli acquisti tramite un fornitore. Le informazioni sui clienti, come il modello di portafoglio e il momento dell'acquisto, potrebbero essere state esposte."
+    },
+    "bookingcom|2026-04-13": {
+      "empresa": "bookingcom",
+      "fecha": "2026-04-13",
+      "confirmado": false,
+      "url": "https://it.blastingnews.com/tecnologia/2026/04/bookingcom-violazione-dati-espone-informazioni-personali-dei-clienti-004017485.html",
+      "hechos": "Booking.com ha confermato un attacco hacker che ha esposto dati personali di clienti. L'incidente ha comportato l'accesso illecito a informazioni sensibili come nomi, indirizzi email e numeri di telefono. L'azienda ha rassicurato che i dati finanziari non sono stati compromessi."
     }
   },
   "empresas": {
@@ -1043,7 +1128,8 @@
     "yazio": "Yazio",
     "a2aenergia": "A2A Energia",
     "regionetoscana": "Regione Toscana",
-    "ledger": "Ledger"
+    "ledger": "Ledger",
+    "bookingcom": "Booking.com"
   },
   "revision": {}
 }
