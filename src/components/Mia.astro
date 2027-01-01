@@ -10,5 +10,6 @@ interface Props {
 <p class="mia">
   <button class="boton secundario" type="button" data-mia={Astro.props.id} hidden>{t('Aggiungi alle mie aziende', 'Aggiungi alle mie aziende')}</button>
   <a id="ver-mias" href={enlace('/mis-empresas/')} hidden>{t('Vedi quali tuoi dati possono essere incrociati', 'Vedi quali tuoi dati possono essere incrociati')}</a>
+  <span role="status" id="estado-mia"></span>
   <small hidden>Si salva solo sul tuo dispositivo. Non viene inviato a Internet.</small>
 </p>

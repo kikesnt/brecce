@@ -18,6 +18,7 @@ import Mia from '../../components/Mia.astro'
 import MismoSector from '../../components/MismoSector.astro'
 import Pregunta from '../../components/Pregunta.astro'
 import { cercanas } from '../../data/cercanas'
+import { datosCruzables } from '../../data/cruce'
 import { claveSector, esInstitucion, ruta } from '../../data/filtros'
 import { datosConGuia, nombreDato } from '../../data/guias'
 import { avisoDel, fecha } from '../../data/registro'
@@ -25,6 +26,7 @@ import { de, descripcionBrecha, tituloBrecha } from '../../data/textos'
 import { idioma, esCa, sectorLocal, nivel } from '../../data/idioma'
 
 const { ca, t, enlace } = idioma(Astro.url)
+const iconos = new Map(datosCruzables(ca).map(({ letra, icono }) => [letra, icono]))
 const pasos = {
   salud: t('Conferma qualsiasi richiesta di informazioni con il tuo centro di salute.', 'Conferma qualsiasi richiesta di informazioni con il tuo centro di salute.'),
   dni: t('Salva l\'avviso e controlla se ricevi contratti che non hai richiesto.', 'Salva l\'avviso e controlla se ricevi contratti che non hai richiesto.'),
@@ -109,11 +111,18 @@ const ultimoDia = b.cronologia.at(-1)?.dia
     <Parrafos texto={b.consejo} destacados={b.destacados} />
     {b.expuestos.length > 0 && (
       <>
-        <p>Segui i passi in base al dato esposto:</p>
-        <ul class="guias-ficha">
+        <p>Comincia da qui, in base al dato esposto. In ogni guida trovi tutti i passi.</p>
+        <ul class="lista-guias guias-ficha">
           {b.expuestos.map((d) => (
             <li>
-              <a href={enlace(datosConGuia[d].ruta)}>{nombreDato(d, ca)}</a> · {pasos[d]}
+              <a href={enlace(datosConGuia[d].ruta)}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={iconos.get(datosConGuia[d].letra)} />
+                </svg>
+                <strong>{nombreDato(d, ca)}</strong>
+                <span>{pasos[d]}</span>
+                <Icon name="arrow" />
+              </a>
             </li>
           ))}
         </ul>

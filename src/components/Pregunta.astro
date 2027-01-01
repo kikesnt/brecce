@@ -4,6 +4,7 @@ import Icon from './Icon.astro'
 import { asuntoSupresion, correo, modello, solicitud, supresion } from '../data/pregunta'
 import { aEntitat } from '../data/textos'
 import { idioma } from '../data/idioma'
+import type { SvgIconName } from '../data/iconos'
 
 const { ca, t } = idioma(Astro.url)
 interface Props {
@@ -16,13 +17,25 @@ interface Props {
 const { nombre, privacidad, aviso } = Astro.props
 const texto = solicitud(nombre, aviso, ca)
 const textoSupresion = supresion(nombre, aviso, ca)
+const derechos: { icono: SvgIconName; titulo: string; detalle: string }[] = [
+  { icono: 'dato', titulo: 'Quali tuoi dati conserva', detalle: 'E per che cosa li usa.' },
+  { icono: 'risk', titulo: 'Se una violazione ti ha riguardato', detalle: 'Quali conseguenze può avere e che cosa è stato fatto per ridurle.' },
+  { icono: 'calendar', titulo: 'Gratis ed entro un mese', detalle: 'È il termine di regola.' },
+]
 ---
 
 <section class="pregunta" id="preguntar" aria-labelledby="preguntar-titulo">
   <h2 id="preguntar-titulo">Chiedi {nombre ? `a ${nombre}` : 'all’azienda'} che cosa sa di te</h2>
-  <p>
-    Hai il diritto di sapere quali tuoi dati conserva, per che cosa li usa e se una violazione ti ha riguardato. In questo caso, anche quali conseguenze può avere e che cosa è stato fatto per ridurle. La risposta è gratuita e di regola deve arrivare entro un mese.
-  </p>
+  <p>Hai il diritto di saperlo. Il testo è già scritto: metti il tuo nome e invialo.</p>
+  <ul class="derechos">
+    {derechos.map(({ icono, titulo, detalle }) => (
+      <li>
+        <Icon name={icono} size={20} />
+        <strong>{titulo}</strong>
+        <span>{detalle}</span>
+      </li>
+    ))}
+  </ul>
   <div class="botones">
     {privacidad && (
       <a class="boton" href={correo(privacidad, texto, undefined)}>
@@ -42,27 +55,42 @@ const textoSupresion = supresion(nombre, aviso, ca)
   <details>
     <summary>{t('Vedi il testo', 'Vedi il testo')}</summary>
     <pre id="solicitud">{texto}</pre>
+    <p class="nota">È basato sul <Externo href={modello}>modello del Garante</Externo>.</p>
   </details>
-  <p class="nota">
-    {t('È basato sul', 'È basato sul')} <Externo href={modello}>{t('modello del Garante', 'modello del Garante')}</Externo>. Scrivi dall’email con cui l’azienda ti conosce e aggiungi il tuo nome. Non inviare copia di un documento se non te la chiedono con un motivo. Se non risponde entro un mese, puoi{' '}
-    <Externo href="https://www.garanteprivacy.it">presentare un reclamo al Garante</Externo>.
-  </p>
 
-  <h3>Se non sei più cliente, chiedi la cancellazione dei tuoi dati</h3>
-  <p>
-    {t('Se non ne ha più bisogno, deve eliminarli. Se la legge lo obbliga a conservarne alcuni, come le fatture, deve dirti quali e bloccarli affinché nessuno li utilizzi nel frattempo.', 'Se non ne ha più bisogno, deve eliminarli. Se la legge lo obbliga a conservarne alcuni, come le fatture, deve dirti quali e bloccarli affinché nessuno li utilizzi nel frattempo.')}
-  </p>
-  <div class="botones">
-    {privacidad && (
-      <a class="boton secundario" href={correo(privacidad, textoSupresion, asuntoSupresion)}>
-        <Icon name="mail" size={17} /> {t('Chiedere che vengano cancellati i miei dati', 'Chiedere che vengano cancellati i miei dati')}
-      </a>
-    )}
-    <button class="boton secundario" type="button" data-copiar="supresion" hidden>Copia il testo</button>
+  <div class="consejos">
+    <div>
+      <h3>Prima di inviarlo</h3>
+      <ul>
+        <li>Scrivi dall’email con cui l’azienda ti conosce.</li>
+        <li>Non inviare copia di un documento se non te la chiedono con un motivo.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Se non risponde entro un mese</h3>
+      <ul>
+        <li>Puoi <Externo href="https://www.garanteprivacy.it">presentare un reclamo al Garante</Externo>.</li>
+      </ul>
+    </div>
   </div>
-  <details>
-    <summary>Vedi il testo</summary>
-    <pre id="supresion">{textoSupresion}</pre>
+
+  <details class="borrado">
+    <summary>
+      <h3>Se non sei più cliente, chiedi la cancellazione dei tuoi dati</h3>
+    </summary>
+    <p>Se non ne ha più bisogno, deve eliminarli. Se la legge lo obbliga a conservarne alcuni, come le fatture, deve dirti quali e bloccarli affinché nessuno li utilizzi nel frattempo.</p>
+    <p>Se sei ancora cliente, prima dovrai chiudere il rapporto.</p>
+    <div class="botones">
+      {privacidad && (
+        <a class="boton secundario" href={correo(privacidad, textoSupresion, asuntoSupresion)}>
+          <Icon name="mail" size={17} /> Chiedi la cancellazione dei miei dati
+        </a>
+      )}
+      <button class="boton secundario" type="button" data-copiar="supresion" hidden>Copia il testo</button>
+    </div>
+    <details>
+      <summary>Vedi il testo</summary>
+      <pre id="supresion">{textoSupresion}</pre>
+    </details>
   </details>
-  <p class="nota">Se sei ancora cliente, prima dovrai chiudere il rapporto.</p>
 </section>

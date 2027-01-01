@@ -46,8 +46,11 @@ if (marcar) {
   }
   marcar.addEventListener('click', () => {
     const ids = leerMias()
-    guardarMias(ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id])
-    pintar()
+    const guardado = guardarMias(ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id])
+    document.getElementById('estado-mia')!.textContent = guardado
+      ? ''
+      : 'Non è stato possibile salvare la modifica in questo browser.'
+    if (guardado) pintar()
   })
   pintar()
   marcar.hidden = false

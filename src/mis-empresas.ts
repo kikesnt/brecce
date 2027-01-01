@@ -205,7 +205,9 @@ function encontrar(texto: string) {
   const guardadas = new Set(leerMias())
   const libres = catalogo.filter((e) => !guardadas.has(e.id))
   const empieza = (e: Empresa) =>
-    e.texto.startsWith(buscado) ? 0 : e.texto.includes(' ' + buscado) ? 1 : 2
+    e.id === buscado || e.texto === buscado
+      ? -1
+      : e.texto.startsWith(buscado) ? 0 : e.texto.includes(' ' + buscado) ? 1 : 2
   return libres
     .filter(coincide(texto))
     .sort((a, b) => empieza(a) - empieza(b) || a.nombre.localeCompare(b.nombre, lang))
@@ -258,7 +260,10 @@ function anadir(id: string) {
 }
 
 function quitar(id: string) {
-  guardarMias(leerMias().filter((i) => i !== id))
+  if (!guardarMias(leerMias().filter((i) => i !== id))) {
+    estado.textContent = sinGuardar
+    return
+  }
   pintar()
   estado.textContent = `Abbiamo rimosso ${empresas.get(id)!.nombre}.`
   // El botón pulsado ya no existe: el foco pasa al título de la lista o al buscador.
@@ -280,7 +285,10 @@ campo.addEventListener('input', buscar)
 $('vaciar').addEventListener('click', () => {
   if (!confirm(t('Eliminare la lista di questo browser?', 'Eliminare la lista di questo browser?')))
     return
-  guardarMias([])
+  if (!guardarMias([])) {
+    estado.textContent = sinGuardar
+    return
+  }
   pintar()
   estado.textContent = t('Abbiamo eliminato la lista.', 'Abbiamo eliminato la lista.')
   campo.focus()
