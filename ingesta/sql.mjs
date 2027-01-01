@@ -129,7 +129,8 @@ export function sentenciasFicha(ficha) {
     sqlTexto(ficha.revisar),
     sqlTexto(ficha.expuestos.join(',')),
     'NULL', 'NULL', 'NULL', 'NULL', '0',
-    'NULL', 'NULL',
+    // Fecha fija: si queda NULL, cada compilación la rellena con su hora y todo sale como nuevo.
+    sqlTexto(new Date().toISOString().slice(0, 19) + 'Z'), 'NULL',
   ]
   filas.push(
     `INSERT OR IGNORE INTO brechas (${brechaCols.join(', ')}) VALUES (${brechaVals.join(', ')});`

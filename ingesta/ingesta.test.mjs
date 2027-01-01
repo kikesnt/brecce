@@ -201,3 +201,9 @@ test('un nombre que empieza igual («A2A Energia» tras «A2A») no publica el m
   })
   assert.equal(resumen.publicados, 1)
 })
+
+test('la fecha de alta queda escrita en la migración, no la pone la base de datos', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'brechas-auto-alta-'))
+  const resumen = await ejecutar({ pais: 'italia', simulado: true, salida: join(dir, 'migrations'), estado: join(dir, 'estado.json'), hoy: '2026-12-31' })
+  assert.match(readFileSync(resumen.migracion.ruta, 'utf8'), /, '\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', NULL\);/)
+})
