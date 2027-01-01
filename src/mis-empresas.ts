@@ -63,7 +63,7 @@ const nombrar = (lista: Empresa[]) =>
   unir
     .formatToParts(lista.map((e) => e.id))
     .map(({ type, value }) =>
-      type === 'element' ? enlace(`/empresa/${value}/`, empresas.get(value)!.nombre) : value,
+      type === 'element' ? enlace(`/azienda/${value}/`, empresas.get(value)!.nombre) : value,
     )
 
 const detallaContacto = (e: Empresa) => e.casos.some((c) => /[eoa]/.test(c.letras))
@@ -170,7 +170,7 @@ function pintar() {
           crear(
             'div',
             { className: 'caso' },
-            crear('h3', {}, enlace(`/brecha/${id}-${caso.fecha}/`, nombre)),
+            crear('h3', {}, enlace(`/violazione/${id}-${caso.fecha}/`, nombre)),
             crear('p', {}, caso.resumen),
             crear('p', { className: 'pie' }, avisoDel(caso.fecha, ca) + fecha(caso.fecha, true, ca)),
           ),
@@ -187,7 +187,7 @@ function pintar() {
       ),
   )
   $('preguntas').replaceChildren(
-    ...lista.map((e) => crear('li', {}, enlace(`/empresa/${e.id}/#preguntar`, pintarLogo(e), e.nombre))),
+    ...lista.map((e) => crear('li', {}, enlace(`/azienda/${e.id}/#preguntar`, pintarLogo(e), e.nombre))),
   )
 }
 

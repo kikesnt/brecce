@@ -203,5 +203,7 @@ export function textosListado(
   )
   const enItalia = titulo + ' in Italia'
   const pagina = filtros.q || (filtros.anio && filtros.riesgo) || enItalia.length > limites.titulo ? titulo : enItalia
-  return { titulo, pagina, total, descripcion }
+  // Sin filtros, el título de buscador usa las palabras con las que se busca en Italia.
+  const portadaLista = vista === 'brechas' && !detalle && !filtros.q
+  return { titulo, pagina: portadaLista ? 'Data breach in Italia: tutte le violazioni di dati' : pagina, total, descripcion }
 }

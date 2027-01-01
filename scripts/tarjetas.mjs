@@ -1,3 +1,4 @@
+import { sinIdioma } from '../src/data/idioma.ts'
 import { createHash } from 'node:crypto'
 import { availableParallelism } from 'node:os'
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
@@ -267,7 +268,7 @@ export async function tarjetas({ dir, registro }) {
         .filter(([vista]) => recuento[vista])
         .map(([vista, nombre, una]) =>
           resumen(
-            ruta(vista, filtros),
+            sinIdioma(ruta(vista, filtros)),
             nombre + t(' con violazioni ', '') + detalle,
             recuento[vista] === 1 ? una : recuento[vista] + ' ' + nombre.toLowerCase(),
           ),
@@ -313,7 +314,7 @@ export async function tarjetas({ dir, registro }) {
       ),
       ...[...Map.groupBy(brechas, (b) => b.fecha.slice(0, 4))].flatMap(([anio, casos]) => [
         resumen(
-          ruta('brechas', { anio }),
+          sinIdioma(ruta('brechas', { anio })),
           t('Violazioni di dati del ', '') + anio,
           contar(casos),
         ),
@@ -323,7 +324,7 @@ export async function tarjetas({ dir, registro }) {
         const casos = brechas.filter((b) => b.riesgo === riesgo)
         const nivel = t('di rischio ', '') + riesgoLocal(riesgo, ca).toLowerCase()
         return [
-          resumen(ruta('brechas', { riesgo }), t('Violazioni ', '') + nivel, contar(casos)),
+          resumen(sinIdioma(ruta('brechas', { riesgo })), t('Violazioni ', '') + nivel, contar(casos)),
           ...listas({ riesgo }, nivel, casos),
         ]
       }),
@@ -331,7 +332,7 @@ export async function tarjetas({ dir, registro }) {
         const sector = claveSector(nombre)
         return [
           resumen(
-            ruta('brechas', { sector }),
+            sinIdioma(ruta('brechas', { sector })),
             t('Violazioni del settore ', '') + sectorLocal(nombre, ca),
             contar(casos),
           ),
@@ -345,7 +346,7 @@ export async function tarjetas({ dir, registro }) {
         const detalle = 'con ' + categoria.conEs
         return [
           resumen(
-            ruta('brechas', { dato }),
+            sinIdioma(ruta('brechas', { dato })),
             t('Violazioni ', '') + detalle,
             contar(casos),
           ),
@@ -354,7 +355,7 @@ export async function tarjetas({ dir, registro }) {
       }),
       ...[brechas.filter((b) => historial.get(b.empresa).length > 1)].flatMap((casos) => [
         resumen(
-          ruta('brechas', { reiteradas: true }),
+          sinIdioma(ruta('brechas', { reiteradas: true })),
           t('Organizzazioni con più violazioni', ''),
           contar(casos),
         ),

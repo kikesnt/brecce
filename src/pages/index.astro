@@ -31,8 +31,8 @@ const { brechas, empresas, instituciones } = recuento
 ---
 
 <Layout
-  title={'Registro delle violazioni di dati in Italia'}
-  description={`${brechas} violazioni di dati di ${empresas} aziende e ${instituciones} enti in Italia. Cerca un nome e scopri che cosa è stato esposto.`}
+  title={'Data breach in Italia: registro delle violazioni di dati'}
+  description={`Data breach e furti di dati in Italia: ${brechas} violazioni di dati di ${empresas} aziende e ${instituciones} enti. Cerca un nome e scopri che cosa è stato esposto.`}
   items={ultimas.map((b) => '/brecha/' + slug(b) + '/')}
   {revision}
   transiciones

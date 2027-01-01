@@ -6,7 +6,7 @@ import Icon from './Icon.astro'
 import Huella from './Huella.astro'
 import Transiciones from './Transiciones.astro'
 import { autor } from '../data/autor'
-import { idioma } from '../data/idioma'
+import { idioma, sinIdioma } from '../data/idioma'
 import { hermanos } from '../data/hermanos'
 import { iconosLista, icons, type SvgIconName } from '../data/iconos'
 import { fecha } from '../data/registro'
@@ -44,12 +44,12 @@ const { anuario } = Astro.props
 const origin = Astro.site!.origin
 const error = Astro.response.status === 404 || /^\/404\/?$/.test(Astro.url.pathname)
 const { ca, lang, t, enlace } = idioma(error ? { pathname: Astro.originPathname } : Astro.url)
-const original = error ? '/' : Astro.url.pathname
+const original = error ? '/' : sinIdioma(Astro.url.pathname)
 const path = original.endsWith('/') ? original : original + '/'
 const home = path === '/'
 const absolute = (ruta: string) => origin + enlace(ruta)
 const canonical = absolute(path)
-const image = origin + (home ? '/registro.png' : '/og' + (imagePath ?? path).slice(0, -1) + '.png')
+const image = origin + (home ? '/registro.png' : '/og' + sinIdioma(imagePath ?? path).slice(0, -1) + '.png')
 const lema = 'Registro pubblico delle violazioni di dati personali in Italia'
 const imageAlt = home ? 'brecce.org · ' + lema : article ? article.company + ' · ' + article.headline : title
 const publisher = {
@@ -228,7 +228,7 @@ const actual = (href: string) =>
     <link rel="icon" href="/favicon.ico?v=6" sizes="48x48" />
     <link rel="icon" href="/icon.svg?v=6" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon-192.png?v=6" />
-    <link rel="manifest" href={enlace('/site.webmanifest?v=8')} />
+    <link rel="manifest" href={enlace('/site.webmanifest?v=9')} />
     {noindex ? (
       <meta name="robots" content="noindex" />
     ) : (

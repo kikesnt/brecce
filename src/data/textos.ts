@@ -24,12 +24,12 @@ export function tituloBrecha(
   // La misma entidad puede notificar varios incidentes incluso en el mismo mes.
   if (total > 1) {
     const corta = dia.split('-').reverse().join('/')
-    return elegir(limites.titulo, `${nombre}: violazione di dati (${corta})`, `${nombre} (${corta})`)
+    return elegir(limites.titulo, `${nombre}: data breach (${corta})`, `${nombre} (${corta})`)
   }
   return elegir(
     limites.titulo,
-    `${nombre}: violazione di dati (${anio}), cosa fare`,
-    `${nombre}: violazione di dati (${anio})`,
+    `${nombre}: data breach ${anio}, cosa fare`,
+    `${nombre}: data breach (${anio})`,
     `${nombre} (${anio}) · ${resumen}`,
     `${nombre} (${anio})`,
   )
@@ -44,9 +44,8 @@ export function descripcionBrecha({ hechos, titulo }: Pick<Brecha, 'hechos' | 't
 export const tituloEmpresa = (nombre: string, _ca = false) =>
   elegir(
     limites.titulo,
-    `Violazioni di dati di ${nombre}: cronologia e dati coinvolti`,
-    `Violazioni di dati di ${nombre}`,
-    `${nombre}: violazioni`,
+    `${nombre}: data breach e violazioni di dati`,
+    `${nombre}: data breach`,
   )
 
 const lista = /* @__PURE__ */ new Intl.ListFormat('it')

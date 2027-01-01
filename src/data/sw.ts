@@ -4,7 +4,7 @@
  * Cada compilación cambia el nombre de la caché y así se renueva.
  */
 export const codigoSw = (version: string) => `const cache = 'sin-conexion-${version}'
-const pagina = '/sin-conexion/'
+const pagina = '/senza-connessione/'
 
 addEventListener('install', (e) => {
   skipWaiting()

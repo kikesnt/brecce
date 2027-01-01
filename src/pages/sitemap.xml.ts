@@ -1,3 +1,4 @@
+import { localizar } from '../data/idioma'
 import type { APIRoute } from 'astro'
 import { brechas } from 'virtual:registro-estatico'
 import { categoriasDato, claveDeCategoria, expone } from '../data/categorias'
@@ -54,7 +55,7 @@ export const GET: APIRoute = ({ site }) => {
   const urls = paths
     .map(
       ([path, fecha]) =>
-        `<url><loc>${origin}${path}</loc>${fecha ? `<lastmod>${fecha}</lastmod>` : ''}</url>`,
+        `<url><loc>${origin}${localizar(path, false)}</loc>${fecha ? `<lastmod>${fecha}</lastmod>` : ''}</url>`,
     )
   return new Response(
     `<?xml version="1.0" encoding="UTF-8"?>

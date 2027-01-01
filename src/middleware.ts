@@ -1,7 +1,7 @@
 import { defineMiddleware } from 'astro:middleware'
 import { waitUntil } from 'cloudflare:workers'
 import { version } from './data/almacen'
-import { sinIdioma } from './data/idioma'
+import { sinIdioma, localizar } from './data/idioma'
 import { ordenDe } from './data/columnas'
 import type { Vista } from './data/filtros'
 import { origenTurnstile } from './data/turnstile'
@@ -177,6 +177,14 @@ export const onRequest = defineMiddleware(async ({ isPrerendered, request, url }
     return new Response(null, {
       status: 404,
       headers: { ...cabeceras, 'Cache-Control': 'public, max-age=86400' },
+    })
+  }
+  // Las URL antiguas en español pasan a su forma italiana.
+  const italiana = localizar(url.pathname, false)
+  if (italiana !== url.pathname) {
+    return new Response(null, {
+      status: 301,
+      headers: { ...cabeceras, Location: italiana + url.search, 'Cache-Control': 'public, max-age=86400' },
     })
   }
   const ruta = sinIdioma(url.pathname)

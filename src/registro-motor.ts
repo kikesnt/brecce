@@ -18,17 +18,12 @@ import { contiene, palabras, priorizarExactas } from './data/busqueda'
 import { cabecera, expandir, type IndiceBusqueda } from './data/indice-busqueda'
 import { filasBrechas, filasEmpresas, gruposExplorar, pestanas } from './data/filas'
 import { categoriaPorClave, expone } from './data/categorias'
-import { enCa, sinIdioma, idioma } from './data/idioma'
+import { sinIdioma, idioma } from './data/idioma'
 import { sinResultados } from './data/sin-resultados'
 import { conMarca } from './data/textos'
 
 const { ca, enlace } = idioma(location)
 const inicio = enlace('/')
-const cambio = document.querySelector<HTMLAnchorElement>('#idioma')!
-function actualizarIdioma(url: string) {
-  const es = sinIdioma(url)
-  cambio.href = ca ? es : enCa(es)
-}
 const buscador = document.querySelector<HTMLFormElement>('#buscador')!
 const campo = <T extends HTMLElement>(id: string) => buscador.querySelector<T>('#' + id)!
 const buscar = campo<HTMLInputElement>('buscar')
@@ -237,14 +232,6 @@ function aplicarSeo(descripcion: string, noindex: boolean, canonical: string) {
     robots.name = 'robots'
     robots.content = 'max-image-preview:large'
     frag.append(link, robots)
-    const es = sinIdioma(new URL(canonical).pathname)
-    for (const [hreflang, href] of Object.entries({ es, ca: enCa(es), 'x-default': es })) {
-      const alternativo = document.createElement('link')
-      alternativo.rel = 'alternate'
-      alternativo.hreflang = hreflang
-      alternativo.href = href
-      frag.append(alternativo)
-    }
   }
   document.head.append(frag)
 }
@@ -270,7 +257,6 @@ const guardarPortada = () => {
       document.title = titulo
       buscador.action = ruta('brechas', {}, ca)
       fijarOrden()
-      actualizarIdioma(url)
       aplicarSeo(descripcion, false, canonical)
       document.querySelector<HTMLElement>('.todas')!.hidden = false
       actual = url
@@ -352,7 +338,6 @@ export async function actualizar(
   document.getElementById('total')!.textContent = total
   document.title = conMarca(pagina)
   aplicarSeo(descripcion, noindex, canonical)
-  actualizarIdioma(url)
   buscador.action = ruta(vistaFinal, {}, ca)
   marcarMenu(vistaFinal)
   fijarOrden(filtrosFinal.orden)

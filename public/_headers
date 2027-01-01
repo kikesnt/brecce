@@ -5,34 +5,34 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
-/brecha/*
+/violazione/*
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/empresa/*
+/azienda/*
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /2026/
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/aviso-legal/
+/avviso-legale/
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /conectar/
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/criterios/
+/criteri/
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /cve/
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /estadisticas/
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/manifiesto/
+/manifesto/
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/guias/*
+/guide/*
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/mis-empresas/
+/le-mie-aziende/
   Cross-Origin-Opener-Policy: same-origin
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/plazos/
+/tempi/
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/proveedores/
+/fornitori/
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/sanciones/
+/sanzioni/
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /rss.xml
   Content-Type: application/rss+xml; charset=utf-8

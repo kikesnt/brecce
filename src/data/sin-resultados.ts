@@ -42,7 +42,7 @@ export function sinResultados(
       ? `<p class="sugerencia"><a href="${esc(ruta('brechas', { q }, ca))}">${t('Rimuovi i filtri', 'Rimuovi i filtri')}</a> ${t('e vedere', 'e vedere')} ${cuantas(sinFiltros, 'brechas', ca)}</p>`
       : '') +
     t(
-      '<p>Questo non significa che non ci sia stata: raccogliamo solo i casi che siamo riusciti a documentare. Se hai ricevuto un avviso o conosci una fonte, <a href="/avisar/">raccontacelo</a>.</p>',
+      '<p>Questo non significa che non ci sia stata: raccogliamo solo i casi che siamo riusciti a documentare. Se hai ricevuto un avviso o conosci una fonte, <a href="/segnala/">raccontacelo</a>.</p>',
       '<p>Questo non significa che non ce ne siano stati. Raccogliamo solo i casi che siamo riusciti a documentare. Se hai ricevuto un avviso o conosci una fonte, <a href="/ca/avisar/">explica’ns-ho</a>.</p>',
     ) +
     `<p><a href="${todas}">${t('Vedi tutto il registro', 'Vedi tutto il registro')}</a></p></div>`

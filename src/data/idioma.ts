@@ -86,11 +86,43 @@ const filtrosCa: string[][] = [
   ]),
 ]
 
-const diccionario = (invertir: boolean) => {
+// URL públicas en italiano. El código sigue usando los nombres internos.
+const seccionesIt = {
+  brechas: 'violazioni',
+  brecha: 'violazione',
+  empresas: 'aziende',
+  empresa: 'azienda',
+  instituciones: 'enti',
+  guias: 'guide',
+  proveedores: 'fornitori',
+  sanciones: 'sanzioni',
+  plazos: 'tempi',
+  'mis-empresas': 'le-mie-aziende',
+  manifiesto: 'manifesto',
+  criterios: 'criteri',
+  'aviso-legal': 'avviso-legale',
+  avisar: 'segnala',
+  'sin-conexion': 'senza-connessione',
+}
+const guiasIt = {
+  salud: 'dati-sanitari',
+  dni: 'codice-fiscale',
+  tarjeta: 'carta-di-credito',
+  contrasena: 'password',
+  telefono: 'email-telefono',
+}
+const filtrosIt: string[][] = [
+  ['reiteradas', 'ripetute'],
+  ...Object.entries(riesgosIt).map(([es, it]) => ['riesgo-' + claveSector(es), 'rischio-' + claveSector(it)]),
+  ...Array.from(sectoresIt, ([es, it]) => ['sector-' + claveSector(es), 'settore-' + claveSector(it)]),
+]
+
+type Tablas = [Record<string, string>, Record<string, string>, string[][]]
+const diccionario = ([enSecciones, enGuias, enFiltros]: Tablas, invertir: boolean) => {
   const tabla = (pares: string[][]) => new Map(pares.map(([es, ca]) => (invertir ? [ca, es] : [es, ca])))
-  const secciones = tabla(Object.entries(seccionesCa))
-  const guias = tabla(Object.entries(guiasCa))
-  const filtros = tabla(filtrosCa)
+  const secciones = tabla(Object.entries(enSecciones))
+  const guias = tabla(Object.entries(enGuias))
+  const filtros = tabla(enFiltros)
   return (ruta: string) => {
     const corte = ruta.search(/[?#]/)
     const partes = (corte < 0 ? ruta : ruta.slice(0, corte)).split('/')
@@ -104,14 +136,16 @@ const diccionario = (invertir: boolean) => {
   }
 }
 
-const alCatalan = diccionario(false)
-const alCastellano = diccionario(true)
+const alCatalan = diccionario([seccionesCa, guiasCa, filtrosCa], false)
+const alCastellano = diccionario([seccionesCa, guiasCa, filtrosCa], true)
+const alItaliano = diccionario([seccionesIt, guiasIt, filtrosIt], false)
+const delItaliano = diccionario([seccionesIt, guiasIt, filtrosIt], true)
 export const esCa = (_ruta: string) => false
-export const sinIdioma = (ruta: string) => (esCa(ruta) ? alCastellano(ruta.slice(3) || '/') : ruta)
+export const sinIdioma = (ruta: string) => (esCa(ruta) ? alCastellano(ruta.slice(3) || '/') : delItaliano(ruta))
 
 /** Solo para destinos internos de la web. Los recursos y las API conservan su URL. */
 export const enCa = (ruta: string) => '/ca' + alCatalan(ruta)
-export const localizar = (ruta: string, ca: boolean) => (ca ? enCa(ruta) : ruta)
+export const localizar = (ruta: string, ca: boolean) => (ca ? enCa(ruta) : alItaliano(ruta))
 export const elegirIdioma = (ca: boolean) => (es: string, cat: string) => (ca ? cat : es)
 export function idioma({ pathname }: { pathname: string }) {
   const ca = esCa(pathname)

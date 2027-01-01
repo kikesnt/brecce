@@ -36,7 +36,7 @@
   "shortcuts": [
     {
       "name": "Violazioni",
-      "url": "/brechas/",
+      "url": "/violazioni/",
       "icons": [
         {
           "src": "/icon-192.png?v=6",
@@ -46,7 +46,7 @@
     },
     {
       "name": "Le mie aziende",
-      "url": "/mis-empresas/",
+      "url": "/le-mie-aziende/",
       "icons": [
         {
           "src": "/icon-192.png?v=6",
@@ -56,7 +56,7 @@
     },
     {
       "name": "Segnala una violazione",
-      "url": "/avisar/",
+      "url": "/segnala/",
       "icons": [
         {
           "src": "/icon-192.png?v=6",
