@@ -628,6 +628,82 @@
       "estado": "error_descarga",
       "detalle": "HTTP 403",
       "fecha": "2026-12-31"
+    },
+    "https://www.valledaostaglocal.it/2026/12/31/leggi-notizia/argomenti/attualita-2/articolo/attacco-informatico-ad-a2a-rubati-i-dati-dei-clienti-quali-rischi-anche-per-la-gestione-dei-rifiut.html": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2027-01-01"
+    },
+    "https://www.fanpage.it/innovazione/tecnologia/attacco-hacker-ad-a2a-rubati-nomi-mail-telefoni-e-dati-di-accesso-allarea-clienti-e-app/": {
+      "estado": "error_descarga",
+      "detalle": "HTTP 403",
+      "fecha": "2027-01-01"
+    },
+    "https://www.t24economia.it/territori/attacco-informatico-alla-regione-disservizi-nella-sanita": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2027-01-01"
+    },
+    "https://www.quibrescia.it/cronaca/2026/12/31/attacco-ad-a2a-sottratti-dati-dei-clienti-sito-e-app-ancora-bloccati/858045/": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.rainews.it/tgr/toscana/articoli/2026/12/attacco-informatico-alla-regione-disservizi-in-sanita-7dacb29d-68c7-4125-9b87-fae66a7b1b19.html": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.rsi.ch/info/svizzera/Fuga-di-dati-da-Ikea-coinvolti-723%E2%80%99000-utenti-elvetici--4337551.html": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://it.blastingnews.com/telefonia/2026/05/trump-mobile-sotto-accusa-dati-personali-dei-clienti-esposti-online-004036859.html": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.soldionline.it/notizie/forex-commodities/wallet-crypto-possibile-fuga-di-dati-per-i-clienti-ledger-attenzione-al-falso-su": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2027-01-01"
+    },
+    "https://ilsalvagente.it/2026/12/18/smart-toys-e-giocattoli-con-ia-i-consigli-del-garante-privacy-per-evitare-truffe-on-line-e-fuga-di-immagini/": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.cybersecitalia.it/verificate-i-piani-di-emergenza/74463/": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.cybersecitalia.it/lalert-di-palazzo-chigi-a-pa-e-imprese-verifiche-ai-piani-di-emergenza-in-6-giorni-101-cyberattacchi/74454/": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2027-01-01"
+    },
+    "https://www.cybersecitalia.it/italia-acn-a-novembre-2026-in-aumento-gli-incidenti-cyber-11-rispetto-al-mese-precedente-il-rapporto/74419/": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2027-01-01"
     }
   },
   "fichas": {
@@ -903,6 +979,27 @@
       "confirmado": false,
       "url": "https://www.tecnoandroid.it/news/yazio-dati-di-265-milioni-di-utenti-esposti-il-punto-debole-2038079/",
       "hechos": "Una violazione dei dati ha colpito Yazio, la nota app per contare le calorie. Sono state esposte le informazioni personali di oltre 26 milioni di utenti a causa di un ambiente interno di analisi dei dati dell'azienda."
+    },
+    "a2aenergia|2026-12-31": {
+      "empresa": "a2aenergia",
+      "fecha": "2026-12-31",
+      "confirmado": false,
+      "url": "https://www.valledaostaglocal.it/2026/12/31/leggi-notizia/argomenti/attualita-2/articolo/attacco-informatico-ad-a2a-rubati-i-dati-dei-clienti-quali-rischi-anche-per-la-gestione-dei-rifiut.html",
+      "hechos": "A2A Energia ha confermato il furto di dati personali in seguito a un attacco informatico. I dati sottratti includono codici fiscali, recapiti, credenziali cifrate e informazioni relative agli eredi di clienti deceduti."
+    },
+    "regionetoscana|2027-01-01": {
+      "empresa": "regionetoscana",
+      "fecha": "2027-01-01",
+      "confirmado": false,
+      "url": "https://www.t24economia.it/territori/attacco-informatico-alla-regione-disservizi-nella-sanita",
+      "hechos": "Un attacco informatico ha colpito le infrastrutture digitali della Regione Toscana, causando disservizi nei servizi sanitari. La Regione ha attivato la Polizia postale e l'Agenzia per la cybersicurezza nazionale per gestire l'incidente."
+    },
+    "ledger|2026-12-18": {
+      "empresa": "ledger",
+      "fecha": "2026-12-18",
+      "confirmado": false,
+      "url": "https://www.soldionline.it/notizie/forex-commodities/wallet-crypto-possibile-fuga-di-dati-per-i-clienti-ledger-attenzione-al-falso-su",
+      "hechos": "Ledger ha segnalato una possibile esposizione dei dati sugli acquisti tramite un fornitore. Le informazioni sui clienti, come il modello di portafoglio e il momento dell'acquisto, potrebbero essere state esposte."
     }
   },
   "empresas": {
@@ -943,7 +1040,10 @@
     "teamsystem": "TeamSystem",
     "agenziaregionaleperillavorodellemiliarom": "Agenzia Regionale per il Lavoro dell’Emilia-Romagna",
     "aslfrosinone": "Asl Frosinone",
-    "yazio": "Yazio"
+    "yazio": "Yazio",
+    "a2aenergia": "A2A Energia",
+    "regionetoscana": "Regione Toscana",
+    "ledger": "Ledger"
   },
   "revision": {}
 }
