@@ -108,11 +108,14 @@ export async function ejecutar({ pais = process.env.PAIS || 'peru', simulado = f
     })
     // Varios medios cuentan el mismo ataque con fechas distintas: se comparan antes de publicar.
     const previas = Object.values(estado.fichas).filter(
-      (f) => f.empresa === ficha.empresa.id && Math.abs(Date.parse(f.fecha) - Date.parse(ficha.fecha)) <= 45 * 864e5,
+      // «a2a» y «a2aenergia» pueden ser la misma empresa: si un nombre empieza por el otro, se compara.
+      (f) =>
+        (f.empresa.startsWith(ficha.empresa.id) || ficha.empresa.id.startsWith(f.empresa)) &&
+        Math.abs(Date.parse(f.fecha) - Date.parse(ficha.fecha)) <= 45 * 864e5,
     )
     if (previas.length) {
       // La misma empresa y fecha no admiten dos fichas.
-      const mismo = previas.some((f) => f.fecha === ficha.fecha)
+      const mismo = previas.some((f) => f.empresa === ficha.empresa.id && f.fecha === ficha.fecha)
         ? 'si'
         : await comparar({ previas, texto, cfg }).catch(() => 'duda')
       if (mismo !== 'no') {

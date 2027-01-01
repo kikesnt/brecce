@@ -186,3 +186,18 @@ test('repetidos: no republica la misma empresa en otra fecha cercana y quita la 
   const ficha = construirFicha({ empresa: 'Acme S.p.A.', fecha: '2026-12-30' }, { url: 'https://a.it' }, { hoy: '2026-12-31' })
   assert.equal(ficha.empresa.id, 'acme')
 })
+
+test('un nombre que empieza igual («A2A Energia» tras «A2A») no publica el mismo ataque dos veces', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'brechas-auto-a2a-'))
+  const [base] = JSON.parse(readFileSync(join(aqui, 'fixtures/italia/casos.json'), 'utf8'))
+  const caso = (empresa, url) => ({ ...base, candidato: { ...base.candidato, url }, extraccion: { ...base.extraccion, empresa } })
+  const resumen = await ejecutar({
+    pais: 'italia',
+    simulado: true,
+    salida: join(dir, 'migrations'),
+    estado: join(dir, 'estado.json'),
+    hoy: '2026-12-31',
+    casos: [caso('A2A', 'https://example.it/1'), caso('A2A Energia', 'https://example.it/2')],
+  })
+  assert.equal(resumen.publicados, 1)
+})

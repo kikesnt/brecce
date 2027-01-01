@@ -630,8 +630,10 @@
       "fecha": "2026-12-31"
     },
     "https://www.valledaostaglocal.it/2026/12/31/leggi-notizia/argomenti/attualita-2/articolo/attacco-informatico-ad-a2a-rubati-i-dati-dei-clienti-quali-rischi-anche-per-la-gestione-dei-rifiut.html": {
-      "estado": "publicar",
-      "motivos": [],
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
       "fecha": "2027-01-01"
     },
     "https://www.fanpage.it/innovazione/tecnologia/attacco-hacker-ad-a2a-rubati-nomi-mail-telefoni-e-dati-di-accesso-allarea-clienti-e-app/": {
@@ -1058,13 +1060,6 @@
       "url": "https://www.tecnoandroid.it/news/yazio-dati-di-265-milioni-di-utenti-esposti-il-punto-debole-2038079/",
       "hechos": "Una violazione dei dati ha colpito Yazio, la nota app per contare le calorie. Sono state esposte le informazioni personali di oltre 26 milioni di utenti a causa di un ambiente interno di analisi dei dati dell'azienda."
     },
-    "a2aenergia|2026-12-31": {
-      "empresa": "a2aenergia",
-      "fecha": "2026-12-31",
-      "confirmado": false,
-      "url": "https://www.valledaostaglocal.it/2026/12/31/leggi-notizia/argomenti/attualita-2/articolo/attacco-informatico-ad-a2a-rubati-i-dati-dei-clienti-quali-rischi-anche-per-la-gestione-dei-rifiut.html",
-      "hechos": "A2A Energia ha confermato il furto di dati personali in seguito a un attacco informatico. I dati sottratti includono codici fiscali, recapiti, credenziali cifrate e informazioni relative agli eredi di clienti deceduti."
-    },
     "regionetoscana|2027-01-01": {
       "empresa": "regionetoscana",
       "fecha": "2027-01-01",
@@ -1126,7 +1121,6 @@
     "agenziaregionaleperillavorodellemiliarom": "Agenzia Regionale per il Lavoro dell’Emilia-Romagna",
     "aslfrosinone": "Asl Frosinone",
     "yazio": "Yazio",
-    "a2aenergia": "A2A Energia",
     "regionetoscana": "Regione Toscana",
     "ledger": "Ledger",
     "bookingcom": "Booking.com"
