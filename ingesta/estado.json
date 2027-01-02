@@ -946,6 +946,84 @@
         "no_es_brecha"
       ],
       "fecha": "2027-01-02"
+    },
+    "https://turbolab.it/privacy-190/garante-privacy-segnalati-piu-furti-dati-personali-ultimi-due-mesi-2026-tutto-2025-5145": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://techprincess.it/attacco-hacker-a2a-nuovi-dettagli-dati-rubati/": {
+      "estado": "error_descarga",
+      "detalle": "HTTP 403",
+      "fecha": "2027-01-02"
+    },
+    "https://www.hwupgrade.it/news/sicurezza-software/a2a-conferma-il-furto-dei-dati-dei-clienti-dopo-l-attacco-hacker-coinvolta-anche-l-ia_164286.html": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://www.tecnoandroid.it/news/rogers-data-breach-su-internet-e-tv-salve-carte-e-password-2041287/": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://www.msn.com/it-it/notizie/other/cybersicurezza-vertice-a-palazzo-chigi-si-aggrava-il-quadro-degli-attacchi-oltre-1400-in-3-mesi/ar-AA2kCKLh": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://quifinanza.it/info-utili/poste-italiane-attacco-hacker-rivendicazione/1029870/": {
+      "estado": "revision",
+      "motivos": [
+        "confianza_baja_sin_confirmar"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://maremmanews.it/dalla-regione/2027-01-02/attacco-informatico-alla-regione-toscana-servizi-digitali-ancora-in-difficolta-ripristino-non-previsto-prima-di-mercoledi": {
+      "estado": "error_descarga",
+      "detalle": "HTTP 403",
+      "fecha": "2027-01-02"
+    },
+    "https://www.lanazione.it/cronaca/attacco-hacker-regione-toscana-dmtv80p3": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://www.elivebrescia.tv/attacco-informatico-ad-a2a-violati-i-dati-di-alcuni-clienti/": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://www.gogomagazine.it/televisione/mediaset/amici/anthropic-claude-data-breach-utenti-370339/": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://www.matricedigitale.it/2027/01/02/garante-privacy-nuovo-portale-diritti-dati-personali/": {
+      "estado": "error_descarga",
+      "detalle": "HTTP 403",
+      "fecha": "2027-01-02"
+    },
+    "https://www.cybersecitalia.it/ondata-di-cyberattacchi-in-asia-pacifico-attacchi-informatici-in-giappone-singapore-corea-del-sud-australia/74314/": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2027-01-02"
     }
   },
   "fichas": {
