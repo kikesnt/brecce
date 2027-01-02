@@ -868,6 +868,84 @@
         "no_es_brecha"
       ],
       "fecha": "2027-01-01"
+    },
+    "https://ladiscussione.com/480055/esteri/cyberattacchi-allarme-italia/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2027-01-02"
+    },
+    "https://secolo-trentino.com/2026/12/20/illumia-comunicazione-di-violazione-dei-dati-personali/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2027-01-02"
+    },
+    "https://www.notizie.it/attacco-informatico-ad-a2a-violati-i-dati-di-alcuni-clienti-energia/": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://www.lacittadisalerno.it/cronaca/comune-di-salerno-attacco-hacker-allerta-per-dati-e-truffe-xln029h4": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2027-01-02"
+    },
+    "https://www.msn.com/it-it/notizie/other/nexi-attacco-informatico-rubati-i-dati-di-42mila-transazioni-coinvolti-anche-i-cvv/ar-AA2kmRoQ": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://www.finanza.com/carte/violazione-nexi-dati-dicembre-2026": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://metrotoday.it/spagna-dati-dei-clienti-esposti-allerta-per-iberia-e-ikea/": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://it.blastingnews.com/tecnologia/2026/05/7-eleven-oltre-185000-dati-personali-esposti-in-maxi-violazione-004040115.html": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://ilmanifesto.it/hackerata-la-banca-dati-onu-esposti-600mila-palestinesi-di-gaza": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://www.cybersecitalia.it/cybersicurezza-del-settore-idrico-conclusa-liniziativa-acn-cyex26/74341/": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://www.cybersecitalia.it/beccata-letica-anthropic-ha-installato-un-malware-in-claude-desktop/74331/": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://www.cybersecitalia.it/repubblica-ceca-rimosso-il-capo-della-cyber-nazionale-lukas-kintr/74320/": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2027-01-02"
     }
   },
   "fichas": {
@@ -1164,6 +1242,27 @@
       "confirmado": false,
       "url": "https://it.blastingnews.com/tecnologia/2026/04/bookingcom-violazione-dati-espone-informazioni-personali-dei-clienti-004017485.html",
       "hechos": "Booking.com ha confermato un attacco hacker che ha esposto dati personali di clienti. L'incidente ha comportato l'accesso illecito a informazioni sensibili come nomi, indirizzi email e numeri di telefono. L'azienda ha rassicurato che i dati finanziari non sono stati compromessi."
+    },
+    "teamsystem|2027-01-02": {
+      "empresa": "teamsystem",
+      "fecha": "2027-01-02",
+      "confirmado": false,
+      "url": "https://ladiscussione.com/480055/esteri/cyberattacchi-allarme-italia/",
+      "hechos": "Il 6 dicembre 2026, TeamSystem ha subito un attacco informatico. Sono stati sottratti dati personali e informazioni patrimoniali di circa 150 dipendenti, 120 pensionati e una settantina di familiari. Per altri 130 dipendenti, sono stati sottratti solo il codice fiscale e i dati di contatto."
+    },
+    "illumia|2026-12-20": {
+      "empresa": "illumia",
+      "fecha": "2026-12-20",
+      "confirmado": false,
+      "url": "https://secolo-trentino.com/2026/12/20/illumia-comunicazione-di-violazione-dei-dati-personali/",
+      "hechos": "Il 3 dicembre 2026 è stata rilevata un'attività sospetta nei sistemi di Illumia. Tra il 12 novembre e il 4 dicembre 2026, soggetti non autorizzati hanno avuto accesso ad alcuni dati personali attraverso l'Area Clienti del sito."
+    },
+    "comunedisalerno|2027-01-02": {
+      "empresa": "comunedisalerno",
+      "fecha": "2027-01-02",
+      "confirmado": false,
+      "url": "https://www.lacittadisalerno.it/cronaca/comune-di-salerno-attacco-hacker-allerta-per-dati-e-truffe-xln029h4",
+      "hechos": "Il Comune di Salerno ha subito un attacco informatico il 21 dicembre 2026. L'intrusione ha colpito i sistemi forniti da Maggioli S.p.A. e ha portato a verifiche sui dati sensibili dei cittadini."
     }
   },
   "empresas": {
@@ -1207,7 +1306,9 @@
     "yazio": "Yazio",
     "regionetoscana": "Regione Toscana",
     "ledger": "Ledger",
-    "bookingcom": "Booking.com"
+    "bookingcom": "Booking.com",
+    "illumia": "Illumia",
+    "comunedisalerno": "Comune di Salerno"
   },
   "revision": {}
 }
