@@ -1024,6 +1024,88 @@
         "fuera_del_pais"
       ],
       "fecha": "2027-01-02"
+    },
+    "https://www.milanotoday.it/attualita/attacco-hacker-ad-a2a.html": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://www.ilgiornale.it/news/cronaca-locale/un-attacco-hacker-ai-dati-dei-clienti-di-a2a/": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://www.tecnoandroid.it/news/nhg-health-data-breach-su-11-milioni-di-persone-ombra-dellia-2041305/": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://www.nove.firenze.it/attacco-informatico-alla-regione-servizi-ancora-bloccati.htm": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://www.zeusnews.it/n.php?c=32907": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://www.msn.com/it-it/tecnologia/societ%C3%A0-tecnologie/attacco-hacker-a-samsung-esposti-1-625-dati-sensibili/ar-AA2ksMyB": {
+      "estado": "descartado",
+      "motivos": [
+        "texto_corto"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://www.techpost.it/notizie/business/economia/meta-paga-25-milioni-al-garante-privacy-italiano-e-chiude-la-disputa/": {
+      "estado": "publicar",
+      "motivos": [],
+      "fecha": "2027-01-02"
+    },
+    "https://www.cybersecitalia.it/criptovalute-limportanza-dell-ai-nei-cyberattacchi-degli-hacker-nordcoreani/74308/": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://www.cybersecitalia.it/nexi-ikea-a2a-alpitour-unieuro-gli-attacchi-hacker-sotto-lalbero/74285/": {
+      "estado": "duplicado",
+      "motivos": [
+        "ataque_ya_publicado"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://www.cybersecitalia.it/ransomware-il-gruppo-criminale-whitearmor-distrugge-i-dati-delle-vittime-anche-in-caso-di-pagamento-del-riscatto/74099/": {
+      "estado": "descartar",
+      "motivos": [
+        "fuera_del_pais"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://www.cybersecitalia.it/cyber-resilienza-e-solidarieta-cibernetica-i-due-decreti/74282/": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2027-01-02"
+    },
+    "https://www.cybersecitalia.it/interpol-loperazione-haechi-vii-identifica-5-760-sospettati-e-sequestra-142-milioni-di-dollari-contro-le-frodi-cyber/74270/": {
+      "estado": "descartar",
+      "motivos": [
+        "no_es_brecha"
+      ],
+      "fecha": "2027-01-02"
     }
   },
   "fichas": {
@@ -1341,6 +1423,13 @@
       "confirmado": false,
       "url": "https://www.lacittadisalerno.it/cronaca/comune-di-salerno-attacco-hacker-allerta-per-dati-e-truffe-xln029h4",
       "hechos": "Il Comune di Salerno ha subito un attacco informatico il 21 dicembre 2026. L'intrusione ha colpito i sistemi forniti da Maggioli S.p.A. e ha portato a verifiche sui dati sensibili dei cittadini."
+    },
+    "metaplatformsirelandlimited|2027-01-02": {
+      "empresa": "metaplatformsirelandlimited",
+      "fecha": "2027-01-02",
+      "confirmado": false,
+      "url": "https://www.techpost.it/notizie/business/economia/meta-paga-25-milioni-al-garante-privacy-italiano-e-chiude-la-disputa/",
+      "hechos": "Meta ha rinunciato a proseguire il ricorso contro il Garante per la protezione dei dati personali. La sanzione da 25 milioni di euro, disposta nel 2024, è diventata esecutiva. La decisione riguarda la raccolta di dati personali degli utenti in relazione ai messaggi elettorali."
     }
   },
   "empresas": {
@@ -1386,7 +1475,8 @@
     "ledger": "Ledger",
     "bookingcom": "Booking.com",
     "illumia": "Illumia",
-    "comunedisalerno": "Comune di Salerno"
+    "comunedisalerno": "Comune di Salerno",
+    "metaplatformsirelandlimited": "Meta Platforms Ireland Limited"
   },
   "revision": {}
 }
